@@ -13,3 +13,4 @@ fetch_model() {
 fetch_model lama https://huggingface.co/Carve/LaMa-ONNX/resolve/main/lama_fp32.onnx
 fetch_model migan https://huggingface.co/andraniksargsyan/migan/resolve/main/migan_pipeline_v2.onnx
 shasum -a 256 -c checksums.txt
+.venv/bin/python -m src.quality

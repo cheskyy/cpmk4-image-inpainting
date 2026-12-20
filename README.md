@@ -1,42 +1,61 @@
 # CPMK 4 · Image Inpainting
-EA234503 Visi Komputer ITS · NRP 5054241010 · Track I
 
-Tiga digit terakhir 010 dibaca dari kanan. D1 = 0 (genap) menentukan inpainting. D2 = 1 memberi sisa 1 saat dibagi 3, sehingga MI-GAN dipilih sebagai model kedua untuk mendampingi LaMa dan Telea. D3 = 0 menetapkan mask persegi seluas 10%, 25%, dan 40%.
+EA234503 Visi Komputer ITS · 5054241010 · Track I
 
-## Uji teknis
-Jalankan dari akar repositori di macOS Apple Silicon dengan uv, curl, dan shasum. Instalasi pertama memerlukan internet. Skrip membuat Python 3.11 di lingkungan virtual proyek dan memeriksa SHA-256 model.
+Tiga digit terakhir 010 dibaca dari kanan. D1 genap menentukan inpainting. D2 mod 3 = 1 menentukan model deep learning kedua, yaitu MI-GAN. D3 mod 3 = 0 menentukan mask persegi 10%, 25%, dan 40%. Lihat [hipotesis awal](HIPOTESIS.md), [logbook](LOGBOOK.md), dan [deklarasi AI](AI_DECLARATION.md).
+
+## Menjalankan eksperimen
+
+Diuji dengan macOS Apple Silicon, Python 3.11, uv, curl dan shasum. Dari akar repositori lakukan instalasi sekali dengan internet. Skrip mengunduh bobot dan menyiapkan LPIPS. Model disimpan lokal di models/ dan diabaikan Git.
 
 ```bash
 ./setup.sh
-./Benchmark.command --runs 1
+source .venv/bin/activate
+python run_all.py
 ```
 
-Tanpa argumen gambar, program menggunakan pola sintetis. Folder trial/ berisi grid (input, Telea, LaMa, MI-GAN) dan times.csv dalam detik. Putaran 0 untuk pemanasan. Gunakan --out dengan nama baru agar hasil lama tetap ada.
+Program memeriksa SHA-256 foto dan model, lalu membuat ulang hasil eksperimen. Proses penuh memakan beberapa menit karena satu pemanasan dan lima pengulangan untuk setiap konfigurasi. Hasil lama di results/ dapat tertimpa. Simpan salinan keluaran yang sudah dipakai untuk survei sebelum menjalankan ulang. Untuk menghitung ulang laporan dari inferensi yang sudah lengkap jalankan `python run_all.py --reports-only`. Pakai `python -m unittest discover -s tests -v` untuk tes lokal.
+
+## Demo input baru
 
 ```bash
-./Benchmark.command --image foto.jpg --mask mask.png --radius 7 --runs 1 --out trial/custom
+python demo.py --image data/raw/01_asli/05_tangga.heic --percent 40 --radius 3
+python demo.py --image results/images/05_ref.png --mask results/images/mask_40.png --radius 7
 ```
 
-Gunakan gambar dan mask dengan dimensi serta orientasi yang sama. Putih menandai area hilang. Benchmark mengubah ukuran masukan ke 512 × 512 sehingga foto nonpersegi dapat terdistorsi. Ini uji teknis awal. Pipeline evaluasi run_all.py dan metrik kualitas belum dibuat.
+Mask eksternal harus seukuran gambar sesudah orientasi EXIF. Putih (>127) menandai area hilang. Untuk mask eksternal, program mempertahankan seluruh bingkai dengan padding ke persegi, lalu penskalaan ke 512 px. Untuk persentase otomatis, program menggunakan potongan tengah seperti eksperimen. Hasil berurutan di results/demo/comparison.png adalah input, Telea, LaMa dan MI-GAN. Radius hanya mengubah Telea. Demo tidak menganggap tersedia acuan pada input baru. Uji pola sintetis awal tetap tersedia lewat ./Benchmark.command.
 
-## Susunan proyek
-| Lokasi | Isi |
+## Data dan izin
+
+- data/raw/01_asli berisi 10 foto HEIC asli. data/raw/02_5054241010 berisi foto bukti per nomor dengan kertas NRP dan tanggal. Hanya foto utama masuk ke eksperimen. Simpan repo privat karena memuat NRP dan EXIF.
+- Tidak tampak wajah orang lain pada pemeriksaan visual. Pemilik foto perlu memastikan siapa pun yang ikut terlihat telah memberi izin, termasuk bila tangan pada bukti milik orang lain. Jangan nyatakan izin pihak lain tanpa konfirmasi.
+- Foto kamera 3056 × 3056 disesuaikan orientasinya, dipotong persegi di tengah jika perlu, lalu diubah ke 512 × 512 dengan Lanczos. Salinan ini menjadi acuan. Gambar yang dimasukkan ke model sudah dihitamkan pada mask, dengan sisi round(512 × √rasio). Nilai aktual tersimpan di actual_percent.
+- Kelompok tekstur adalah 02, 03, 10. Kelompok struktur adalah 05, 08, 09. Semua foto masuk agregat keseluruhan.
+
+## Metode
+
+1. Telea memakai cv.inpaint dengan fast marching dari tepi lubang dan radius dasar 3 px. Ablation pada 25% juga menguji radius 1, 5, 7 dan 9 px.
+2. [LaMa](https://github.com/advimman/lama) menggabungkan konvolusi lokal dan pemrosesan Fourier untuk memanfaatkan konteks luas. Gunakan [ekspor FP32 Carve](https://huggingface.co/Carve/LaMa-ONNX) dengan RGB float 0–1 dan mask 1 untuk bagian kosong.
+3. [MI-GAN](https://github.com/Picsart-AI-Research/MI-GAN) menggunakan generator encoder–decoder dengan skip connections untuk membawa fitur lintas skala dan cabang painting yang memperbarui keluaran RGB bertahap. Pelatihan memakai distilasi dari jaringan guru dan discriminator adversarial. Inferensi memakai generator dalam pipeline ONNX Places2 V2 dengan RGB uint8 dan mask terbalik (0 untuk bagian hilang). Pipeline ini juga melakukan blending di tepi. Area hilang tetap dikosongkan sebelum inferensi untuk mencegah kebocoran acuan.
+4. Semua model memakai input rusak yang sama dan mempertahankan piksel di luar mask. ONNX Runtime CPU empat thread, seed 1010. Untuk tiap konfigurasi, gambar dari panggilan awal disimpan dan lima pengulangan berikutnya diukur. Median mencakup persiapan tensor dan komposit dalam fungsi predict. Muat model, baca file, ekspor dan skor di luar timer.
+
+## Evaluasi dan lokasi hasil
+
+| Berkas di results/ | Isi |
 |---|---|
-| data/raw/ | Foto asli dan frame pendamping dengan EXIF utuh |
-| data/processed/, data/masks/ | Salinan kerja dan mask |
-| models/ | Bobot lokal [LaMa FP32](https://huggingface.co/Carve/LaMa-ONNX) dan [MI-GAN](https://github.com/Picsart-AI-Research/MI-GAN) |
-| src/, tests/ | Modul eksperimen dan pengujian yang akan dibuat |
-| results/ | images, grids, metrics, plots, survey |
-| presentation/ | Presentasi IF_PPT_Template_1 dalam PPTX dan PDF |
+| index.html | Ringkasan lokal dengan tabel, galeri per foto, dan grafik. Buka dari folder results/ |
+| images/ | Acuan, mask, input rusak, rekonstruksi PNG |
+| timing.csv | Lima waktu mentah dan median detik per konfigurasi |
+| metrics/main.csv | 90 baris dari 10 foto × 3 luas × 3 metode |
+| metrics/summary.csv | Rata-rata metrik dan median waktu antarfoto per kelompok |
+| metrics/ablation.csv dan radius.csv | 50 pengukuran Telea dan ringkasan, radius 3 memakai ulang baseline |
+| metrics/device.json | Perangkat dan konfigurasi |
+| plots/ablation.png | Grafik PSNR, SSIM dan LPIPS untuk wilayah mask |
+| grids/ | 30 grid metode dan zoom 4× pada batas atas mask |
+| survey/ | Materi [Google Forms dan rekap tanggapan](SURVEI.md) |
 
-## Foto dan izin
-Siapkan minimal 10 pasangan di data/raw/, misalnya 01.jpg dan 01_nrp.jpg sampai 10.jpg dan 10_nrp.jpg. Pertahankan format asli. Ambil frame pendamping di lokasi sama dengan kertas NRP dan tanggal. Siapkan minimal dua area bertekstur dan satu struktur yang terpotong mask besar. File eksternal hanya untuk pembanding dengan awalan ext_.
+PSNR menggunakan 10 log10(255²/MSE) dalam RGB. SSIM menggunakan rata-rata peta per kanal, Gaussian σ 1,5, jendela 11 px dan kovariansi populasi. LPIPS v0.1 menggunakan SqueezeNet terkalibrasi dan RGB −1 hingga 1 dalam mode spasial. Sufiks full merata-ratakan seluruh citra. Sufiks mask memilih hanya piksel lubang dari peta yang sama termasuk konteks sekitar batas. Metrik spasial dapat dipengaruhi tetangga di luar mask. PSNR dan SSIM lebih tinggi berarti lebih dekat ke acuan, LPIPS lebih rendah berarti lebih dekat secara perseptual.
 
-Status izin belum diisi karena foto belum terkumpul. Sebelum menyerahkan, catat apakah ada orang yang terlihat dan konfirmasikan izin mereka jika ada. Git sementara mengabaikan data dan hasil untuk melindungi NRP serta EXIF. Saat pengumpulan, pastikan dosen mendapat akses terbatas ke data/raw/ lengkap di repo privat. Bobot model tetap dikecualikan.
+## Penyelesaian tugas
 
-## Catatan proses
-Baca [hipotesis](HIPOTESIS.md), [logbook](LOGBOOK.md), dan [deklarasi AI](AI_DECLARATION.md). Gunakan tanggal commit awal hipotesis untuk slide 4.
-
-```bash
-git log --diff-filter=A --format='%h %aI' -- HIPOTESIS.md
-```
+Nilai survei berasal dari respons manusia. Hitung dengan count_votes.py setelah ada minimal lima responden. Mahasiswa menulis sendiri perbandingan hipotesis, interpretasi grafik, dan pembahasan sedikitnya tiga kegagalan dengan gambar, zoom, teori, serta perbaikan. Siapkan video maksimal 8 menit dan 14 slide IF_PPT_Template_1 dalam PPTX dan PDF. Untuk tanggal hipotesis gunakan `git log --diff-filter=A --format='%h %aI' -- HIPOTESIS.md`.
