@@ -1,0 +1,12 @@
+{
+  "system": "macOS-27.2-arm64-arm-64bit",
+  "architecture": "arm64",
+  "provider": "CPUExecutionProvider",
+  "threads": 4,
+  "warmup": 1,
+  "repeats": 5,
+  "seed": 1010,
+  "lpips": "squeeze v0.1 spatial",
+  "machdep.cpu.brand_string": "Apple M4",
+  "hw.memsize": "17179869184"
+}

@@ -10,3 +10,10 @@ Tambahkan entri bertanggal pada setiap sesi berikutnya, termasuk progres minggu 
 ## 20 Desember 2026 · Data sebelum inferensi
 - Memeriksa 10 pasangan HEIC Samsung Galaxy A36 5G (3056 × 3056). NRP dan tanggal 20 Desember 2026 sesuai. Nama lokal diseragamkan berdasarkan nomor. JPEG lama tanpa EXIF tidak digunakan.
 - Kelompok tekstur untuk mask 25% adalah 02 seprei, 03 keset, 10 tanaman. Kelompok struktur untuk 40% adalah 05 tangga, 08 jendela teralis, 09 pagar. Penetapan berdasarkan foto acuan sebelum melihat hasil rekonstruksi.
+
+## 20 Desember 2026 · Eksperimen dan verifikasi
+- Mencocokkan semua 20 blob HEIC di GitHub privat dengan salinan lokal. Seluruhnya identik. Bobot model tidak masuk Git.
+- Menjalankan inferensi pada 10 foto × 3 mask × 3 metode. Empat radius tambahan di 25% menghasilkan 40 rekonstruksi tambahan. Tersedia 130 konfigurasi unik dengan lima waktu per konfigurasi setelah pemanasan. Data radius 3 masuk ke tabel utama dan ablation.
+- Inferensi dijalankan melalui modul src.generate dan dilanjutkan dengan run_all.py --reports-only. Tersedia 30 grid dengan zoom, 90 baris utama dan 50 baris ablation. PSNR, SSIM dan LPIPS dihitung pada mask serta seluruh gambar. Pemeriksaan memakai Apple M4, CPU, 16 GB memori.
+- Memperbaiki pemuatan kalibrasi LPIPS pada PyTorch dan menguji kembali. Sembilan pengujian lulus. Demo dengan file input dan mask bebas dari uji sintetis memakai radius 7.
+- Membuat 10 soal visual acak tanpa nama metode dan EXIF. Google Forms belum diterbitkan dan respons belum dikumpulkan. Berikutnya kumpulkan minimal lima responden, rekap suara, lalu kerjakan interpretasi pribadi, tiga kasus gagal, presentasi, dan video.

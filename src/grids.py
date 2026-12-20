@@ -113,3 +113,10 @@ def make_grids(out):
                     )
                 )
     write_csv(survey / "kunci_privat.csv", key)
+    # Only the ten anonymised JPEGs belong in the respondent-facing bundle.
+    from zipfile import ZipFile
+
+    with ZipFile(survey / "gambar_google_forms.zip", "w") as z:
+        for row in key:
+            name = row["question"] + ".jpg"
+            z.write(public / name, name)
