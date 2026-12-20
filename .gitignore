@@ -16,3 +16,6 @@ models/
 /results/**/*
 !/results/**/
 !/results/**/.gitkeep
+
+!/data/raw/01_asli/*.heic
+!/data/raw/02_5054241010/*.heic
