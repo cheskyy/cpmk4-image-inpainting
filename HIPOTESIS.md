@@ -1,0 +1,29 @@
+# Hipotesis eksperimen inpainting
+**NRP 5054241010 · Track I · 20 Desember 2026**
+
+Dokumen ini disusun setelah uji fungsi dan waktu pada pola sintetis, sebelum eksperimen foto pribadi. Prediksi kecepatan mempertimbangkan uji awal tersebut. Prediksi kualitas akan diuji pada foto pribadi.
+
+## Pertanyaan penelitian
+Ketika luas bagian yang hilang meningkat dari 10% menjadi 40%, metode mana yang paling baik memulihkan struktur dan tekstur, dan berapa lama waktu yang dibutuhkan?
+
+## Prediksi dan kriteria pengujian
+
+| Kode | Prediksi | Alasan | Kriteria dukungan |
+|---|---|---|---|
+| H1 | LaMa paling baik menjaga struktur pada mask 40% yang memotong garis, pagar, atau tepi bangunan. | Konvolusi Fourier memungkinkan LaMa memanfaatkan konteks dari bagian gambar yang berjauhan untuk menyambungkan struktur. | Pada kelompok struktur, rata-rata SSIM di area mask 40% untuk LaMa lebih tinggi daripada masing-masing metode lain. |
+| H2 | MI-GAN menghasilkan tekstur yang lebih mirip acuan secara perseptual daripada Telea pada mask 25%. | Generator yang dilatih secara adversarial dapat membentuk detail tekstur. Telea menyebarkan informasi lokal dari tepi sehingga pola rumit lebih sulit dipertahankan. | Pada kelompok tekstur, rata-rata LPIPS di area mask 25% untuk MI-GAN lebih rendah daripada Telea. |
+| H3 | Kualitas Telea lebih sensitif terhadap pembesaran mask dibandingkan kedua model lain. | Semakin jauh pusat lubang dari tepi, semakin banyak piksel yang diperkirakan dari hasil pengisian sebelumnya. | Hitung SSIM mask 10% dikurangi SSIM mask 40% per foto. Rata-rata penurunan Telea positif dan lebih besar daripada masing-masing model lain. |
+| H4 | Telea paling cepat, disusul MI-GAN lalu LaMa pada CPU M4. | Telea tidak menjalankan jaringan saraf. MI-GAN dirancang untuk perangkat dengan sumber daya terbatas. Urutan ini juga terlihat pada uji teknis awal. | Median waktu per metode mengikuti urutan tersebut pada setiap ukuran mask setelah pemanasan. |
+| H5 | Pada tekstur, radius Telea 9 piksel menghaluskan terlalu banyak detail dibandingkan radius 3 piksel. | Lingkungan yang lebih lebar dapat mencampur warna dari bagian pola yang berbeda. | Pada kelompok tekstur dengan mask 25%, rata-rata SSIM mask radius 9 lebih rendah daripada radius 3. |
+
+## Rancangan sebelum melihat hasil
+1. Gunakan minimal 10 foto sendiri. Tandai kelompok tekstur dan struktur dari foto acuan serta posisi mask sebelum menjalankan model. Siapkan minimal dua foto yang menutupi tekstur pada mask 25% dan minimal satu kasus struktur pada 40%. Satu foto boleh masuk kedua kelompok. Laporkan jumlah foto tiap kelompok dan tampilkan nilai per foto, terutama jika hanya ada satu kasus.
+2. Pertahankan file asli beserta EXIF. Untuk salinan kerja, sesuaikan orientasi, potong persegi di tengah, lalu ubah ke 512 × 512. Gunakan salinan utuh ini sebagai acuan. Letakkan mask persegi di tengah dengan sisi 162, 256, dan 324 piksel. Catat rasio aktual karena pembulatan.
+3. Berikan foto rusak dan lokasi mask identik kepada ketiga metode. Balik konvensi mask untuk MI-GAN. Pastikan piksel asli di dalam mask tidak masuk ke model. Gunakan Telea radius 3 piksel sebagai standar. Catat perubahan pipeline sebelum eksperimen jika diperlukan.
+4. Hitung PSNR, SSIM, dan LPIPS untuk seluruh citra serta wilayah mask. Gunakan galat piksel dalam mask untuk PSNR lokal. Untuk SSIM dan LPIPS lokal, rata-ratakan peta spasial pada lokasi mask setelah menyamakan resolusi peta. Catat konfigurasi metrik dan perlakuan batas. Beri bobot sama untuk setiap foto. Nilai seri tidak mendukung klaim keunggulan.
+5. Ukur waktu pemrosesan per foto dengan CPU, empat thread ONNX, satu pemanasan dan lima pengulangan. Gunakan median lima waktu per foto, lalu median antarfoto untuk H4. Pisahkan pemuatan model, pembacaan berkas, penyimpanan, dan evaluasi metrik dari waktu pemrosesan.
+6. Untuk ablation, variasikan hanya radius Telea pada 1, 3, 5, 7, dan 9 piksel dengan mask 25% yang sama. Tampilkan grafik metrik untuk semua radius. Gunakan kelompok tekstur untuk menguji H5.
+7. Siapkan grid dan zoom batas mask. Acak urutan tiga hasil tanpa label metode untuk minimal lima responden. Gunakan seed 1010 untuk pengacakan dan catat jumlah suara paling realistis per metode.
+
+## Rekam perubahan
+Pertahankan commit awal. Jika ada perubahan rancangan, catat tanggal, alasan, dan apakah hasil foto pribadi sudah dilihat di LOGBOOK.md. Mahasiswa menulis sendiri perbandingan hipotesis dengan hasil setelah eksperimen.
