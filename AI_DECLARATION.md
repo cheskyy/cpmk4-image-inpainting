@@ -37,3 +37,13 @@ AI juga membantu membuat Demo_CPMK4.ipynb, src/demo_view.py, requirements-demo.t
 AI membantu membuat kode dan pertanyaan latihan di Latihan_Analisis.ipynb, menampilkan tiga contoh grid yang sudah ada, serta memeriksa perhitungan metrik dari arsip. AI juga memperbarui petunjuk di README dan logbook. Sel catatan pribadi disediakan kosong untuk pengamatan, penjelasan teori, usulan perbaikan dan keputusan mahasiswa atas hipotesis.
 
 Untuk pengamatan pertama, AI menyalin empat jawaban mahasiswa dari percakapan ke sel catatan tanpa mengubah kata-katanya.
+
+## 21 Desember 2026 · Presentasi dan laporan
+
+> jangan lupa untuk template laporan pdf, dan jangan lupa refresh vs code ku update maksudnya isinya, dan commit github, gunakan bahasa yang mudah aku pahami, keseluruhan
+
+OpenAI Codex membantu menata slide 1–14 dan catatan pembicara memakai template ITS dari mahasiswa, mengekspor PDF presentasi, menyusun halaman 1–9 template laporan dan menyiapkan seluruh STATUS_CPMK4.md serta PANDUAN_DEMO.md. AI juga memperbarui README, LOGBOOK dan deklarasi ini. Angka berasal dari arsip eksperimen dan rekap suara. Foto berasal dari mahasiswa. Catatan pengamatan pertama pada slide 11 dan halaman 6 merangkum jawaban mahasiswa tentang tangga. Keputusan H1–H5 dan analisis penyebab serta perbaikan tiga kasus masih harus ditulis sendiri oleh mahasiswa.
+
+**Contoh kesalahan dan cara memeriksa.** Format awal pembaca respons belum mendukung judul seperti Q01_versi. Saat judul di formulir dibandingkan dengan pola pencarian, garis bawah terbaca sebagai bagian kata. Pola di count_votes.py disesuaikan dan diuji dengan contoh soal berurutan terbalik, nomor ganda dan jawaban kosong. Rekap ekspor asli menghasilkan 11 pilihan valid untuk masing-masing dari 10 soal.
+
+**Bagian yang dikerjakan mahasiswa.** Mahasiswa memotret data pribadi, memilih MI-GAN, menyusun formulir Google Forms secara manual dan menyampaikan pengamatan foto tangga. Sebelum pengumpulan, tambahkan bagian yang benar-benar kamu perbaiki atau tulis ulang sendiri, alasan perubahan dan cara memeriksa hasilnya.

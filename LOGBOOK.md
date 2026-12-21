@@ -37,3 +37,10 @@ Tambahkan entri bertanggal pada setiap sesi berikutnya, termasuk progres minggu 
 
 ## 21 Desember 2026 · Pengamatan pertama
 - Mencatat pengamatan awal mahasiswa untuk foto 05 (tangga, mask 40%) di Latihan_Analisis.ipynb. Berikutnya, periksa satu detail pada posisi yang sama di acuan dan ketiga keluaran sebelum menetapkan pilihan akhir.
+
+## 21 Desember 2026 · Pemeriksaan ulang dan bahan presentasi
+
+- Menjalankan seluruh pipeline dengan `python run_all.py` di salinan kerja terpisah. Sebanyak 173 PNG, 30 grid JPEG dan kunci acak survei sama persis dengan keluaran awal. Skor di main.csv, ablation.csv, summary.csv dan radius.csv cocok. Waktu pemrosesan berbeda sehingga angka yang dilaporkan tetap memakai arsip 20 Desember.
+- Memeriksa median lima pengukuran pada 130 konfigurasi, menghitung ulang 27 baris ringkasan utama dan 10 baris ringkasan radius. Semua 14 tes otomatis lulus. Enam sel demo berjalan dalam 5,98 detik saat dicoba dengan masukan sintetis 640 × 360 dan mask eksternal. Durasi ini termasuk proses memulai kernel.
+- Menyusun 14 slide dengan template ITS 2027, PDF presentasi dan PDF isian. Memeriksa ulang hasil ekspor, grafik dan tabel. Menguji penyimpanan dan pembacaan kembali 19 kolom pada salinan terpisah. Menyiapkan panduan penjelasan fungsi square untuk latihan demo.
+- Langkah berikutnya adalah melengkapi penilaian pribadi di slide 10–12, memastikan izin foto dan template, mengisi perubahan pribadi dalam deklarasi, merekam video dan memeriksa akses dosen. Daftar selengkapnya ada di [status tugas](STATUS_CPMK4.md).

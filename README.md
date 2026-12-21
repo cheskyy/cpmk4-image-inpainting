@@ -2,6 +2,17 @@
 
 EA234503 Visi Komputer ITS · 5054241010 · Track I
 
+## Berkas untuk presentasi
+
+**[Cek yang belum selesai](STATUS_CPMK4.md)** sebelum mengumpulkan. Slide 10–12 masih memerlukan keputusan dan penjelasan pribadi.
+
+- [PowerPoint 14 slide](presentation/CPMK4_5054241010.pptx) dan [versi PDF](presentation/CPMK4_5054241010.pdf)
+- [Template laporan PDF yang bisa diisi](laporan/Template_Laporan_CPMK4_5054241010.pdf) dengan grafik, foto, skor dan kolom jawaban pribadi
+- [Notebook demo](Demo_CPMK4.ipynb) dan [panduan rekaman serta penjelasan kode](PANDUAN_DEMO.md)
+- [Lembar latihan analisis](Latihan_Analisis.ipynb) dan [hasil 11 responden](laporan/2026-12-21/)
+
+## Penugasan dari NRP
+
 Tiga digit terakhir 010 dibaca dari kanan. D1 genap menentukan inpainting. D2 mod 3 = 1 menentukan model deep learning kedua, yaitu MI-GAN. D3 mod 3 = 0 menentukan mask persegi 10%, 25%, dan 40%. Lihat [hipotesis awal](HIPOTESIS.md), [logbook](LOGBOOK.md), dan [deklarasi AI](AI_DECLARATION.md).
 
 ## Demo di VS Code
@@ -39,7 +50,7 @@ Mask eksternal harus seukuran gambar sesudah orientasi EXIF. Putih (>127, atau 1
 ## Data dan izin
 
 - data/raw/01_asli berisi 10 foto HEIC asli. data/raw/02_5054241010 berisi foto bukti per nomor dengan kertas NRP dan tanggal. Hanya foto utama masuk ke eksperimen. Simpan repo privat karena memuat NRP dan EXIF.
-- Tidak tampak wajah orang lain pada pemeriksaan visual. Pemilik foto perlu memastikan siapa pun yang ikut terlihat telah memberi izin, termasuk bila tangan pada bukti milik orang lain. Jangan nyatakan izin pihak lain tanpa konfirmasi.
+- Pada foto bukti terlihat tangan pemegang kertas. Pemeriksaan visual tidak menemukan wajah orang lain. Status kepemilikan tangan dan izin jika ada orang lain masih perlu dikonfirmasi oleh pemilik foto.
 - Foto kamera 3056 × 3056 disesuaikan orientasinya, dipotong persegi di tengah jika perlu, lalu diubah ke 512 × 512 dengan Lanczos. Salinan ini menjadi acuan. Gambar yang dimasukkan ke model sudah dihitamkan pada mask, dengan sisi round(512 × √rasio). Nilai aktual tersimpan di actual_percent.
 - Kelompok tekstur adalah 02, 03, 10. Kelompok struktur adalah 05, 08, 09. Semua foto masuk agregat keseluruhan.
 
@@ -75,6 +86,6 @@ Bagian B menghitung ulang tabel dari arsip 20 Desember tanpa menjalankan inferen
 
 ## Penyelesaian tugas
 
-[Rekap survei 21 Desember](laporan/2026-12-21/) memuat 11 respons lengkap dan 110 suara. Gunakan count_votes.py untuk memperbarui hitungan lokal dari ekspor lengkap. Mahasiswa menulis sendiri perbandingan hipotesis, interpretasi grafik, dan pembahasan sedikitnya tiga kegagalan dengan gambar, zoom, teori, serta perbaikan. Siapkan video maksimal 8 menit dan 14 slide IF_PPT_Template_1 dalam PPTX dan PDF. Untuk tanggal hipotesis gunakan `git log --diff-filter=A --format='%h %aI' -- HIPOTESIS.md`.
+[Rekap survei 21 Desember](laporan/2026-12-21/) memuat 11 respons lengkap dan 110 suara. Gunakan count_votes.py untuk memperbarui hitungan lokal dari ekspor lengkap. Mahasiswa menulis sendiri perbandingan hipotesis, interpretasi grafik, dan pembahasan sedikitnya tiga kegagalan dengan gambar, zoom, teori, serta perbaikan. Rekam video maksimal 8 menit. Presentasi 14 slide memakai template ITS 2027 dari Chelsea. Panduan tugas menyebut IF_PPT_Template_1 sehingga kesesuaian template masih perlu dikonfirmasi. Untuk tanggal hipotesis gunakan `git log --diff-filter=A --format='%h %aI' -- HIPOTESIS.md`.
 
 Arsip [pengukuran 20 Desember 2026](laporan/2026-12-20/) menyimpan tabel dan grafik dari pengujian awal. Folder results/ berisi keluaran lokal yang bisa dibuat ulang. ZIP untuk Google Forms di results/survey/gambar_google_forms.zip hanya memuat 10 gambar pertanyaan.
