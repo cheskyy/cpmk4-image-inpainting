@@ -30,3 +30,8 @@ AI membantu menyesuaikan pembaca CSV/ZIP dan menguji pemetaan huruf sesuai nomor
 AI membantu menambah dukungan XLSX di count_votes.py, memeriksa respons dari ekspor pemilik, menghitung suara per metode dan memeriksa rekap terhadap kunci acak. Rekap di laporan/2026-12-21 berisi statistik deskriptif.
 
 AI juga membantu membuat Demo_CPMK4.ipynb, src/demo_view.py, requirements-demo.txt, tests/test_demo.py, revisi fungsi input pada demo.py dan pembaruan dokumentasi serta setup.sh. Verifikasi dilakukan dengan menjalankan notebook dari kernel baru untuk foto keramik dan pasangan foto-mask eksternal, lalu memeriksa hasil dan piksel di luar mask.
+
+## Lembar kerja analisis
+> lanjut ke analisis tiga kasusu gagal dan perbandingan hipotesis dengan hasil
+
+AI membantu membuat kode dan pertanyaan latihan di Latihan_Analisis.ipynb, menampilkan tiga contoh grid yang sudah ada, serta memeriksa perhitungan metrik dari arsip. AI juga memperbarui petunjuk di README dan logbook. Sel catatan pribadi disediakan kosong untuk pengamatan, penjelasan teori, usulan perbaikan dan keputusan mahasiswa atas hipotesis.

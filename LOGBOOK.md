@@ -30,3 +30,7 @@ Tambahkan entri bertanggal pada setiap sesi berikutnya, termasuk progres minggu 
 - Memasang kernel Python 3.11 dan memeriksa checksum kedua bobot. Notebook menggunakan fungsi pemrosesan input yang sama dengan demo.py.
 - Menjalankan enam sel kode dari kernel baru. Contoh keramik dengan mask 25% selesai dalam 8,89 detik dan uji sintetis 640 × 360 dengan mask bebas selesai dalam 6,53 detik. Waktu ini mencakup pemuatan model, inferensi, visualisasi, dan pembacaan arsip pada masing-masing percobaan.
 - Membandingkan radius 3 dengan 9 untuk keramik dan 3 dengan 7 untuk input eksternal. Tidak ada perubahan di luar mask. Uji jalur terminal dengan input eksternal juga berhasil. Seluruh 14 tes otomatis lulus.
+
+## 21 Desember 2026 · Persiapan analisis mandiri
+- Menjalankan Latihan_Analisis.ipynb dengan tiga contoh gambar dan zoom. Memeriksa 30 berkas grid dan mencocokkan 22 angka ringkasan dengan summary.csv serta radius.csv sampai enam desimal.
+- Langkah berikutnya adalah menentukan tiga kasus berdasarkan pengamatan pribadi, menjelaskan dugaan penyebab serta cara menguji perbaikan, kemudian menilai H1–H5 berdasarkan kriteria awal. Catatan mahasiswa masih kosong.

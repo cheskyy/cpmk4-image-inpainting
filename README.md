@@ -67,6 +67,12 @@ Mask eksternal harus seukuran gambar sesudah orientasi EXIF. Putih (>127, atau 1
 
 PSNR menggunakan 10 log10(255²/MSE) dalam RGB. SSIM menggunakan rata-rata peta per kanal, Gaussian σ 1,5, jendela 11 px dan kovariansi populasi. LPIPS v0.1 menggunakan SqueezeNet terkalibrasi dan RGB −1 hingga 1 dalam mode spasial. Sufiks full merata-ratakan seluruh citra. Sufiks mask memilih hanya piksel lubang dari peta yang sama termasuk konteks sekitar batas. Metrik spasial dapat dipengaruhi tetangga di luar mask. PSNR dan SSIM lebih tinggi berarti lebih dekat ke acuan, LPIPS lebih rendah berarti lebih dekat secara perseptual.
 
+## Latihan membaca gambar dan metrik
+
+Buka [Latihan_Analisis.ipynb](Latihan_Analisis.ipynb) di VS Code. Bagian A menampilkan tiga contoh awal dengan zoom 4×. Untuk memilih gambar lain, jalankan dua sel persiapan lalu ubah pemanggilan `lihat("05", 40)` sesuai nomor foto dan ukuran mask. Untuk mengganti gambar diperlukan folder lokal `results/grids/` dari eksperimen. Pada salinan baru yang belum memiliki folder itu, lihat dulu gambar yang sudah tersimpan di notebook sebelum menjalankan ulang sel gambar.
+
+Bagian B menghitung ulang tabel dari arsip 20 Desember tanpa menjalankan inferensi. H3 menggunakan selisih berpasangan per foto sebelum perataan, H4 menggunakan median antarfoto, dan H5 menampilkan lima radius pada kelompok tekstur. Isi delapan sel Markdown **Catatan saya** dengan pengamatan dan keputusan sendiri. Simpan [hipotesis awal](HIPOTESIS.md) apa adanya.
+
 ## Penyelesaian tugas
 
 [Rekap survei 21 Desember](laporan/2026-12-21/) memuat 11 respons lengkap dan 110 suara. Gunakan count_votes.py untuk memperbarui hitungan lokal dari ekspor lengkap. Mahasiswa menulis sendiri perbandingan hipotesis, interpretasi grafik, dan pembahasan sedikitnya tiga kegagalan dengan gambar, zoom, teori, serta perbaikan. Siapkan video maksimal 8 menit dan 14 slide IF_PPT_Template_1 dalam PPTX dan PDF. Untuk tanggal hipotesis gunakan `git log --diff-filter=A --format='%h %aI' -- HIPOTESIS.md`.
