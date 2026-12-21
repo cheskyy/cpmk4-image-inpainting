@@ -34,3 +34,6 @@ Tambahkan entri bertanggal pada setiap sesi berikutnya, termasuk progres minggu 
 ## 21 Desember 2026 · Persiapan analisis mandiri
 - Menjalankan Latihan_Analisis.ipynb dengan tiga contoh gambar dan zoom. Memeriksa 30 berkas grid dan mencocokkan 22 angka ringkasan dengan summary.csv serta radius.csv sampai enam desimal.
 - Langkah berikutnya adalah menentukan tiga kasus berdasarkan pengamatan pribadi, menjelaskan dugaan penyebab serta cara menguji perbaikan, kemudian menilai H1–H5 berdasarkan kriteria awal. Catatan mahasiswa masih kosong.
+
+## 21 Desember 2026 · Pengamatan pertama
+- Mencatat pengamatan awal mahasiswa untuk foto 05 (tangga, mask 40%) di Latihan_Analisis.ipynb. Berikutnya, periksa satu detail pada posisi yang sama di acuan dan ketiga keluaran sebelum menetapkan pilihan akhir.

@@ -35,3 +35,5 @@ AI juga membantu membuat Demo_CPMK4.ipynb, src/demo_view.py, requirements-demo.t
 > lanjut ke analisis tiga kasusu gagal dan perbandingan hipotesis dengan hasil
 
 AI membantu membuat kode dan pertanyaan latihan di Latihan_Analisis.ipynb, menampilkan tiga contoh grid yang sudah ada, serta memeriksa perhitungan metrik dari arsip. AI juga memperbarui petunjuk di README dan logbook. Sel catatan pribadi disediakan kosong untuk pengamatan, penjelasan teori, usulan perbaikan dan keputusan mahasiswa atas hipotesis.
+
+Untuk pengamatan pertama, AI menyalin empat jawaban mahasiswa dari percakapan ke sel catatan tanpa mengubah kata-katanya.
