@@ -50,7 +50,7 @@ Mask eksternal harus seukuran gambar sesudah orientasi EXIF. Putih (>127, atau 1
 ## Data dan izin
 
 - data/raw/01_asli berisi 10 foto HEIC asli. data/raw/02_5054241010 berisi foto bukti per nomor dengan kertas NRP dan tanggal. Hanya foto utama masuk ke eksperimen. Simpan repo privat karena memuat NRP dan EXIF.
-- Pada foto bukti terlihat tangan pemegang kertas. Pemeriksaan visual tidak menemukan wajah orang lain. Status kepemilikan tangan dan izin jika ada orang lain masih perlu dikonfirmasi oleh pemilik foto.
+- Pernyataan izin foto. Saya memotret sendiri seluruh data. Hanya saya yang terlihat, termasuk tangan yang memegang kertas NRP. Tidak ada orang lain yang memerlukan izin dalam foto ini.
 - Foto kamera 3056 × 3056 disesuaikan orientasinya, dipotong persegi di tengah jika perlu, lalu diubah ke 512 × 512 dengan Lanczos. Salinan ini menjadi acuan. Gambar yang dimasukkan ke model sudah dihitamkan pada mask, dengan sisi round(512 × √rasio). Nilai aktual tersimpan di actual_percent.
 - Kelompok tekstur adalah 02, 03, 10. Kelompok struktur adalah 05, 08, 09. Semua foto masuk agregat keseluruhan.
 
@@ -80,7 +80,7 @@ PSNR menggunakan 10 log10(255²/MSE) dalam RGB. SSIM menggunakan rata-rata peta 
 
 ## Latihan membaca gambar dan metrik
 
-Buka [Latihan_Analisis.ipynb](Latihan_Analisis.ipynb) di VS Code. Bagian A menampilkan tiga contoh awal dengan zoom 4×. Untuk memilih gambar lain, jalankan dua sel persiapan lalu ubah pemanggilan `lihat("05", 40)` sesuai nomor foto dan ukuran mask. Untuk mengganti gambar diperlukan folder lokal `results/grids/` dari eksperimen. Pada salinan baru yang belum memiliki folder itu, lihat dulu gambar yang sudah tersimpan di notebook sebelum menjalankan ulang sel gambar.
+Buka [Latihan_Analisis.ipynb](Latihan_Analisis.ipynb) di VS Code. Bagian A menampilkan tiga contoh awal dengan zoom 4×. Pada bagian **Coba cek dugaanmu tentang mask 10%**, bandingkan foto tangga pada 10%, 25% dan 40% dengan acuan tanpa perlu menjalankan ulang eksperimen. Untuk memilih gambar lain, jalankan dua sel persiapan lalu ubah pemanggilan `lihat("05", 40)` sesuai nomor foto dan ukuran mask. Untuk mengganti gambar diperlukan folder lokal `results/grids/` dari eksperimen. Pada salinan baru yang belum memiliki folder itu, lihat dulu gambar yang sudah tersimpan di notebook sebelum menjalankan ulang sel gambar.
 
 Bagian B menghitung ulang tabel dari arsip 20 Desember tanpa menjalankan inferensi. H3 menggunakan selisih berpasangan per foto sebelum perataan, H4 menggunakan median antarfoto, dan H5 menampilkan lima radius pada kelompok tekstur. Isi delapan sel Markdown **Catatan saya** dengan pengamatan dan keputusan sendiri. Simpan [hipotesis awal](HIPOTESIS.md) apa adanya.
 

@@ -44,3 +44,8 @@ Tambahkan entri bertanggal pada setiap sesi berikutnya, termasuk progres minggu 
 - Memeriksa median lima pengukuran pada 130 konfigurasi, menghitung ulang 27 baris ringkasan utama dan 10 baris ringkasan radius. Semua 14 tes otomatis lulus. Enam sel demo berjalan dalam 5,98 detik saat dicoba dengan masukan sintetis 640 × 360 dan mask eksternal. Durasi ini termasuk proses memulai kernel.
 - Menyusun 14 slide dengan template ITS 2027, PDF presentasi dan PDF isian. Memeriksa ulang hasil ekspor, grafik dan tabel. Menguji penyimpanan dan pembacaan kembali 19 kolom pada salinan terpisah. Menyiapkan panduan penjelasan fungsi square untuk latihan demo.
 - Langkah berikutnya adalah melengkapi penilaian pribadi di slide 10–12, memastikan izin foto dan template, mengisi perubahan pribadi dalam deklarasi, merekam video dan memeriksa akses dosen. Daftar selengkapnya ada di [status tugas](STATUS_CPMK4.md).
+
+## 21 Desember 2026 · Pemeriksaan tangga dan izin foto
+
+- Chelsea mengonfirmasi hanya dirinya yang terlihat pada foto. Pernyataan sudah masuk README dan halaman 9 laporan. Dua isian pada halaman 6 memuat pengamatan awal dan dugaan Chelsea tentang ukuran mask. Ketiga isian itu masih bisa diedit.
+- Menjalankan sel pembanding tangga 10%, 25% dan 40% dari arsip lokal. Hasil tersimpan di notebook untuk dibuka saat latihan. Selanjutnya pilih satu detail pada acuan dan periksa posisi yang sama pada ketiga ukuran sebelum menulis kesimpulan sendiri.
