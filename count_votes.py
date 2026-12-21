@@ -1,4 +1,4 @@
-"""Read a Google Forms CSV offline. Never count blank or malformed responses."""
+"""Read Google Forms responses offline. Never count blank or malformed responses."""
 
 from pathlib import Path
 from collections import Counter
@@ -14,9 +14,20 @@ from src.engine import ROOT, METHODS
 @contextmanager
 def open_responses(path):
     """Read a Google Forms download without extracting personal data."""
+    if path.suffix.lower() == ".xlsx":
+        from openpyxl import load_workbook
+
+        book = load_workbook(path, read_only=True, data_only=True)
+        try:
+            if len(book.worksheets) != 1:
+                raise ValueError("Pakai ekspor dengan satu lembar jawaban.")
+            yield iter(book.worksheets[0].values)
+        finally:
+            book.close()
+        return
     if not is_zipfile(path):
         with path.open(encoding="utf-8-sig", newline="") as f:
-            yield f
+            yield csv.reader(f)
         return
     with ZipFile(path) as archive:
         files = [n for n in archive.namelist()
@@ -26,7 +37,7 @@ def open_responses(path):
         with archive.open(files[0]) as raw, TextIOWrapper(
             raw, encoding="utf-8-sig", newline=""
         ) as f:
-            yield f
+            yield csv.reader(f)
 
 
 def count(file, keyfile):
@@ -39,24 +50,27 @@ def count(file, keyfile):
         raise ValueError("Kunci survei tidak valid")
     counts = {q: Counter() for q in questions}
     n = 0
-    with open_responses(file) as f:
-        reader = csv.DictReader(f)
+    with open_responses(file) as reader:
+        headers = next(reader, ())
         columns = {}
-        for col in reader.fieldnames or []:
-            match = re.match(r"^(Q\d{2})(?=_|\W|$)", col.strip().upper())
+        for i, col in enumerate(headers):
+            match = re.match(r"^(Q\d{2})(?=_|\W|$)", str(col).strip().upper())
             if match:
                 q = match[1]
                 if q in columns:
                     raise ValueError("Kolom ganda " + q)
-                columns[q] = col
+                columns[q] = i
         if set(columns) != set(questions):
             raise ValueError("Judul soal harus diawali Q01 sampai Q10")
         for line, row in enumerate(reader, 2):
-            if None in row:
+            if not any(v is not None and v != "" for v in row):
+                continue
+            if len(row) > len(headers):
                 raise ValueError(f"Baris {line} memiliki kolom tambahan")
             for record in key:
                 q = record["question"]
-                choice = (row.get(columns[q]) or "").strip().upper()
+                idx = columns[q]
+                choice = str(row[idx]).strip().upper() if idx < len(row) else ""
                 if choice not in ("A", "B", "C"):
                     raise ValueError(f"Baris {line}, {q} kosong atau tidak valid")
                 counts[q][record[choice]] += 1
@@ -66,16 +80,16 @@ def count(file, keyfile):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("csv", type=Path, help="CSV atau ZIP tanggapan Google Forms")
+    parser.add_argument("file", type=Path, help="XLSX, CSV atau ZIP tanggapan Google Forms")
     args = parser.parse_args()
     folder = ROOT / "results/survey"
-    n, counts = count(args.csv, folder / "kunci_privat.csv")
+    n, counts = count(args.file, folder / "kunci_privat.csv")
     print(n, "respons lengkap. Pastikan minimal 5 responden berbeda.")
     if n < 5:
         raise SystemExit("Belum mencapai minimum 5 respons.")
     total = sum(counts.values(), Counter())
     with (folder / "suara.csv").open("w", newline="") as f:
-        writer = csv.writer(f)
+        writer = csv.writer(f, lineterminator="\n")
         writer.writerow(["question", *METHODS])
         for q, c in [*counts.items(), ("Total", total)]:
             writer.writerow([q, *[c[m] for m in METHODS]])

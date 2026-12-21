@@ -19,3 +19,11 @@ models/
 
 !/data/raw/01_asli/*.heic
 !/data/raw/02_5054241010/*.heic
+
+# Ekspor mentah dari formulir
+*Jawaban*.xlsx
+*Jawaban*.csv
+*Jawaban*.zip
+*Responses*.csv
+*Responses*.zip
+*Responses*.xlsx

@@ -21,3 +21,7 @@ Tambahkan entri bertanggal pada setiap sesi berikutnya, termasuk progres minggu 
 ## 21 Desember 2026 · Persiapan rekap
 - Pemilik formulir melaporkan 11 respons. Jumlah tersebut belum menunjukkan kelengkapan jawaban tiap soal.
 - Menyesuaikan pembaca CSV agar menerima judul dengan garis bawah seperti Q01_versi dan ZIP Google Forms. Menguji urutan kolom berubah, pemetaan A/B/C, kolom ganda, dan jawaban kosong. Sepuluh JPEG di folder unduhan cocok dengan materi survei lokal.
+
+## 21 Desember 2026 · Hasil survei
+- Memeriksa ekspor XLSX. Ada 11 respons lengkap dengan 11 inisial berbeda. Semua soal berisi 11 pilihan yang valid.
+- Mencocokkan pemetaan per soal dengan urutan acak seed 1010 dan menghitung ulang secara terpisah. Hasilnya 74 suara LaMa, 35 MI-GAN dan 1 Telea. Arsip hanya berisi rekap tanpa identitas, cap waktu, atau masukan bebas.

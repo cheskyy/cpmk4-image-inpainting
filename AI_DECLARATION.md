@@ -26,3 +26,5 @@ Masalah yang terdeteksi saat pengujian adalah pemuatan bobot kalibrasi LPIPS lam
 > eh, aku uda ada 11 respons bisa lanjut ke tahap selanjutnya? aku mau setiap ada update an kamu langsung masukan di github dan sini, tambahkan .ipynb untuk mempermudah demo beso
 
 AI membantu menyesuaikan pembaca CSV/ZIP dan menguji pemetaan huruf sesuai nomor soal. Pengujian memakai contoh terpisah dari survei asli. AI tidak mengisi formulir.
+
+AI membantu menambah dukungan XLSX di count_votes.py, memeriksa respons dari ekspor pemilik, menghitung suara per metode dan memeriksa rekap terhadap kunci acak. Rekap di laporan/2026-12-21 berisi statistik deskriptif.

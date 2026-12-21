@@ -1,5 +1,7 @@
 # Penilaian gambar dengan Google Forms
 
+[Rekap 11 respons lengkap, 21 Desember 2026](laporan/2026-12-21/README.md)
+
 ## Teks untuk responden
 
 **Judul**
@@ -38,9 +40,11 @@ Selamat malam, gess! Boleh minta bantuannya buat isi survei tugas Viskom aku? Ad
 
 Gunakan satu ukuran per foto agar survei singkat. Mask 10% untuk 01, 04, 07. Mask 25% untuk 02, 03, 06, 10. Mask 40% untuk 05, 08, 09. Foto dan ukuran ini adalah sampel 10 dari 30 kondisi. Karena tiap foto hanya diuji pada satu ukuran dalam survei, suara tidak mengisolasi efek ukuran mask. Urutan metode diacak per soal dengan seed 1010 dan tetap untuk semua responden. Jangan membagikan kunci privat, folder data/raw, atau grid berlabel metode.
 
-Kumpulkan jawaban dari minimal lima orang berbeda, satu respons per orang. Unduh CSV tanggapan Google Forms, lalu gunakan CSV atau ZIP langsung dengan salah satu perintah di bawah. Simpan data responden di luar Git. Skrip hanya membaca kolom Q01–Q10, memeriksa semua pilihan, lalu menghitung suara per metode untuk setiap soal dan total. Lima respons lengkap menghasilkan 50 suara. Jumlah baris saja tidak menjamin kelima orang berbeda.
+Kumpulkan jawaban dari minimal lima orang berbeda, satu respons per orang. Gunakan salah satu ekspor lengkap dari Forms atau Sheets. XLSX harus berisi satu lembar jawaban. Simpan data responden di luar Git. Skrip hanya memakai kolom Q01–Q10 untuk rekap, memeriksa semua pilihan, lalu menghitung suara per metode untuk setiap soal dan total. Lima respons lengkap menghasilkan 50 suara. Jumlah baris saja tidak menjamin kelima orang berbeda.
 
 ```bash
+python count_votes.py "$HOME/Downloads/Survei Visi Komputer (Jawaban).xlsx"
+# atau
 python count_votes.py "/lokasi/tanggapan.csv"
 # atau
 python count_votes.py "/lokasi/tanggapan.zip"

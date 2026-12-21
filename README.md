@@ -58,6 +58,6 @@ PSNR menggunakan 10 log10(255²/MSE) dalam RGB. SSIM menggunakan rata-rata peta 
 
 ## Penyelesaian tugas
 
-Nilai survei berasal dari respons manusia. Hitung dengan count_votes.py setelah ada minimal lima responden. Mahasiswa menulis sendiri perbandingan hipotesis, interpretasi grafik, dan pembahasan sedikitnya tiga kegagalan dengan gambar, zoom, teori, serta perbaikan. Siapkan video maksimal 8 menit dan 14 slide IF_PPT_Template_1 dalam PPTX dan PDF. Untuk tanggal hipotesis gunakan `git log --diff-filter=A --format='%h %aI' -- HIPOTESIS.md`.
+[Rekap survei 21 Desember](laporan/2026-12-21/) memuat 11 respons lengkap dan 110 suara. Gunakan count_votes.py untuk memperbarui hitungan lokal dari ekspor lengkap. Mahasiswa menulis sendiri perbandingan hipotesis, interpretasi grafik, dan pembahasan sedikitnya tiga kegagalan dengan gambar, zoom, teori, serta perbaikan. Siapkan video maksimal 8 menit dan 14 slide IF_PPT_Template_1 dalam PPTX dan PDF. Untuk tanggal hipotesis gunakan `git log --diff-filter=A --format='%h %aI' -- HIPOTESIS.md`.
 
 Arsip [pengukuran 20 Desember 2026](laporan/2026-12-20/) menyimpan tabel dan grafik dari pengujian awal. Folder results/ berisi keluaran lokal yang bisa dibuat ulang. ZIP untuk Google Forms di results/survey/gambar_google_forms.zip hanya memuat 10 gambar pertanyaan.
