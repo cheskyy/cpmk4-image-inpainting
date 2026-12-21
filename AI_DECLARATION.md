@@ -21,3 +21,8 @@ Lengkapi perubahan yang dilakukan sendiri beserta alasan dan cara verifikasi, se
 AI membantu menyalin file asli tanpa mengubah isinya, mengecek metadata, menyiapkan kode eksperimen dan pengujian, serta menyusun materi pilihan A/B/C. Cakupan kode adalah seluruh run_all.py, demo.py, count_votes.py, src/*.py, tests/*.py dan pembaruan setup.sh. AI juga menyiapkan README, SURVEI, dan pembaruan log proses. Data foto berasal dari kamera pengguna. Tanggapan responden harus dikumpulkan dari manusia.
 
 Masalah yang terdeteksi saat pengujian adalah pemuatan bobot kalibrasi LPIPS lama oleh PyTorch. Inisialisasi awal gagal dengan UnpicklingError. Kode revisi memeriksa hash berkas kalibrasi tetap dari paket lpips 0.1.4 dan memvalidasi tujuh lapisan. Verifikasi meliputi pemeriksaan bahwa citra identik menghasilkan LPIPS nol serta pemeriksaan dengan citra berbeda.
+
+## Rekap dan persiapan demo
+> eh, aku uda ada 11 respons bisa lanjut ke tahap selanjutnya? aku mau setiap ada update an kamu langsung masukan di github dan sini, tambahkan .ipynb untuk mempermudah demo beso
+
+AI membantu menyesuaikan pembaca CSV/ZIP dan menguji pemetaan huruf sesuai nomor soal. Pengujian memakai contoh terpisah dari survei asli. AI tidak mengisi formulir.

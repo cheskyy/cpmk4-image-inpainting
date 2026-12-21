@@ -2,25 +2,48 @@
 
 from pathlib import Path
 from collections import Counter
-import csv, argparse, re
+import argparse
+import csv
+import re
+from contextlib import contextmanager
+from io import TextIOWrapper
+from zipfile import ZipFile, is_zipfile
 from src.engine import ROOT, METHODS
+
+
+@contextmanager
+def open_responses(path):
+    """Read a Google Forms download without extracting personal data."""
+    if not is_zipfile(path):
+        with path.open(encoding="utf-8-sig", newline="") as f:
+            yield f
+        return
+    with ZipFile(path) as archive:
+        files = [n for n in archive.namelist()
+                 if n.lower().endswith(".csv") and not n.startswith("__MACOSX/")]
+        if len(files) != 1:
+            raise ValueError("ZIP tanggapan harus memuat satu CSV.")
+        with archive.open(files[0]) as raw, TextIOWrapper(
+            raw, encoding="utf-8-sig", newline=""
+        ) as f:
+            yield f
 
 
 def count(file, keyfile):
     with keyfile.open() as f:
         key = list(csv.DictReader(f))
     questions = [r["question"] for r in key]
-    if len(set(questions)) != 10 or any(
+    if sorted(questions) != [f"Q{i:02}" for i in range(1, 11)] or any(
         set(row[k] for k in "ABC") != set(METHODS) for row in key
     ):
         raise ValueError("Kunci survei tidak valid")
     counts = {q: Counter() for q in questions}
     n = 0
-    with file.open(encoding="utf-8-sig", newline="") as f:
+    with open_responses(file) as f:
         reader = csv.DictReader(f)
         columns = {}
         for col in reader.fieldnames or []:
-            match = re.match(r"^(Q\d{2})\b", col.strip())
+            match = re.match(r"^(Q\d{2})(?=_|\W|$)", col.strip().upper())
             if match:
                 q = match[1]
                 if q in columns:
@@ -29,6 +52,8 @@ def count(file, keyfile):
         if set(columns) != set(questions):
             raise ValueError("Judul soal harus diawali Q01 sampai Q10")
         for line, row in enumerate(reader, 2):
+            if None in row:
+                raise ValueError(f"Baris {line} memiliki kolom tambahan")
             for record in key:
                 q = record["question"]
                 choice = (row.get(columns[q]) or "").strip().upper()
@@ -41,7 +66,7 @@ def count(file, keyfile):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    parser.add_argument("csv", type=Path)
+    parser.add_argument("csv", type=Path, help="CSV atau ZIP tanggapan Google Forms")
     args = parser.parse_args()
     folder = ROOT / "results/survey"
     n, counts = count(args.csv, folder / "kunci_privat.csv")

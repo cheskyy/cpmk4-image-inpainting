@@ -38,10 +38,16 @@ Selamat malam, gess! Boleh minta bantuannya buat isi survei tugas Viskom aku? Ad
 
 Gunakan satu ukuran per foto agar survei singkat. Mask 10% untuk 01, 04, 07. Mask 25% untuk 02, 03, 06, 10. Mask 40% untuk 05, 08, 09. Foto dan ukuran ini adalah sampel 10 dari 30 kondisi. Karena tiap foto hanya diuji pada satu ukuran dalam survei, suara tidak mengisolasi efek ukuran mask. Urutan metode diacak per soal dengan seed 1010 dan tetap untuk semua responden. Jangan membagikan kunci privat, folder data/raw, atau grid berlabel metode.
 
-Kumpulkan jawaban dari minimal lima orang berbeda, satu respons per orang. Unduh CSV tanggapan Google Forms, ekstrak jika berupa ZIP, dan gunakan file CSV dengan perintah di bawah. Simpan data responden di luar Git. Skrip hanya membaca kolom Q01–Q10, memeriksa semua pilihan, lalu menghitung suara per metode untuk setiap soal dan total. Lima respons lengkap menghasilkan 50 suara. Jumlah baris saja tidak menjamin kelima orang berbeda.
+Kumpulkan jawaban dari minimal lima orang berbeda, satu respons per orang. Unduh CSV tanggapan Google Forms, lalu gunakan CSV atau ZIP langsung dengan salah satu perintah di bawah. Simpan data responden di luar Git. Skrip hanya membaca kolom Q01–Q10, memeriksa semua pilihan, lalu menghitung suara per metode untuk setiap soal dan total. Lima respons lengkap menghasilkan 50 suara. Jumlah baris saja tidak menjamin kelima orang berbeda.
 
 ```bash
 python count_votes.py "/lokasi/tanggapan.csv"
+# atau
+python count_votes.py "/lokasi/tanggapan.zip"
 ```
 
 Output ada di results/survey/suara.csv. Simpan salinan kunci dan gambar yang dipakai saat survei dibuka agar pemetaan tidak berubah.
+
+Judul seperti `Q01_versi mana yang paling realistis?` juga terbaca. Nomor soal menentukan kunci meskipun urutan kolom berubah. Jika ada jawaban kosong, periksa nomor baris dan soal yang dilaporkan. Jangan menebak pilihan responden. File keluaran lama tidak diperbarui bila validasi gagal.
+
+Sebelum melaporkan hasil, pastikan gambar tiap soal sesuai nomor Q01–Q10. Jumlah suara tiap soal harus sama dengan banyak respons lengkap. Total seluruh metode harus sepuluh kali jumlah respons lengkap. Persentase suara masing-masing metode dihitung terhadap total tersebut.

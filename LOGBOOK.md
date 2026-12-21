@@ -17,3 +17,7 @@ Tambahkan entri bertanggal pada setiap sesi berikutnya, termasuk progres minggu 
 - Inferensi dijalankan melalui modul src.generate dan dilanjutkan dengan run_all.py --reports-only. Tersedia 30 grid dengan zoom, 90 baris utama dan 50 baris ablation. PSNR, SSIM dan LPIPS dihitung pada mask serta seluruh gambar. Pemeriksaan memakai Apple M4, CPU, 16 GB memori.
 - Memperbaiki pemuatan kalibrasi LPIPS pada PyTorch dan menguji kembali. Sembilan pengujian lulus. Demo dengan file input dan mask bebas dari uji sintetis memakai radius 7.
 - Membuat 10 soal visual acak tanpa nama metode dan EXIF. Google Forms belum diterbitkan dan respons belum dikumpulkan. Berikutnya kumpulkan minimal lima responden, rekap suara, lalu kerjakan interpretasi pribadi, tiga kasus gagal, presentasi, dan video.
+
+## 21 Desember 2026 · Persiapan rekap
+- Pemilik formulir melaporkan 11 respons. Jumlah tersebut belum menunjukkan kelengkapan jawaban tiap soal.
+- Menyesuaikan pembaca CSV agar menerima judul dengan garis bawah seperti Q01_versi dan ZIP Google Forms. Menguji urutan kolom berubah, pemetaan A/B/C, kolom ganda, dan jawaban kosong. Sepuluh JPEG di folder unduhan cocok dengan materi survei lokal.
