@@ -27,3 +27,5 @@ LaMa mendapat suara terbanyak pada tujuh soal, MI-GAN pada dua soal. Pada Q01 ke
 ## Pemeriksaan
 
 Sumber berupa ekspor Google Forms pada lembar Jawaban Formulir 1, kolom C–L. Seluruh 110 isian berisi A, B, atau C. Terdapat 11 inisial berbeda. Inisial saja tidak membuktikan identitas. Perhitungan mengasumsikan gambar pada formulir sesuai nomor berkas Q01–Q10. Setiap baris pada [rekap](suara.csv) selain total berjumlah 11. Lihat [cara menghitung ulang](../../SURVEI.md) untuk ekspor berikutnya.
+
+![Suara per metode dan per foto](survei.png)

@@ -4,6 +4,17 @@ EA234503 Visi Komputer ITS · 5054241010 · Track I
 
 Tiga digit terakhir 010 dibaca dari kanan. D1 genap menentukan inpainting. D2 mod 3 = 1 menentukan model deep learning kedua, yaitu MI-GAN. D3 mod 3 = 0 menentukan mask persegi 10%, 25%, dan 40%. Lihat [hipotesis awal](HIPOTESIS.md), [logbook](LOGBOOK.md), dan [deklarasi AI](AI_DECLARATION.md).
 
+## Demo di VS Code
+
+Buka [Demo_CPMK4.ipynb](Demo_CPMK4.ipynb) dari folder proyek. Pilih kernel **CPMK4 Inpainting (Python 3.11)** atau interpreter `.venv/bin/python`. Model perlu tersedia di Mac sebelum presentasi. Klik **Run All** untuk latihan keramik. Sel survei memakai [rekap anonim](laporan/2026-12-21/suara.csv) tanpa perlu membuka Google Forms. Masukan baru tidak mengubah arsip eksperimen.
+
+1. Saat menunggu giliran, jalankan bagian 1 untuk memuat bobot sekali.
+2. Di bagian 2, isi `FOTO` dan `MASK` dengan lokasi berkas dari dosen. Jalankan sel dan pastikan area putih sesuai bagian yang ingin diisi. Bila hitam yang menandai lubang, pilih `BALIK = True`. Untuk latihan tanpa berkas mask, gunakan `MASK = None` dan ubah `PERSEN`.
+3. Jalankan bagian 3 untuk membandingkan tiga metode dan zoom. Gunakan **Shift + Enter** untuk menjalankan satu sel.
+4. Ubah `RADIUS` di bagian 4 dan jalankan hanya sel itu untuk membandingkan Telea dengan radius 3. Bagian 5 dan 6 hanya menampilkan hasil arsip.
+
+Untuk instalasi baru, jalankan `./setup.sh`. Jika bobot dan dependensi eksperimen sudah ada, cukup jalankan `uv pip install --python .venv/bin/python -r requirements-demo.txt`. Opsional, daftarkan kernel bernama dengan `.venv/bin/python -m ipykernel install --user --name cpmk4-inpainting --display-name "CPMK4 Inpainting (Python 3.11)"`.
+
 ## Menjalankan eksperimen
 
 Diuji dengan macOS Apple Silicon, Python 3.11, uv, curl dan shasum. Dari akar repositori lakukan instalasi sekali dengan internet. Skrip mengunduh bobot dan menyiapkan LPIPS. Model disimpan lokal di models/ dan diabaikan Git.
@@ -23,7 +34,7 @@ python demo.py --image data/raw/01_asli/05_tangga.heic --percent 40 --radius 3
 python demo.py --image results/images/05_ref.png --mask results/images/mask_40.png --radius 7
 ```
 
-Mask eksternal harus seukuran gambar sesudah orientasi EXIF. Putih (>127) menandai area hilang. Untuk mask eksternal, program mempertahankan seluruh bingkai dengan padding ke persegi, lalu penskalaan ke 512 px. Untuk persentase otomatis, program menggunakan potongan tengah seperti eksperimen. Hasil berurutan di results/demo/comparison.png adalah input, Telea, LaMa dan MI-GAN. Radius hanya mengubah Telea. Demo tidak menganggap tersedia acuan pada input baru. Uji pola sintetis awal tetap tersedia lewat ./Benchmark.command.
+Mask eksternal harus seukuran gambar sesudah orientasi EXIF. Putih (>127, atau 1 pada mask biner 0/1) menandai area hilang. Gunakan `--invert` jika lubang ditandai hitam. Untuk mask eksternal, program mempertahankan seluruh bingkai dengan padding ke persegi, lalu penskalaan ke 512 px. Untuk persentase otomatis, program menggunakan potongan tengah seperti eksperimen. Hasil berurutan di results/demo/comparison.png adalah input, Telea, LaMa dan MI-GAN. Radius hanya mengubah Telea. Demo tidak menganggap tersedia acuan pada input baru. Uji pola sintetis awal tetap tersedia lewat ./Benchmark.command.
 
 ## Data dan izin
 

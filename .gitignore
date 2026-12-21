@@ -27,3 +27,5 @@ models/
 *Responses*.csv
 *Responses*.zip
 *Responses*.xlsx
+
+.ipynb_checkpoints/

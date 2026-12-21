@@ -28,3 +28,5 @@ Masalah yang terdeteksi saat pengujian adalah pemuatan bobot kalibrasi LPIPS lam
 AI membantu menyesuaikan pembaca CSV/ZIP dan menguji pemetaan huruf sesuai nomor soal. Pengujian memakai contoh terpisah dari survei asli. AI tidak mengisi formulir.
 
 AI membantu menambah dukungan XLSX di count_votes.py, memeriksa respons dari ekspor pemilik, menghitung suara per metode dan memeriksa rekap terhadap kunci acak. Rekap di laporan/2026-12-21 berisi statistik deskriptif.
+
+AI juga membantu membuat Demo_CPMK4.ipynb, src/demo_view.py, requirements-demo.txt, tests/test_demo.py, revisi fungsi input pada demo.py dan pembaruan dokumentasi serta setup.sh. Verifikasi dilakukan dengan menjalankan notebook dari kernel baru untuk foto keramik dan pasangan foto-mask eksternal, lalu memeriksa hasil dan piksel di luar mask.

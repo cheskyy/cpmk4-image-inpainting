@@ -25,3 +25,8 @@ Tambahkan entri bertanggal pada setiap sesi berikutnya, termasuk progres minggu 
 ## 21 Desember 2026 · Hasil survei
 - Memeriksa ekspor XLSX. Ada 11 respons lengkap dengan 11 inisial berbeda. Semua soal berisi 11 pilihan yang valid.
 - Mencocokkan pemetaan per soal dengan urutan acak seed 1010 dan menghitung ulang secara terpisah. Hasilnya 74 suara LaMa, 35 MI-GAN dan 1 Telea. Arsip hanya berisi rekap tanpa identitas, cap waktu, atau masukan bebas.
+
+## 21 Desember 2026 · Latihan demo
+- Memasang kernel Python 3.11 dan memeriksa checksum kedua bobot. Notebook menggunakan fungsi pemrosesan input yang sama dengan demo.py.
+- Menjalankan enam sel kode dari kernel baru. Contoh keramik dengan mask 25% selesai dalam 8,89 detik dan uji sintetis 640 × 360 dengan mask bebas selesai dalam 6,53 detik. Waktu ini mencakup pemuatan model, inferensi, visualisasi, dan pembacaan arsip pada masing-masing percobaan.
+- Membandingkan radius 3 dengan 9 untuk keramik dan 3 dengan 7 untuk input eksternal. Tidak ada perubahan di luar mask. Uji jalur terminal dengan input eksternal juga berhasil. Seluruh 14 tes otomatis lulus.

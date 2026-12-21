@@ -2,7 +2,7 @@
 set -eu
 cd "$(dirname "$0")"
 if [ ! -x .venv/bin/python ]; then uv venv --python 3.11 .venv; fi
-uv pip install --python .venv/bin/python -r requirements.txt
+uv pip install --python .venv/bin/python -r requirements-demo.txt
 mkdir -p models
 fetch_model() {
   if [ ! -f "models/$1.onnx" ]; then
