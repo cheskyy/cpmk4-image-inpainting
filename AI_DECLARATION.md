@@ -49,3 +49,5 @@ OpenAI Codex membantu menata slide 1–14 dan catatan pembicara memakai template
 **Bagian yang dikerjakan mahasiswa.** Mahasiswa memotret data pribadi, memilih MI-GAN, menyusun formulir Google Forms secara manual dan menyampaikan pengamatan foto tangga. Sebelum pengumpulan, tambahkan bagian yang benar-benar kamu perbaiki atau tulis ulang sendiri, alasan perubahan dan cara memeriksa hasilnya.
 
 **Pembaruan setelah konfirmasi.** Mahasiswa mengonfirmasi bahwa hanya dirinya yang terlihat pada foto. AI memasukkan pernyataan tersebut ke README dan halaman 9, merangkum dua catatan mahasiswa pada halaman 6, serta menambahkan pertanyaan panduan. Sel tambahan di Latihan_Analisis.ipynb menampilkan foto 05 pada tiga ukuran mask untuk memeriksa dugaan mahasiswa. Dugaan itu belum menjadi kesimpulan.
+
+**Latihan H1–H5.** AI menyalin lima tanggapan awal mahasiswa ke bagian B Latihan_Analisis.ipynb dan menambahkan petunjuk untuk membaca tabel. Jawaban setelah memeriksa data tetap disediakan untuk diisi mahasiswa.

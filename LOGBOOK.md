@@ -49,3 +49,7 @@ Tambahkan entri bertanggal pada setiap sesi berikutnya, termasuk progres minggu 
 
 - Chelsea mengonfirmasi hanya dirinya yang terlihat pada foto. Pernyataan sudah masuk README dan halaman 9 laporan. Dua isian pada halaman 6 memuat pengamatan awal dan dugaan Chelsea tentang ukuran mask. Ketiga isian itu masih bisa diedit.
 - Menjalankan sel pembanding tangga 10%, 25% dan 40% dari arsip lokal. Hasil tersimpan di notebook untuk dibuka saat latihan. Selanjutnya pilih satu detail pada acuan dan periksa posisi yang sama pada ketiga ukuran sebelum menulis kesimpulan sendiri.
+
+## 21 Desember 2026 · Latihan membaca H1–H5
+
+- Menyimpan lima tanggapan awal mahasiswa di bagian B notebook latihan, terpisah dari keputusan akhir. Memeriksa kembali satuan dan kelompok foto pada tabel. Mulai dari SSIM pada foto tangga, jendela dan pagar dengan mask 40%.
