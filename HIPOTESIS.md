@@ -27,3 +27,9 @@ Ketika luas bagian yang hilang meningkat dari 10% menjadi 40%, metode mana yang 
 
 ## Rekam perubahan
 Pertahankan commit awal. Jika ada perubahan rancangan, catat tanggal, alasan, dan apakah hasil foto pribadi sudah dilihat di LOGBOOK.md. Mahasiswa menulis sendiri perbandingan hipotesis dengan hasil setelah eksperimen.
+
+## Catatan setelah eksperimen · 22 Desember 2026
+
+### Kasus 1 · Tangga, MI-GAN, mask 40%
+
+Menurutku, saat mask menutupi 40% foto, banyak informasi penting ikut hilang, terutama bentuk dan posisi anak tangga. Petunjuk yang tersisa terlalu sedikit untuk mengenali susunan tangga secara utuh. Akibatnya, MI-GAN kesulitan memperkirakan bentuk tangga di bagian yang tertutup.
