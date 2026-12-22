@@ -7,7 +7,8 @@ EA234503 Visi Komputer ITS · 5054241010 · Track I
 **[Cek yang belum selesai](STATUS_CPMK4.md)** sebelum mengumpulkan. Slide 10–12 masih memerlukan keputusan dan penjelasan pribadi.
 
 - [PowerPoint 14 slide](presentation/CPMK4_5054241010.pptx) dan [versi PDF](presentation/CPMK4_5054241010.pdf)
-- [Template laporan PDF yang bisa diisi](laporan/Template_Laporan_CPMK4_5054241010.pdf) dengan grafik, foto, skor dan kolom jawaban pribadi
+- [Laporan berisi catatan Chelsea](laporan/Laporan_CPMK4_5054241010.pdf) dan [template awal](laporan/Template_Laporan_CPMK4_5054241010.pdf)
+- [Penjelasan tiga kasus dan cara membaca angka H1–H5](laporan/2026-12-22/)
 - [Notebook demo](Demo_CPMK4.ipynb) dan [panduan rekaman serta penjelasan kode](PANDUAN_DEMO.md)
 - [Lembar latihan analisis](Latihan_Analisis.ipynb) dan [hasil 11 responden](laporan/2026-12-21/)
 
@@ -82,7 +83,7 @@ PSNR menggunakan 10 log10(255²/MSE) dalam RGB. SSIM menggunakan rata-rata peta 
 
 Buka [Latihan_Analisis.ipynb](Latihan_Analisis.ipynb) di VS Code. Bagian A menampilkan tiga contoh awal dengan zoom 4×. Pada bagian **Coba cek dugaanmu tentang mask 10%**, bandingkan foto tangga pada 10%, 25% dan 40% dengan acuan tanpa perlu menjalankan ulang eksperimen. Untuk memilih gambar lain, jalankan dua sel persiapan lalu ubah pemanggilan `lihat("05", 40)` sesuai nomor foto dan ukuran mask. Untuk mengganti gambar diperlukan folder lokal `results/grids/` dari eksperimen. Pada salinan baru yang belum memiliki folder itu, lihat dulu gambar yang sudah tersimpan di notebook sebelum menjalankan ulang sel gambar.
 
-Bagian B menghitung ulang tabel dari arsip 20 Desember tanpa menjalankan inferensi. H3 menggunakan selisih berpasangan per foto sebelum perataan, H4 menggunakan median antarfoto, dan H5 menampilkan lima radius pada kelompok tekstur. Isi delapan sel Markdown **Catatan saya** dengan pengamatan dan keputusan sendiri. Simpan [hipotesis awal](HIPOTESIS.md) apa adanya.
+Bagian B menghitung ulang tabel dari arsip 20 Desember tanpa menjalankan inferensi. H3 menggunakan selisih berpasangan per foto sebelum perataan, H4 menggunakan median antarfoto, dan H5 menampilkan lima radius pada kelompok tekstur. Bagian C membandingkan bagian tengah yang sama pada tangga, keset dan keramik. Periksa catatan awal pada bagian A dan B, lalu tulis alasan dan keputusan sendiri. Simpan [hipotesis awal](HIPOTESIS.md) apa adanya.
 
 ## Penyelesaian tugas
 

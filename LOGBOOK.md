@@ -1,11 +1,18 @@
-# Logbook · 5054241010
+# Logbook eksperimen inpainting
+
+**Chelsea · 5054241010 · Minggu 16 · 20–22 Desember 2026**
+
+| Tanggal | Kegiatan | Bukti di Git |
+|---|---|---|
+| 20 Desember | Uji perangkat, hipotesis, foto dan eksperimen | `78f4472`, `9a313f2`, `8fead0c`, `55ecc88`, `4ca4db1` |
+| 21 Desember | Survei, demo, pengamatan tangga dan presentasi | `895cbf4`, `e9c5c20`, `7f2d644`, `b32bd5b`, `2d655ea` |
+| 22 Desember | Catatan awal H1–H5 dan pemeriksaan materi | `2940c63` dan catatan pemeriksaan di bawah |
+
 ## 20 Desember 2026 · Persiapan
 - Pembacaan NRP menghasilkan Track I. Dipilih Telea, LaMa FP32, dan MI-GAN Pipeline V2 pada CPU Apple M4 dengan memori 16 GB.
 - Uji teknis awal memakai pola sintetis 512 × 512. Median total tiga metode sekitar 2,45–2,47 detik untuk tiap ukuran mask setelah pemanasan. Uji pola sintetis belum mengukur kualitas pada foto pribadi.
 - Repositori lokal dibuat dan lingkungan Python 3.11 dipisahkan di dalam proyek. Kedua checksum cocok. Uji ulang pola sintetis dengan mask bebas berhasil.
 - Langkah berikutnya adalah meninjau hipotesis dan menyiapkan pasangan foto beserta izin. Belum ada eksperimen dengan foto pribadi.
-
-Tambahkan entri bertanggal pada setiap sesi berikutnya, termasuk progres minggu 16. Catat percobaan, hasil singkat, dan keputusan berikutnya.
 
 ## 20 Desember 2026 · Data sebelum inferensi
 - Memeriksa 10 pasangan HEIC Samsung Galaxy A36 5G (3056 × 3056). NRP dan tanggal 20 Desember 2026 sesuai. Nama lokal diseragamkan berdasarkan nomor. JPEG lama tanpa EXIF tidak digunakan.
@@ -50,6 +57,14 @@ Tambahkan entri bertanggal pada setiap sesi berikutnya, termasuk progres minggu 
 - Chelsea mengonfirmasi hanya dirinya yang terlihat pada foto. Pernyataan sudah masuk README dan halaman 9 laporan. Dua isian pada halaman 6 memuat pengamatan awal dan dugaan Chelsea tentang ukuran mask. Ketiga isian itu masih bisa diedit.
 - Menjalankan sel pembanding tangga 10%, 25% dan 40% dari arsip lokal. Hasil tersimpan di notebook untuk dibuka saat latihan. Selanjutnya pilih satu detail pada acuan dan periksa posisi yang sama pada ketiga ukuran sebelum menulis kesimpulan sendiri.
 
-## 21 Desember 2026 · Latihan membaca H1–H5
+## 22 Desember 2026 · Latihan membaca H1–H5
 
 - Menyimpan lima tanggapan awal mahasiswa di bagian B notebook latihan, terpisah dari keputusan akhir. Memeriksa kembali satuan dan kelompok foto pada tabel. Mulai dari SSIM pada foto tangga, jendela dan pagar dengan mask 40%.
+
+## 22 Desember 2026 · Pemeriksaan tiga kasus dan bahan presentasi
+
+- Mencatat pilihan Chelsea untuk perbandingan tangga pada mask 10%, perubahan warna dan motif wajah keset pada MI-GAN, serta garis keramik yang memudar pada Telea. Survei foto tangga tetap mengacu pada mask 40%.
+- Menambahkan uji pembanding pada bagian C notebook. Untuk tangga dan keset, bagian tengah yang sama diukur pada tiga luas mask MI-GAN. Untuk keramik, Telea diuji pada radius 1, 3 dan 9 dengan mask 10%. Hasil radius 3 sama dengan keluaran awal. Piksel di luar mask tetap sama dalam sembilan pemeriksaan.
+- Menjalankan notebook analisis dari kernel baru sampai selesai, termasuk memanggil ulang fungsi lihat setelah sel tambahan. Seluruh 14 tes otomatis juga lulus. Pengukuran tambahan disimpan terpisah dari tabel H1–H5.
+- Memperbarui slide 10–14, mengekspor PDF dan menyimpan laporan isian terpisah dari template. Menyamakan tanggal latihan H1–H5 dengan commit 2940c63 dan mencocokkan sumber angka dengan arsip. Catatan awal tetap dibedakan dari keputusan pribadi.
+- Berikutnya, periksa lagi keputusan H1–H5 dan tulis penyebab serta perbaikan tiap kasus dengan bahasa sendiri. Lengkapi slide terkait, rekam video dengan wajah dan suara, lalu periksa akses sebelum mengumpulkan.
