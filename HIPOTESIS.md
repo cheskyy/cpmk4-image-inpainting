@@ -115,3 +115,23 @@ Rata-rata penurunan dihitung dari selisih SSIM 10% dikurangi SSIM 40% pada setia
 **Kenapa aku berhati-hati dengan selisihnya?** Rata-rata penurunan SSIM MI-GAN hanya 0,001040 lebih besar daripada Telea. Saat dicek per foto, selisihnya berubah arah. Pada foto seprei, SSIM Telea turun 0,114840 lebih banyak daripada MI-GAN. Sebaliknya, pada foto jendela, SSIM MI-GAN turun 0,151632 lebih banyak daripada Telea. Pada beberapa foto, SSIM justru naik. Dengan 10 foto dan hasil yang bervariasi, menurutku selisih rata-rata sekecil ini belum cukup untuk menyimpulkan bahwa MI-GAN secara umum lebih sensitif daripada Telea.
 
 **Dugaanku tentang MI-GAN.** Semakin luas bagian yang tertutup, semakin banyak isi gambar yang harus ditebak generator dengan semakin sedikit petunjuk dari foto. Hasilnya bisa terlihat masuk akal meskipun bentuk atau detailnya berbeda dari foto asli.
+
+### H4 · Kecepatan pemrosesan pada CPU Apple M4
+
+**Keputusanku.** Hasilnya mendukung H4. Urutan kecepatannya persis seperti prediksiku pada ketiga ukuran mask. Telea paling cepat, disusul MI-GAN, lalu LaMa.
+
+**Bukti pengukuran.** Tabel ini menunjukkan median waktu pemrosesan satu foto dalam detik. Setelah satu kali pemanasan, setiap konfigurasi diukur lima kali. Aku memakai median lima pengukuran untuk tiap foto, lalu mengambil median dari 10 foto. Rasio waktu dihitung dari [angka asli sebelum pembulatan](laporan/2026-12-20/timing.csv).
+
+| Mask | Telea (detik) | MI-GAN (detik) | LaMa (detik) | MI-GAN ÷ Telea | LaMa ÷ MI-GAN |
+|---|---:|---:|---:|---:|---:|
+| 10% | 0,013 | 0,349 | 2,125 | 27,11× | 6,09× |
+| 25% | 0,029 | 0,352 | 2,155 | 12,33× | 6,13× |
+| 40% | 0,045 | 0,334 | 2,140 | 7,38× | 6,41× |
+
+Pada mask 10%, Telea hanya membutuhkan 0,013 detik per foto. MI-GAN membutuhkan 0,349 detik dan LaMa 2,125 detik. Tergantung luas mask, waktu MI-GAN sekitar 7 sampai 27 kali waktu Telea. Waktu LaMa sekitar 6 kali waktu MI-GAN pada ketiga ukuran mask.
+
+**Kenapa waktu Telea bertambah?** Telea mengisi piksel yang hilang dari tepi menuju tengah dengan menghitung warna dari piksel di sekitarnya. Makin luas mask, makin banyak piksel yang harus diisi. Saat luas mask naik dari 10% ke 25%, waktu Telea bertambah 15,7 milidetik. Dari 25% ke 40%, tambahannya 16,7 milidetik. Jadi, dalam rentang yang aku uji, kenaikan waktunya hampir sama untuk setiap tambahan 15 poin persentase luas mask.
+
+Waktu MI-GAN dan LaMa relatif stabil. Pada ketiga percobaan, [program](src/engine.py#L49-L69) tetap mengirim gambar dan mask berukuran 512 × 512 piksel ke kedua model. Yang berubah hanya luas bagian yang ditutup.
+
+**Batas kesimpulanku.** Aku baru menguji satu ukuran gambar dan satu implementasi tiap metode pada [Apple M4 dengan RAM 16 GB](laporan/2026-12-20/device.json). Urutannya mungkin sama pada CPU lain, tetapi aku belum bisa memastikan hasilnya berlaku untuk semua perangkat.
