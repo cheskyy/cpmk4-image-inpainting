@@ -33,3 +33,9 @@ Pertahankan commit awal. Jika ada perubahan rancangan, catat tanggal, alasan, da
 ### Kasus 1 · Tangga, MI-GAN, mask 40%
 
 Menurutku, saat mask menutupi 40% foto, banyak informasi penting ikut hilang, terutama bentuk dan posisi anak tangga. Petunjuk yang tersisa terlalu sedikit untuk mengenali susunan tangga secara utuh. Akibatnya, MI-GAN kesulitan memperkirakan bentuk tangga di bagian yang tertutup.
+
+### Kasus 2 · Keset, MI-GAN, mask 25%
+
+Menurutku, meskipun mask hanya menutupi 25% foto, bagian yang tertutup justru memuat detail khas dari motif wajah, seperti bentuk mata, mulut, dan garis wajah. Akibatnya, MI-GAN kesulitan menebak detail yang hilang. Warna dan polanya sekilas terlihat mirip, tetapi bentuk wajahnya berbeda dari motif asli.
+
+Dari foto ini, aku menduga keberhasilan rekonstruksi juga dipengaruhi oleh kerumitan objek dan detail apa saja yang tertutup, selain luas mask.
