@@ -53,3 +53,7 @@ Untuk mengecek hasilnya, aku akan membandingkan hasil awal dan hasil perbaikan p
 ### Kasus 3 · Keramik, Telea, mask 10%
 
 Menurutku, Telea kesulitan menyambungkan garis antarkeramik karena garisnya tipis. Di tepi mask, hanya sedikit piksel yang mewakili garis itu, sedangkan warna keramik di sekitarnya jauh lebih dominan. Saat mengisi bagian yang hilang, Telea menggunakan rata-rata berbobot dari piksel di sekitarnya. Aku menduga warna garis ikut tercampur dengan warna keramik sehingga garisnya makin samar dan akhirnya tidak terlihat di bagian tengah.
+
+**Usulan perbaikan**
+
+Menurutku, mengubah radius Telea saja belum cukup. Bagian garis yang tertutup mask sudah hilang, jadi memperbesar radius tidak langsung memberi tahu Telea bagaimana garis itu harus tersambung. Aku ingin menyambungkan dulu kedua ujung garis yang masih terlihat di tepi mask, lalu mengisi warna keramik di sekitarnya. Cara ini belum diuji.
