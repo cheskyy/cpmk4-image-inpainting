@@ -49,3 +49,7 @@ Saat mask diperkecil dari 40% ke 25% lalu 10%, SSIM naik dari 0,2119 ke 0,2243 l
 Aku ingin mencoba rekonstruksi bertahap. Pertama, model memperkirakan bentuk mata, mulut, dan garis wajah lewat garis tepi atau sketsa. Setelah itu, model mengisi warna dan teksturnya. Aku juga ingin mencoba memotong gambar di sekitar motif wajah dan menyesuaikan model dengan gaya gambar pada keset. Pendekatan ini belum diuji dalam eksperimen ini.
 
 Untuk mengecek hasilnya, aku akan membandingkan hasil awal dan hasil perbaikan pada foto dan mask yang sama. Selain SSIM untuk kemiripan struktur, aku akan melihat LPIPS untuk kemiripan visual. Aku juga akan mencocokkan bentuk dan posisi mata, mulut, serta garis wajah dengan foto asli.
+
+### Kasus 3 · Keramik, Telea, mask 10%
+
+Menurutku, Telea kesulitan menyambungkan garis antarkeramik karena garisnya tipis. Di tepi mask, hanya sedikit piksel yang mewakili garis itu, sedangkan warna keramik di sekitarnya jauh lebih dominan. Saat mengisi bagian yang hilang, Telea menggunakan rata-rata berbobot dari piksel di sekitarnya. Aku menduga warna garis ikut tercampur dengan warna keramik sehingga garisnya makin samar dan akhirnya tidak terlihat di bagian tengah.
