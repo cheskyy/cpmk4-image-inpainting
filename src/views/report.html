@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hasil inpainting · Visi Komputer ITS</title>
+  <style>$css</style>
+</head>
+<body>
+<header id="atas"><div class="wrap">
+  <a class="brand" href="#atas"><span aria-hidden="true"></span>Visi Komputer <small>CPMK 4</small></a>
+  <nav aria-label="Bagian laporan">
+    <a href="#galeri">Galeri</a><a href="#skor">Skor</a><a href="#radius">Radius</a>
+    <a href="#hipotesis">Hipotesis</a><a href="#survei">Survei</a>
+  </nav>
+  <a class="pdf" href="${prefix}Laporan_CPMK4_5054241010.pdf">Laporan PDF ↗</a>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div class="kicker">$edition</div>
+    <h1>Perbandingan hasil inpainting</h1>
+    <p>Bagian tengah dari 10 foto ditutup dengan mask persegi. Bandingkan cara Telea, LaMa dan MI-GAN mengisi bagian yang hilang dengan foto asli di kolom paling kanan.</p>
+  </div>
+  <section id="galeri" aria-label="Galeri 30 perbandingan">
+    <div class="controls" hidden>
+      <label>Foto <select id="photo">$options</select></label>
+      <div class="masks" role="group" aria-label="Luas mask">Luas mask
+        <button data-mask="10" aria-pressed="false">10%</button>
+        <button data-mask="25" aria-pressed="true">25%</button>
+        <button data-mask="40" aria-pressed="false">40%</button>
+      </div>
+    </div>
+    <p class="mobile">Geser gambar dan tabel ke samping untuk melihat semua kolom.</p>
+    <div id="status" role="status" class="sr"></div>
+    $panels
+    <p class="caption">PSNR (dB) dan SSIM yang lebih tinggi menunjukkan hasil yang lebih dekat dengan acuan. Untuk LPIPS, pilih nilai yang lebih rendah. Waktu diukur dalam detik per foto.</p>
+  </section>
+  <section id="skor">
+    <div class="kicker">01 &nbsp; / &nbsp; Pengukuran</div>
+    <h2>Rata-rata skor dari 90 hasil</h2>
+    <p>PSNR mengukur kesalahan nilai piksel, SSIM membandingkan struktur, dan LPIPS mengukur jarak antarfitur visual. Kolom berwarna menunjukkan area yang ditutup. Di luar area itu, piksel tetap sama dengan foto asli.</p>
+    <p>Setiap foto punya bobot yang sama. Waktu proses memakai median setelah satu pemanasan dan lima pengulangan pada CPU Apple M4.</p>
+    $groups
+  </section>
+  <section id="radius">
+    <div class="kicker">02 &nbsp; / &nbsp; Telea</div>
+    <h2>Apa pengaruh radius?</h2>
+    <p>Radius menentukan seberapa jauh Telea mencari piksel tetangga. Mask tetap 25% dan radius berubah dari 1 sampai 9 piksel. Tabel merangkum 10 foto. Garis jingga pada grafik hanya mencakup tiga foto bertekstur yang dipakai untuk H5.</p>
+    <a href="$plot/ablation.png"><img loading="lazy" src="$plot/ablation.png" alt="Perubahan PSNR, SSIM dan LPIPS terhadap radius Telea. Buka ukuran penuh."></a>
+    $radii
+  </section>
+  <section id="hipotesis">
+    <div class="kicker">03 &nbsp; / &nbsp; Analisis tugas · 22 Desember 2026</div>
+    <h2>Hasil pengujian lima hipotesis</h2>
+    <p>Keputusan ini mengikuti kriteria awal dan data eksperimen 20 Desember. Lihat halaman 5–9 di <a href="${prefix}Laporan_CPMK4_5054241010.pdf#page=5">laporan lengkap</a> untuk alasan dan batas kesimpulan.</p>
+    <ol>$decisions</ol>
+    <h3>Tiga kasus yang perlu dilihat lebih dekat</h3>
+    <p>Gunakan tautan di bawah untuk membandingkan bagian yang berubah. Usulan perbaikan ada di <a href="${prefix}Laporan_CPMK4_5054241010.pdf#page=10">halaman 10–13</a>.</p>
+    <ul>
+      <li><a href="#foto-05-40">Tangga · MI-GAN 40%</a> &nbsp; Perhatikan posisi anak tangga yang hilang.</li>
+      <li><a href="#foto-03-25">Keset · MI-GAN 25%</a> &nbsp; Bandingkan pola mata dan mulut pada motif wajah.</li>
+      <li><a href="#foto-01-10">Keramik · Telea 10%</a> &nbsp; Ikuti garis sambungan dari kiri ke kanan.</li>
+    </ul>
+  </section>
+  <section id="survei">
+    <div class="kicker">04 &nbsp; / &nbsp; Survei · 21 Desember 2026</div>
+    <h2>Pilihan 11 responden</h2>
+    <p>Setiap orang memilih hasil yang terlihat paling alami pada 10 foto. Nama metode dan foto asli disembunyikan. Urutan A, B dan C diacak per soal. Totalnya 110 pilihan.</p>
+    $votes
+    <p>Pada <a href="#foto-05-40">foto tangga dengan mask 40%</a>, 10 dari 11 orang memilih MI-GAN meski bentuk tangga berbeda dari acuan. Survei mengukur kesan alami, sedangkan skor mengukur kemiripan dengan foto asli.</p>
+  </section>
+  <footer>
+    <h3>Data pengukuran (CSV)</h3>
+    <nav aria-label="Berkas CSV">
+      <a href="$metrics/main.csv">Per foto</a><a href="$metrics/summary.csv">Per kelompok</a>
+      <a href="$timing">Waktu</a><a href="$metrics/ablation.csv">Radius per foto</a>
+      <a href="$metrics/radius.csv">Rata-rata radius</a><a href="${prefix}2026-12-21/suara.csv">Suara</a>
+      <a href="#atas">Kembali ke atas ↑</a>
+    </nav>
+  </footer>
+</main>
+<script>$js</script>
+</body>
+</html>

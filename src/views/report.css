@@ -1,0 +1,122 @@
+:root {
+  --ink:#132c3f;
+  --sub:#465e6d;
+  --teal:#006963;
+  --line:#d4e1e4;
+  --tint:#edf7f5;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0; color:var(--ink); background:#fafcfc; font:17px/1.6 system-ui,sans-serif}
+.wrap {width:min(1120px,92%); margin:auto}
+header {background:white; border-bottom:1px solid var(--line)}
+header .wrap,nav,.brand,.controls,.masks,label,.caption {
+  display:flex; align-items:center; gap:1.3rem; flex-wrap:wrap
+}
+header .wrap,.controls,.caption {justify-content:space-between}
+header .wrap {padding:18px 0}
+a {color:var(--teal); font-weight:650; text-underline-offset:4px}
+nav a,.brand {color:var(--sub); text-decoration:none; font-size:.9rem}
+a:hover {text-decoration:underline; color:var(--ink)}
+:focus-visible {outline:3px solid #00857c; outline-offset:3px}
+.brand {gap:10px; color:var(--ink); font-weight:750; font-size:1rem}
+.brand span {
+  width:28px; height:28px; background:var(--teal);
+  mask:linear-gradient(#000 0 0) center/10px 10px no-repeat exclude,linear-gradient(#000 0 0)
+}
+.brand small {font-weight:550; border-left:1px solid var(--line); padding-left:10px}
+.pdf,.kicker {font-size:.87rem; font-weight:700; color:var(--teal)}
+.intro {padding:42px 0 28px}
+.kicker {letter-spacing:.09em; text-transform:uppercase; font-size:.78rem}
+h1,h2,h3 {text-wrap:balance; line-height:1.13; letter-spacing:-.035em}
+h1 {font-size:clamp(2.1rem,4.3vw,3.6rem); margin:10px 0 14px}
+h2 {font-size:clamp(1.8rem,3.3vw,2.65rem); margin:12px 0 22px}
+h3 {font-size:1.36rem; margin:2rem 0 1rem}
+p {max-width:80ch; color:var(--sub); margin:0 0 18px}
+.intro p {margin:0; max-width:85ch; font-size:1.08rem}
+section,footer {padding:46px 0; border-top:1px solid var(--line); scroll-margin-top:8px}
+#galeri {padding:0 0 30px; border:none}
+.controls {padding:16px 0; border-top:1px solid var(--line)}
+.controls:not([hidden]) ~ article h3 {display:none}
+label,.masks {gap:8px; color:var(--sub); font-size:.94rem; font-weight:600}
+button,select {
+  background:white; color:var(--ink); border:1px solid #bbcdd1; border-radius:7px;
+  font:inherit; cursor:pointer; padding:8px 17px; min-height:44px
+}
+select {min-width:225px}
+button:hover,select:hover {background:var(--tint)}
+button[aria-pressed=true] {background:var(--teal); border-color:var(--teal); color:white}
+img {display:block; width:100%; height:auto}
+.caption,.mobile {max-width:none; font-size:.9rem; gap:6px; margin:12px 0 20px}
+.scroll,.preview {overflow:auto; border:1px solid var(--line); border-radius:8px; background:white}
+.preview {padding:5px}
+.preview a {display:block}
+table {width:100%; border-collapse:collapse; font-size:.92rem; font-variant-numeric:tabular-nums}
+td,th {padding:10px 13px; text-align:right; white-space:nowrap}
+thead {background:var(--ink); color:white}
+thead tr:first-child th,.scores th:nth-child(2) {text-align:center}
+thead tr:first-child th[colspan] {border-bottom:1px solid #486070}
+thead tr:first-child th[colspan]:nth-last-child(3),thead tr+tr th:nth-child(-n+3) {background:var(--teal)}
+tbody tr {border-top:1px solid var(--line)}
+.scores tbody :nth-child(n+3):nth-child(-n+5),.radius tbody td:nth-child(-n+4) {background:var(--tint)}
+.scores tbody tr:nth-child(3n+4) {border-top:2px solid #9db0bc}
+tbody tr:hover {background:#eff4f8}
+details,ol li {border-bottom:1px solid var(--line); padding:16px 0}
+summary {cursor:pointer; font-weight:700}
+details[open] summary {margin-bottom:15px}
+#radius img {margin:24px 0}
+ol,ul {list-style:none; padding:0}
+ol li {display:grid; gap:16px; grid-template-columns:auto 1fr minmax(145px,22%)}
+ol b,em {color:var(--teal); font-style:normal; font-weight:700}
+ol p {margin:4px 0 0; font-size:1rem}
+ul li {margin:10px 0}
+.vote {
+  display:grid; grid-template-columns:82px 1fr 175px; align-items:center; gap:12px;
+  margin:12px 0; font-size:1rem; max-width:840px
+}
+.vote span,.vote i {display:block; height:13px; border-radius:2px; background:#e1ebed}
+.vote i {background:var(--teal)}
+.vote b {text-align:right; font-variant-numeric:tabular-nums}
+.vote+p {margin:24px 0 0}
+footer h3 {margin-top:0}
+.sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.mobile {display:none}
+@media(max-width:900px) {
+  header .wrap {gap:14px}
+  header nav {order:3; width:100%; gap:14px}
+  .mobile {display:block}
+  .preview a {min-width:790px}
+  .controls {gap:12px}
+  tbody th {position:sticky; left:0; background:white}
+}
+@media(max-width:640px) {
+  body,.intro p {font-size:1rem}
+  header nav {gap:0; justify-content:space-between}
+  header nav a,.pdf {font-size:.82rem}
+  .brand small {display:none}
+  .intro,section,footer {padding:26px 0}
+  label,.masks {width:100%; justify-content:space-between}
+  select {flex:1; min-width:0}
+  button {flex:1; padding:7px}
+  td,th {padding:8px}
+  ol li {grid-template-columns:30px 1fr; gap:8px}
+  em {grid-column:2}
+  .vote {grid-template-columns:64px 1fr 136px; font-size:.85rem; gap:6px}
+}
+@media print {
+  header,.controls,footer,.mobile {display:none}
+  body {font-size:10pt; background:white}
+  table {font-size:8pt}
+  td,th {padding:4px}
+  thead th {color:black}
+  section,.intro {padding:10px 0}
+  .preview a {min-width:0}
+  article,table,ol li,img {break-inside:avoid}
+  .controls ~ article h3 {display:block!important}
+}
+@media(max-width:640px) {
+  .intro {padding:20px 0}
+  .intro p,.mobile {font-size:.91rem; line-height:1.5}
+  .mobile {margin:0 0 12px}
+  .preview a {min-width:740px}
+}

@@ -68,3 +68,10 @@
 - Menjalankan notebook analisis dari kernel baru sampai selesai, termasuk memanggil ulang fungsi lihat setelah sel tambahan. Seluruh 14 tes otomatis juga lulus. Pengukuran tambahan disimpan terpisah dari tabel H1–H5.
 - Memperbarui slide 10–14, mengekspor PDF dan menyimpan laporan isian terpisah dari template. Menyamakan tanggal latihan H1–H5 dengan commit 2940c63 dan mencocokkan sumber angka dengan arsip. Catatan awal tetap dibedakan dari keputusan pribadi.
 - Berikutnya, periksa lagi keputusan H1–H5 dan tulis penyebab serta perbaikan tiap kasus dengan bahasa sendiri. Lengkapi slide terkait, rekam video dengan wajah dan suara, lalu periksa akses sebelum mengumpulkan.
+
+## 22 Desember 2026 · Jawaban akhir dan penyajian hasil
+
+- Memeriksa kembali angka dari CSV dan mencatat analisis Chelsea untuk tangga, keset, keramik serta H1–H5 di HIPOTESIS.md. H1, H2 dan H4 didukung pada data uji. H3 dan H5 tidak didukung.
+- Menyamakan keputusan dan penjelasan pada slide serta catatan pembicara dengan laporan. Memeriksa tampilan 14 slide dan 14 halaman laporan. Template PDF awal tetap disimpan terpisah.
+- Memisahkan galeri arsip dari hasil lokal. Menguji pilihan 10 foto dan tiga ukuran mask, tautan kasus dan tampilan pada lebar 320, 390 dan 1350 piksel. Seluruh 15 tes otomatis lulus pada Mac dengan data lengkap.
+- Merapikan halaman utama GitHub, panduan teknis, deklarasi AI dan pengaturan VS Code khusus proyek. Rekaman dan pengumpulan belum dicatat sebagai kegiatan selesai.

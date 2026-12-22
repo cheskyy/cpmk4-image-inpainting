@@ -1,6 +1,8 @@
 """Validate a complete experiment when a report is present."""
 
 import csv, math, re, statistics, unittest
+from pathlib import Path
+from urllib.parse import urlsplit
 from PIL import Image
 import numpy as np
 from src.engine import ROOT, METHODS, square
@@ -45,14 +47,6 @@ class TestOutputs(unittest.TestCase):
                 statistics.median(float(r[f"t{i}_s"]) for i in range(1, 6)),
             )
 
-    def test_links(self):
-        html = (OUT / "index.html").read_text()
-        links = re.findall(r'(?:src|href)="([^"]+)"', html)
-        self.assertEqual(len(set(l for l in links if l.startswith("grids/"))), 30)
-        for l in links:
-            if not l.startswith("#"):
-                self.assertTrue((OUT / l).is_file(), l)
-
     def test_survey(self):
         key = rows("survey/kunci_privat.csv")
         self.assertEqual(len(key), 10)
@@ -74,3 +68,32 @@ class TestOutputs(unittest.TestCase):
                 )
                 self.assertFalse(input_image[mask].any())
                 self.assertTrue(np.array_equal(input_image[~mask], ref[~mask]))
+
+class TestGallery(unittest.TestCase):
+    def check_page(self, folder, images):
+        html = (folder / "index.html").read_text(encoding="utf-8")
+        links = re.findall(r'(?:src|href)="([^"]+)"', html)
+        anchors = set(re.findall(r'id="([^"]+)"', html))
+        expected = {
+            f"{images}/{i:02}_{pct}.jpg"
+            for i in range(1, 11)
+            for pct in (10, 25, 40)
+        }
+        self.assertEqual({link for link in links if link.startswith(images + "/")}, expected)
+        for link in links:
+            url = urlsplit(link)
+            if url.path:
+                self.assertTrue((folder / url.path).is_file(), link)
+            else:
+                self.assertIn(url.fragment, anchors)
+        for image in expected:
+            self.assertIn("foto-" + Path(image).stem.replace("_", "-"), anchors)
+        self.assertEqual(html.count("<article "), 30)
+        self.assertEqual(html.count("<li><b>H"), 5)
+
+    def test_archive(self):
+        self.check_page(ROOT / "laporan", "galeri")
+
+    @unittest.skipUnless((OUT / "index.html").exists(), "Run python run_all.py first")
+    def test_local(self):
+        self.check_page(OUT, "grids")

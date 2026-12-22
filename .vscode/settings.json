@@ -1,0 +1,24 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/bin/python",
+  "files.exclude": {
+    "**/__pycache__": true,
+    "**/.ipynb_checkpoints": true,
+    "**/.DS_Store": true,
+    "**/.venv": true,
+    "**/.gitkeep": true
+  },
+  "explorer.fileNesting.enabled": true,
+  "explorer.fileNesting.expand": false,
+  "explorer.fileNesting.patterns": {
+    "requirements.txt": "requirements-demo.txt",
+    "benchmark.py": "Benchmark.command",
+    "setup.sh": "checksums.txt, data.sha256"
+  },
+  "[markdown]": {
+    "editor.wordWrap": "on",
+    "editor.wrappingIndent": "same"
+  },
+  "[html]": {
+    "editor.wordWrap": "on"
+  }
+}
