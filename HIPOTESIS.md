@@ -97,3 +97,21 @@ Selisih dihitung dari nilai asli di kolom `lpips_mask` pada [data eksperimen](la
 **Kenapa motif keset masih keliru?** Pada hasil MI-GAN, tekstur keset sekilas terlihat masuk akal, tetapi sebagian motif wajah berubah menjadi bercak biru dan hijau. [Program](src/quality.py#L49-L59) membandingkan fitur visual hasil rekonstruksi dengan foto asli, lalu merata-ratakan nilai LPIPS di dalam mask. Perbedaan pada bagian kecil seperti mata atau mulut bisa kurang terlihat dalam skor rata-rata ketika bagian lain lebih mirip dengan acuan.
 
 Menurutku, LPIPS saja belum cukup untuk menilai apakah motif wajah kembali dengan tepat. Aku tetap perlu membandingkan bentuk dan posisi mata, mulut, serta garis wajah dengan foto asli.
+
+### H3 · Perubahan SSIM saat mask diperbesar
+
+**Keputusanku.** Hasilnya tidak mendukung H3. Aku awalnya menduga SSIM Telea akan turun paling banyak saat mask diperbesar dari 10% ke 40%. Dari 10 foto yang aku uji, rata-rata penurunan Telea berada di urutan kedua, hampir sama dengan MI-GAN. LaMa mengalami penurunan rata-rata paling kecil.
+
+**Bukti pengukuran.** Untuk setiap foto, aku membandingkan SSIM di area mask 10% dengan SSIM di area mask 40%. Kolom 25% memperlihatkan perubahan di antara kedua ukuran tersebut.
+
+| Metode | SSIM 10% | SSIM 25% | SSIM 40% | Rata-rata penurunan 10% ke 40% | Penurunan relatif |
+|---|---:|---:|---:|---:|---:|
+| Telea | 0,590895 | 0,565864 | 0,554125 | 0,036770 | 6,22% |
+| MI-GAN | 0,480720 | 0,448476 | 0,442910 | 0,037810 | 7,87% |
+| LaMa | 0,592842 | 0,577346 | 0,567406 | 0,025437 | 4,29% |
+
+Rata-rata penurunan dihitung dari selisih SSIM 10% dikurangi SSIM 40% pada setiap foto, sesuai kriteria awal H3. Sebagai tambahan, penurunan relatif dihitung dengan membagi rata-rata penurunan dengan rata-rata SSIM pada mask 10%, lalu dikalikan 100%. Semua perhitungan memakai [skor tiap foto](laporan/2026-12-20/main.csv) sebelum pembulatan.
+
+**Kenapa aku berhati-hati dengan selisihnya?** Rata-rata penurunan SSIM MI-GAN hanya 0,001040 lebih besar daripada Telea. Saat dicek per foto, selisihnya berubah arah. Pada foto seprei, SSIM Telea turun 0,114840 lebih banyak daripada MI-GAN. Sebaliknya, pada foto jendela, SSIM MI-GAN turun 0,151632 lebih banyak daripada Telea. Pada beberapa foto, SSIM justru naik. Dengan 10 foto dan hasil yang bervariasi, menurutku selisih rata-rata sekecil ini belum cukup untuk menyimpulkan bahwa MI-GAN secara umum lebih sensitif daripada Telea.
+
+**Dugaanku tentang MI-GAN.** Semakin luas bagian yang tertutup, semakin banyak isi gambar yang harus ditebak generator dengan semakin sedikit petunjuk dari foto. Hasilnya bisa terlihat masuk akal meskipun bentuk atau detailnya berbeda dari foto asli.
