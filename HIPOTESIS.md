@@ -78,3 +78,22 @@ Semua selisih dihitung dari skor asli sebelum dibulatkan. LaMa unggul dari MI-GA
 **Dugaanku tentang cara kerja LaMa.** LaMa memakai *Fast Fourier Convolution* (FFC). Cabang lokal mengolah detail di sekitar piksel, sedangkan cabang Fourier memanfaatkan informasi dari bagian gambar yang berjauhan. Pada foto pagar, pola yang masih terlihat di kiri dan kanan mask bisa menjadi petunjuk untuk menyambungkan garis di tengah. Ini dugaan tentang cara kerja model. Eksperimen ini belum menguji pengaruh FFC secara terpisah.
 
 **Kalau pengujiannya dilanjutkan.** Aku ingin menguji lebih dari sepuluh foto struktur dengan mask 40%, termasuk objek yang polanya tidak berulang. Aku akan tetap mencatat luas mask, skor tiap foto, rata-rata dan median selisih. Jika jumlah pasangan foto sudah memadai, aku juga ingin mempertimbangkan uji Wilcoxon signed-rank pada selisih skor berpasangan. Untuk melengkapi SSIM, aku bisa memeriksa LPIPS yang sudah diukur dan membandingkan langsung bentuk garis pada hasil dengan foto asli.
+
+### H2 · Kemiripan tekstur pada mask 25%
+
+**Keputusanku.** Hasilnya mendukung H2 untuk tiga foto bertekstur yang aku uji. Pada mask 25% yang sama, LPIPS MI-GAN lebih rendah daripada Telea di ketiga foto. Rata-ratanya 0,4242 untuk MI-GAN dan 0,6147 untuk Telea. Semakin kecil LPIPS, semakin mirip fitur visual hasil rekonstruksi dengan foto asli menurut metrik ini.
+
+| Foto | Mask | MI-GAN | Telea | Selisih Telea − MI-GAN |
+|---|---:|---:|---:|---:|
+| 02 · Seprei | 25% | 0,3238 | 0,4377 | 0,1138 |
+| 03 · Keset | 25% | 0,5629 | 0,6619 | 0,0990 |
+| 10 · Tanaman | 25% | 0,3860 | 0,7446 | 0,3585 |
+| **Rata-rata** | **25%** | **0,4242** | **0,6147** | **0,1905** |
+
+Selisih dihitung dari nilai asli di kolom `lpips_mask` pada [data eksperimen](laporan/2026-12-20/main.csv) sebelum dibulatkan ke empat angka di belakang koma.
+
+**Dugaanku tentang perbedaan hasilnya.** Telea memperkirakan warna dari piksel di sekitarnya dengan rata-rata berbobot. Detail halus bisa ikut tercampur sehingga hasilnya terlihat buram, seperti garis pada foto keramik. Generator MI-GAN sudah dilatih dengan banyak gambar. Menurutku, pola yang dipelajarinya membantu menghasilkan detail seperti butiran dan pola permukaan yang terlihat lebih alami.
+
+**Kenapa motif keset masih keliru?** Pada hasil MI-GAN, tekstur keset sekilas terlihat masuk akal, tetapi sebagian motif wajah berubah menjadi bercak biru dan hijau. [Program](src/quality.py#L49-L59) membandingkan fitur visual hasil rekonstruksi dengan foto asli, lalu merata-ratakan nilai LPIPS di dalam mask. Perbedaan pada bagian kecil seperti mata atau mulut bisa kurang terlihat dalam skor rata-rata ketika bagian lain lebih mirip dengan acuan.
+
+Menurutku, LPIPS saja belum cukup untuk menilai apakah motif wajah kembali dengan tepat. Aku tetap perlu membandingkan bentuk dan posisi mata, mulut, serta garis wajah dengan foto asli.
