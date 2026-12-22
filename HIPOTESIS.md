@@ -135,3 +135,46 @@ Pada mask 10%, Telea hanya membutuhkan 0,013 detik per foto. MI-GAN membutuhkan 
 Waktu MI-GAN dan LaMa relatif stabil. Pada ketiga percobaan, [program](src/engine.py#L49-L69) tetap mengirim gambar dan mask berukuran 512 × 512 piksel ke kedua model. Yang berubah hanya luas bagian yang ditutup.
 
 **Batas kesimpulanku.** Aku baru menguji satu ukuran gambar dan satu implementasi tiap metode pada [Apple M4 dengan RAM 16 GB](laporan/2026-12-20/device.json). Urutannya mungkin sama pada CPU lain, tetapi aku belum bisa memastikan hasilnya berlaku untuk semua perangkat.
+
+### H5 · Pengaruh radius Telea pada tekstur
+
+**Keputusanku.** H5 tidak didukung. Sejak awal, aku menetapkan bahwa rata-rata SSIM di area mask 25% harus lebih rendah pada radius 9 daripada radius 3. Ternyata rata-ratanya justru naik sedikit, dari 0,426958 menjadi 0,429596. Selisihnya hanya 0,002638.
+
+**Perbandingan tiap foto.** Aku memakai tiga foto bertekstur dengan posisi dan luas mask yang sama untuk setiap radius. Selisih dihitung dari [skor asli tiap foto](laporan/2026-12-20/ablation.csv) sebelum pembulatan. Nilai negatif berarti SSIM turun saat radius diperbesar.
+
+| Foto | SSIM radius 3 | SSIM radius 9 | Selisih radius 9 − 3 |
+|---|---:|---:|---:|
+| 02 · Seprei | 0,663115 | 0,660060 | -0,003055 |
+| 03 · Keset | 0,445013 | 0,448638 | +0,003625 |
+| 10 · Tanaman | 0,172745 | 0,180090 | +0,007344 |
+| **Rata-rata** | **0,426958** | **0,429596** | **+0,002638** |
+
+Hanya satu dari tiga foto yang sesuai dengan dugaanku, yaitu seprei. Pada keset dan tanaman, SSIM justru naik. Kenaikan terbesar terjadi pada foto tanaman, meskipun skor SSIM-nya tetap paling rendah di antara ketiga foto.
+
+**Kenapa radius yang lebih besar bisa membantu sekaligus mengurangi detail?** Pada [uji keramik dengan mask 10%](laporan/2026-12-22/perbandingan.png), aku melihat pola garis diagonal saat radiusnya kecil. Menurutku, saat Telea mengambil informasi dari lebih banyak piksel tetangga, perkiraan warnanya bisa lebih stabil dan garis seperti itu bisa berkurang. Di sisi lain, warna dari pola yang berbeda juga bisa ikut tercampur sehingga detail halus memudar. Contoh keramik ini terpisah dari tiga foto yang dipakai untuk menguji H5.
+
+**Kenapa SSIM dan LPIPS menunjukkan kecenderungan berbeda?** Berikut [rata-rata kedua metrik](laporan/2026-12-20/radius.csv) di area mask 25% untuk tiga foto bertekstur.
+
+| Radius Telea (piksel) | SSIM | LPIPS |
+|---:|---:|---:|
+| 1 | 0,342133 | 0,510889 |
+| 3 | 0,426958 | 0,614707 |
+| 5 | 0,429135 | 0,634286 |
+| 7 | 0,429532 | 0,646050 |
+| 9 | 0,429596 | 0,657455 |
+
+SSIM membandingkan kecerahan, kontras, dan struktur di area kecil. Kenaikan paling besar terjadi dari radius 1 ke 3. Dari radius 3 ke 5, SSIM hanya naik sekitar 0,0022. Pada dua langkah berikutnya, kenaikannya masing-masing kurang dari 0,0005.
+
+LPIPS membandingkan fitur visual yang dipelajari jaringan saraf. Nilainya terus naik saat radius diperbesar, artinya hasilnya makin jauh dari acuan menurut metrik ini. Menurutku, tren itu sejalan dengan dugaan bahwa tekstur halus bisa memudar, meskipun LPIPS saja belum bisa memastikan penyebabnya. Keputusan H5 tetap mengikuti kriteria SSIM yang aku tetapkan sebelum eksperimen.
+
+**Radius yang aku pilih.** Menurutku, radius 3 piksel menjadi pilihan kompromi untuk tiga foto ini. SSIM-nya sudah mendekati radius 9 dan LPIPS-nya lebih rendah. Radius 1 punya LPIPS terendah, tetapi SSIM-nya juga paling rendah. Aku tetap perlu melihat hasil fotonya untuk mengecek apakah pola dan detail yang penting masih terlihat.
+
+## Ringkasan lima hipotesis
+
+| Hipotesis | Keputusan | Bukti utama |
+|---|---|---|
+| H1 · LaMa paling baik menjaga struktur pada mask 40% | Didukung pada tiga foto uji | Rata-rata SSIM LaMa tertinggi (0,5551). Selisih dengan Telea kecil pada tangga dan jendela, tetapi lebih besar pada pagar. |
+| H2 · Tekstur MI-GAN lebih mirip acuan daripada Telea pada mask 25% | Didukung | LPIPS MI-GAN lebih rendah pada ketiga foto. Rata-ratanya 0,4242 untuk MI-GAN dan 0,6147 untuk Telea. |
+| H3 · SSIM Telea turun paling banyak dari mask 10% ke 40% | Tidak didukung | Penurunan rata-rata MI-GAN (0,037810) sedikit lebih besar daripada Telea (0,036770). |
+| H4 · Urutan tercepat di CPU Apple M4 adalah Telea, MI-GAN, lalu LaMa | Didukung | Urutan median waktu sama pada mask 10%, 25%, dan 40%. |
+| H5 · SSIM tekstur pada mask 25% lebih rendah dengan radius 9 daripada radius 3 | Tidak didukung | Rata-rata SSIM naik dari 0,426958 pada radius 3 menjadi 0,429596 pada radius 9. |
