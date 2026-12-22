@@ -11,7 +11,7 @@
   <a class="brand" href="#atas"><span aria-hidden="true"></span>Visi Komputer <small>CPMK 4</small></a>
   <nav aria-label="Bagian laporan">
     <a href="#galeri">Galeri</a><a href="#skor">Skor</a><a href="#radius">Radius</a>
-    <a href="#hipotesis">Hipotesis</a><a href="#survei">Survei</a>
+    <a href="#hipotesis">Hipotesis</a><a href="#survei">Survei</a><a href="#data">Data</a>
   </nav>
   <a class="pdf" href="${prefix}Laporan_CPMK4_5054241010.pdf">Laporan PDF ↗</a>
 </div></header>
@@ -69,15 +69,14 @@
     $votes
     <p>Pada <a href="#foto-05-40">foto tangga dengan mask 40%</a>, 10 dari 11 orang memilih MI-GAN meski bentuk tangga berbeda dari acuan. Survei mengukur kesan alami, sedangkan skor mengukur kemiripan dengan foto asli.</p>
   </section>
-  <footer>
-    <h3>Data pengukuran (CSV)</h3>
-    <nav aria-label="Berkas CSV">
-      <a href="$metrics/main.csv">Per foto</a><a href="$metrics/summary.csv">Per kelompok</a>
-      <a href="$timing">Waktu</a><a href="$metrics/ablation.csv">Radius per foto</a>
-      <a href="$metrics/radius.csv">Rata-rata radius</a><a href="${prefix}2026-12-21/suara.csv">Suara</a>
-      <a href="#atas">Kembali ke atas ↑</a>
-    </nav>
-  </footer>
+  <section id="data">
+    <div class="kicker">05 &nbsp; / &nbsp; Data eksperimen</div>
+    <h2>Data pengukuran</h2>
+    <p class="mobile">Geser tabel ke samping untuk melihat kolom lainnya.</p>
+    $datasets
+    <p class="caption">Angka di tabel dibulatkan. Unduh CSV untuk melihat nilai asli. PSNR memakai satuan dB, waktu dalam detik dan radius dalam piksel.</p>
+  </section>
+  <footer><a href="#atas">Kembali ke atas ↑</a></footer>
 </main>
 <script>$js</script>
 </body>

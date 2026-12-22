@@ -91,6 +91,19 @@ class TestGallery(unittest.TestCase):
         self.assertEqual(html.count("<article "), 30)
         self.assertEqual(html.count("<li><b>H"), 5)
 
+        # Setiap panel harus memuat seluruh baris dan kolom CSV yang bisa diunduh.
+        datasets = html.split('<div class="dataset"')[1:]
+        self.assertEqual(len(datasets), 6)
+        for panel in datasets:
+            link = re.search(r'<a href="([^"]+)" download>', panel)
+            self.assertIsNotNone(link)
+            with (folder / link.group(1)).open(encoding="utf-8", newline="") as stream:
+                header, *data = csv.reader(stream)
+            table = panel.split("</table>", 1)[0]
+            self.assertEqual(table.count('<th scope="col">'), len(header))
+            self.assertEqual(table.count('<th scope="row">'), len(data))
+            self.assertEqual(table.count("<td>"), len(data) * (len(header) - 1))
+
     def test_archive(self):
         self.check_page(ROOT / "laporan", "galeri")
 

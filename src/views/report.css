@@ -120,3 +120,46 @@ footer h3 {margin-top:0}
   .mobile {margin:0 0 12px}
   .preview a {min-width:740px}
 }
+
+/* Tabel data lengkap */
+#data nav {gap:8px; margin-bottom:20px}
+#data nav a {
+  padding:9px 14px; border:1px solid var(--line); border-radius:7px; background:white
+}
+#data nav a:hover {background:var(--tint); text-decoration:none}
+#data nav a[aria-current] {background:var(--teal); color:white; border-color:var(--teal)}
+.dataset h3 {margin:24px 0 8px}
+.dataset p {max-width:none; margin-bottom:14px}
+.tools {display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin:12px 0; font-size:.92rem}
+.tools input {
+  border:1px solid #bbcdd1; background:white; color:var(--ink); font:inherit;
+  font-weight:400; border-radius:6px; padding:9px 12px; min-width:0; width:240px
+}
+.tools span {color:var(--sub)}
+.tools a {margin-left:auto}
+.dataset .scroll {max-height:clamp(300px,52vh,570px)}
+.dataset table {border-collapse:separate; border-spacing:0; font-size:.88rem}
+.dataset th,.dataset td {padding:10px; border-bottom:1px solid var(--line)}
+.dataset thead th {position:sticky; top:0; z-index:2; background:var(--ink); line-height:1.32}
+.dataset thead th:has(br) {background:var(--teal)}
+.dataset th:first-child {position:sticky; left:0; text-align:left; box-shadow:1px 0 var(--line)}
+.dataset thead th:first-child {z-index:3}
+.dataset tbody th {z-index:1; background:inherit}
+.dataset tbody tr {background:white}
+.dataset tbody tr:nth-child(even) {background:#f2f7f8}
+.dataset tbody tr:hover,#data-suara tbody tr:last-child {background:#dff2ee}
+#data-suara tbody tr:last-child {font-weight:700}
+@media(max-width:640px) {
+  header nav a {font-size:.78rem}
+  #data nav {display:grid; grid-template-columns:1fr 1fr; gap:6px}
+  #data nav a {padding:9px 5px; text-align:center; font-size:.83rem}
+  .tools {gap:8px}
+  .tools input {flex:1}
+  .dataset th:first-child {max-width:106px; white-space:normal}
+}
+@media print {
+  #data nav,.tools {display:none}
+  .dataset .scroll {overflow:visible; max-height:none}
+  .dataset table {break-inside:auto; font-size:6pt}
+  .dataset th,.dataset td {padding:3px}
+}

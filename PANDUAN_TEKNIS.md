@@ -6,6 +6,8 @@
 
 Di Mac, buka `laporan/index.html` dengan peramban. Pilih satu foto dan luas mask. Untuk melihat detail, klik gambar. Simpan berkas ini bersama folder `galeri` dan arsip tanggal di dalam `laporan` agar tautannya tetap berfungsi.
 
+Pilih **Data** di bagian atas halaman untuk melihat enam tabel pengukuran. Pada **Per kelompok**, coba ketik `struktur 40%` di kolom pencarian untuk melihat hasil H1. Geser tabel untuk melihat kolom lainnya. Tombol **Unduh CSV** menyimpan seluruh data tabel dengan angka asli, termasuk baris yang sedang disembunyikan oleh pencarian.
+
 | Perintah dari folder proyek | Hasil |
 |---|---|
 | `open laporan/index.html` | Membuka arsip tugas di peramban Mac. Tidak perlu Python. |
