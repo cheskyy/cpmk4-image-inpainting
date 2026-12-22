@@ -39,3 +39,13 @@ Menurutku, saat mask menutupi 40% foto, banyak informasi penting ikut hilang, te
 Menurutku, meskipun mask hanya menutupi 25% foto, bagian yang tertutup justru memuat detail khas dari motif wajah, seperti bentuk mata, mulut, dan garis wajah. Akibatnya, MI-GAN kesulitan menebak detail yang hilang. Warna dan polanya sekilas terlihat mirip, tetapi bentuk wajahnya berbeda dari motif asli.
 
 Dari foto ini, aku menduga keberhasilan rekonstruksi juga dipengaruhi oleh kerumitan objek dan detail apa saja yang tertutup, selain luas mask.
+
+**Hasil saat mask diperkecil**
+
+Saat mask diperkecil dari 40% ke 25% lalu 10%, SSIM naik dari 0,2119 ke 0,2243 lalu 0,2411. Ketiga nilai ini diukur pada [area tengah yang sama, 162 × 162 piksel](laporan/2026-12-22/). Menurutku, meskipun skornya naik, bentuk wajah pada keset masih belum sesuai dengan motif asli.
+
+**Usulan perbaikan dan cara mengeceknya**
+
+Aku ingin mencoba rekonstruksi bertahap. Pertama, model memperkirakan bentuk mata, mulut, dan garis wajah lewat garis tepi atau sketsa. Setelah itu, model mengisi warna dan teksturnya. Aku juga ingin mencoba memotong gambar di sekitar motif wajah dan menyesuaikan model dengan gaya gambar pada keset. Pendekatan ini belum diuji dalam eksperimen ini.
+
+Untuk mengecek hasilnya, aku akan membandingkan hasil awal dan hasil perbaikan pada foto dan mask yang sama. Selain SSIM untuk kemiripan struktur, aku akan melihat LPIPS untuk kemiripan visual. Aku juga akan mencocokkan bentuk dan posisi mata, mulut, serta garis wajah dengan foto asli.
