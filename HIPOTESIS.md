@@ -57,3 +57,24 @@ Menurutku, Telea kesulitan menyambungkan garis antarkeramik karena garisnya tipi
 **Usulan perbaikan**
 
 Menurutku, mengubah radius Telea saja belum cukup. Bagian garis yang tertutup mask sudah hilang, jadi memperbesar radius tidak langsung memberi tahu Telea bagaimana garis itu harus tersambung. Aku ingin menyambungkan dulu kedua ujung garis yang masih terlihat di tepi mask, lalu mengisi warna keramik di sekitarnya. Cara ini belum diuji.
+
+## Perbandingan hipotesis dengan hasil eksperimen
+
+### H1 · Kemiripan struktur pada mask 40%
+
+**Keputusanku.** Hasilnya mendukung H1 untuk tiga foto yang aku uji. Rata-rata SSIM LaMa di area mask lebih tinggi daripada Telea dan MI-GAN. Karena baru ada tiga foto, menurutku hasil ini belum cukup untuk menyimpulkan bahwa LaMa selalu lebih baik pada objek lain.
+
+**Bukti pengukuran.** Ketiga foto memakai mask persegi 324 × 324 piksel pada gambar 512 × 512 piksel. Targetnya 40% dari luas foto. Setelah panjang sisi dibulatkan, luas sebenarnya menjadi 40,045%. Ukuran dan skor tiap foto tercatat di [data eksperimen](laporan/2026-12-20/main.csv) pada kolom `percent`, `actual_percent` dan `ssim_mask`.
+
+| Foto | Mask target | Telea | LaMa | MI-GAN | Selisih LaMa − Telea |
+|---|---:|---:|---:|---:|---:|
+| 05 · Tangga | 40% | 0,4388 | 0,4433 | 0,3857 | 0,0046 |
+| 08 · Jendela teralis | 40% | 0,4928 | 0,5076 | 0,2367 | 0,0148 |
+| 09 · Pagar | 40% | 0,4075 | 0,7145 | 0,3858 | 0,3070 |
+| **Rata-rata** | **40%** | **0,4463** | **0,5551** | **0,3361** | **0,1088** |
+
+Semua selisih dihitung dari skor asli sebelum dibulatkan. LaMa unggul dari MI-GAN di ketiga foto. Dibandingkan dengan Telea, selisihnya kecil pada tangga dan jendela, tetapi jauh lebih besar pada pagar. Median selisih per foto hanya 0,0148. Angka ini membantuku melihat seberapa besar pengaruh foto pagar terhadap rata-rata selisih sebesar 0,1088.
+
+**Dugaanku tentang cara kerja LaMa.** LaMa memakai *Fast Fourier Convolution* (FFC). Cabang lokal mengolah detail di sekitar piksel, sedangkan cabang Fourier memanfaatkan informasi dari bagian gambar yang berjauhan. Pada foto pagar, pola yang masih terlihat di kiri dan kanan mask bisa menjadi petunjuk untuk menyambungkan garis di tengah. Ini dugaan tentang cara kerja model. Eksperimen ini belum menguji pengaruh FFC secara terpisah.
+
+**Kalau pengujiannya dilanjutkan.** Aku ingin menguji lebih dari sepuluh foto struktur dengan mask 40%, termasuk objek yang polanya tidak berulang. Aku akan tetap mencatat luas mask, skor tiap foto, rata-rata dan median selisih. Jika jumlah pasangan foto sudah memadai, aku juga ingin mempertimbangkan uji Wilcoxon signed-rank pada selisih skor berpasangan. Untuk melengkapi SSIM, aku bisa memeriksa LPIPS yang sudah diukur dan membandingkan langsung bentuk garis pada hasil dengan foto asli.
