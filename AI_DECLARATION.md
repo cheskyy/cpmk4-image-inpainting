@@ -1,6 +1,6 @@
 # Deklarasi penggunaan AI
 
-**Chelsea · 5054241010 · Visi Komputer · CPMK 4 · 22 Desember 2026**
+**Chelsea · 5054241010 · Visi Komputer · CPMK 4 · 23 Desember 2026**
 
 Saya menggunakan OpenAI Codex melalui aplikasi desktop versi 26.1215.41732. Saya memakainya untuk memahami materi, menyiapkan eksperimen di Mac, menulis dan menguji kode, mengolah jawaban survei, serta menyusun bahan demo dan presentasi.
 
@@ -9,7 +9,7 @@ Saya menggunakan OpenAI Codex melalui aplikasi desktop versi 26.1215.41732. Saya
 - Saya memilih MI-GAN sebagai metode ketiga setelah mempertimbangkan perangkat yang saya pakai untuk demo. Saya menggunakan MacBook Air M4 dengan RAM 16 GB dan menjalankan model di CPU.
 - Saya memotret ulang objek di sekitar saya. Dengan begitu, setiap foto memiliki foto pendamping di lokasi yang sama dengan kertas NRP dan tanggal. Hanya saya yang terlihat pada foto.
 - Saya membuat Google Forms secara manual menggunakan gambar perbandingan A/B/C. Saya tidak menampilkan nama metode atau foto asli agar teman-teman memilih berdasarkan tampilan hasilnya. Mereka mengisi sendiri formulir tersebut.
-- Saya mengamati hasil pada foto tangga, keset dan keramik, lalu menyampaikan dugaan penyebab serta usulan perbaikannya. Saya juga menyampaikan keputusan dan alasan untuk H1–H5. Catatan awal di notebook tetap terpisah dari jawaban di HIPOTESIS.md.
+- Saya mengamati hasil pada foto tangga, keset dan keramik, lalu menyampaikan dugaan penyebab serta usulan perbaikannya. Saya juga menyampaikan keputusan dan alasan untuk H1–H5. Kriteria awal dan keputusan akhir tercatat di HIPOTESIS.md.
 
 ## Bagian yang dibantu AI
 
@@ -56,3 +56,7 @@ Atas permintaan saya untuk merapikan jawaban, Codex memperbaiki ejaan dan memend
 > dan untuk .html nya juga rapihkan agar mudah di pahami dan dibaca
 
 Keputusan H1 mempertimbangkan kolom ukuran mask pada CSV. Untuk H3, selisih dihitung sebelum pembulatan. H5 memakai tiga foto tekstur. Galeri menampilkan hasil eksperimen yang sama dengan dokumen akhir dan tidak memuat identitas responden.
+
+## Pembaruan 23 Desember
+
+Saya menggunakan Codex untuk menyatukan demo dalam satu notebook, menampilkan metrik, menyiapkan uji foto lokal dan merapikan dokumentasi. Rekaman Zoom berasal dari presentasi saya. Versi singkat dibuat dengan mempercepat bagian awal dan mempertahankan kecepatan asli bagian akhir.

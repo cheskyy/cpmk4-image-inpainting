@@ -1,6 +1,6 @@
 # Panduan teknis inpainting
 
-[Kembali ke halaman utama](README.md) · [Panduan demo](PANDUAN_DEMO.md) · [Hipotesis dan analisis](HIPOTESIS.md)
+[Kembali ke halaman utama](README.md) · [Hipotesis dan analisis](HIPOTESIS.md)
 
 ## Membuka galeri tanpa menjalankan model
 
@@ -17,14 +17,9 @@ Pilih **Data** di bagian atas halaman untuk melihat enam tabel pengukuran. Pada 
 
 Jalankan perintah Python setelah mengaktifkan lingkungan proyek. Di VS Code, tekan **⌘⇧P** lalu pilih **Tasks: Run Task** untuk membuka galeri atau menjalankan tes. Sumber tampilan ada di [src/views](src/views/) dan pembuat halaman di [src/report.py](src/report.py). Halaman hasil lokal memakai gambar dan skor dari eksperimen lokal. Bagian hipotesis dan survei merujuk ke arsip tanggal yang tertulis.
 
-## Demo di VS Code
+## Notebook
 
-Buka [Demo_CPMK4.ipynb](Demo_CPMK4.ipynb) dari folder proyek. Pilih kernel **CPMK4 Inpainting (Python 3.11)** atau interpreter `.venv/bin/python`. Model perlu tersedia di Mac sebelum presentasi. Klik **Run All** untuk latihan keramik. Sel survei memakai [rekap anonim](laporan/2026-12-21/suara.csv) tanpa perlu membuka Google Forms. Masukan baru tidak mengubah arsip eksperimen.
-
-1. Saat menunggu giliran, jalankan bagian 1 untuk memuat bobot sekali.
-2. Di bagian 2, isi `FOTO` dan `MASK` dengan lokasi berkas dari dosen. Jalankan sel dan pastikan area putih sesuai bagian yang ingin diisi. Bila hitam yang menandai lubang, pilih `BALIK = True`. Untuk latihan tanpa berkas mask, gunakan `MASK = None` dan ubah `PERSEN`.
-3. Jalankan bagian 3 untuk membandingkan tiga metode dan zoom. Gunakan **Shift + Enter** untuk menjalankan satu sel.
-4. Ubah `RADIUS` di bagian 4 dan jalankan hanya sel itu untuk membandingkan Telea dengan radius 3. Bagian 5 dan 6 hanya menampilkan hasil arsip.
+[Demo CPMK.ipynb](Demo%20CPMK.ipynb) memuat hasil lengkap. [Demo_CPMK4.ipynb](Demo_CPMK4.ipynb) menjalankan inferensi satu foto. Keduanya memakai lingkungan Python yang sama.
 
 Untuk instalasi baru, jalankan `./setup.sh`. Jika bobot dan dependensi eksperimen sudah ada, cukup jalankan `uv pip install --python .venv/bin/python -r requirements-demo.txt`. Opsional, daftarkan kernel bernama dengan `.venv/bin/python -m ipykernel install --user --name cpmk4-inpainting --display-name "CPMK4 Inpainting (Python 3.11)"`.
 
@@ -51,7 +46,7 @@ Mask eksternal harus seukuran gambar sesudah orientasi EXIF. Putih (>127, atau 1
 
 ## Data dan izin
 
-- data/raw/01_asli berisi 10 foto HEIC asli. data/raw/02_5054241010 berisi foto bukti per nomor dengan kertas NRP dan tanggal. Hanya foto utama masuk ke eksperimen. Simpan repo privat karena memuat NRP dan EXIF.
+- data/raw/01_asli berisi 10 foto HEIC asli. data/raw/02_5054241010 berisi foto bukti per nomor dengan kertas NRP dan tanggal. Hanya foto utama masuk ke eksperimen.
 - Pernyataan izin foto. Saya memotret sendiri seluruh data. Hanya saya yang terlihat, termasuk tangan yang memegang kertas NRP. Tidak ada orang lain yang memerlukan izin dalam foto ini.
 - Foto kamera 3056 × 3056 disesuaikan orientasinya, dipotong persegi di tengah jika perlu, lalu diubah ke 512 × 512 dengan Lanczos. Salinan ini menjadi acuan. Gambar yang dimasukkan ke model sudah dihitamkan pada mask, dengan sisi round(512 × √rasio). Nilai aktual tersimpan di actual_percent.
 - Kelompok tekstur adalah 02, 03, 10. Kelompok struktur adalah 05, 08, 09. Semua foto masuk agregat keseluruhan.
@@ -79,9 +74,3 @@ Mask eksternal harus seukuran gambar sesudah orientasi EXIF. Putih (>127, atau 1
 | survey/ | Materi [Google Forms dan rekap tanggapan](SURVEI.md) |
 
 PSNR menggunakan 10 log10(255²/MSE) dalam RGB. SSIM menggunakan rata-rata peta per kanal, Gaussian σ 1,5, jendela 11 px dan kovariansi populasi. LPIPS v0.1 menggunakan SqueezeNet terkalibrasi dan RGB −1 hingga 1 dalam mode spasial. Sufiks full merata-ratakan seluruh citra. Sufiks mask memilih hanya piksel lubang dari peta yang sama termasuk konteks sekitar batas. Metrik spasial dapat dipengaruhi tetangga di luar mask. PSNR dan SSIM lebih tinggi berarti lebih dekat ke acuan, LPIPS lebih rendah berarti lebih dekat secara perseptual.
-
-## Latihan membaca gambar dan metrik
-
-Buka [Latihan_Analisis.ipynb](Latihan_Analisis.ipynb) di VS Code. Bagian A menampilkan tiga contoh awal dengan zoom 4×. Pada bagian **Coba cek dugaanmu tentang mask 10%**, bandingkan foto tangga pada 10%, 25% dan 40% dengan acuan tanpa perlu menjalankan ulang eksperimen. Untuk memilih gambar lain, jalankan dua sel persiapan lalu ubah pemanggilan `lihat("05", 40)` sesuai nomor foto dan ukuran mask. Untuk mengganti gambar diperlukan folder lokal `results/grids/` dari eksperimen. Pada salinan baru yang belum memiliki folder itu, lihat dulu gambar yang sudah tersimpan di notebook sebelum menjalankan ulang sel gambar.
-
-Bagian B menghitung ulang tabel dari arsip 20 Desember tanpa menjalankan inferensi. H3 menggunakan selisih berpasangan per foto sebelum perataan, H4 menggunakan median antarfoto, dan H5 menampilkan lima radius pada kelompok tekstur. Bagian C membandingkan bagian tengah yang sama pada tangga, keset dan keramik. Catatan awal pada bagian A dan B merekam proses belajar. Keputusan dan alasan setelah analisis ada di [HIPOTESIS.md](HIPOTESIS.md).

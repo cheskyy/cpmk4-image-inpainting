@@ -8,16 +8,14 @@ Kalau bagian tengah foto dihapus, seberapa mirip hasil pemulihannya dengan foto 
 
 [Demo di VS Code](#demo-di-vs-code) · [Hasil dan survei](#hasil-dan-survei) · [Hipotesis](#lima-hipotesis) · [Cara menjalankan ulang](#menjalankan-ulang-eksperimen) · [Isi repo](#isi-repo)
 
-## Mulai dari sini
+## Berkas tugas
 
-| Saya ingin… | Buka |
-|---|---|
-| Mencoba foto dari luar dataset | [Uji foto baru di Mac](#uji-foto-baru-di-mac) |
-| Melihat perbandingan foto | [Galeri interaktif](#galeri-interaktif) atau [30 gambar di GitHub](laporan/galeri/) |
-| Menyiapkan presentasi | [PowerPoint dengan catatan pembicara](presentation/CPMK4_5054241010.pptx) · [PDF 14 slide](presentation/CPMK4_5054241010.pdf) |
-| Membaca pembahasan | [Laporan PDF](laporan/Laporan_CPMK4_5054241010.pdf) · [Analisis lengkap H1–H5](HIPOTESIS.md#perbandingan-hipotesis-dengan-hasil-eksperimen) |
-| Berlatih demo | [Notebook demo](Demo_CPMK4.ipynb) · [Panduan 7 menit dan penjelasan kode](PANDUAN_DEMO.md) |
-| Memeriksa kelengkapan tugas | [Daftar pemeriksaan](STATUS_CPMK4.md) · [Logbook](LOGBOOK.md) · [Deklarasi AI](AI_DECLARATION.md) |
+- [Rekaman demo](laporan/DEMO_RECORD_5054241010_8MENIT.mp4) · [Rekaman Zoom asli](DEMO_RECORD_5054241010.mp4)
+- [Presentasi PowerPoint](presentation/CPMK4_5054241010.pptx) · [PDF presentasi](presentation/CPMK4_5054241010.pdf) · [Laporan](laporan/Laporan_CPMK4_5054241010.pdf)
+- [Notebook utama](Demo%20CPMK.ipynb) · [Analisis per foto](Latihan_Analisis.ipynb) · [Hipotesis dan hasil](HIPOTESIS.md)
+- [Logbook](LOGBOOK.md) · [Deklarasi AI](AI_DECLARATION.md)
+
+Pada versi singkat, 10 menit pertama diputar dengan kecepatan 1,38×. Bagian akhir diputar pada kecepatan asli.
 
 ## Galeri interaktif
 
@@ -52,14 +50,7 @@ Jika baru mengunduh proyek, jalankan `bash setup.sh` sekali dari folder proyek u
 
 ## Demo di VS Code
 
-**Jika proyek sudah terpasang**, langsung buka [Demo_CPMK4.ipynb](Demo_CPMK4.ipynb). Untuk instalasi pertama di Mac, ikuti [langkah persiapan](#persiapan-pertama) terlebih dahulu.
-
-1. **Muat model.** Pilih kernel **CPMK4 Inpainting (Python 3.11)** atau `.venv/bin/python`. Jalankan sel pertama dengan **Shift + Enter**.
-2. **Pilih foto.** Contoh awal memakai keramik. Untuk foto baru, ganti `FOTO` di bagian 2. Pilih salah satu cara membuat mask sesuai masukan yang tersedia.
-   - **Hanya foto** — Gunakan `MASK = None` dan atur `PERSEN` ke 10, 25 atau 40.
-   - **Foto dan mask dari dosen** — Isi `MASK` dengan lokasi berkas mask yang seukuran dengan foto. Area putih akan diisi. Gunakan `BALIK = True` jika lubangnya berwarna hitam.
-3. **Bandingkan hasil.** Periksa posisi mask, lalu jalankan bagian 3 untuk melihat tiga hasil dan waktunya. Di bagian 4, ubah `RADIUS` untuk membandingkan Telea dengan radius awal 3 piksel.
-4. **Jelaskan hasil.** Bagian 5 dan 6 menampilkan skor serta survei dari arsip tugas. Angka tersebut tetap merujuk pada 10 foto awal meskipun foto demo diganti.
+[Demo CPMK.ipynb](Demo%20CPMK.ipynb) memuat perbandingan tiga metode, grafik radius, rekap survei dan analisis kasus. Kernel menggunakan Python di `.venv`. Pengaturan `FOTO`, `MASK`, `PERSEN` dan `RADIUS` berlaku untuk uji langsung. Tabel 10 foto tetap memakai arsip eksperimen.
 
 <details>
 <summary><strong>Alternatif lewat Terminal · coba foto tangga dengan mask 40%</strong></summary>
@@ -155,7 +146,7 @@ Klik nama foto untuk membandingkan hasil dengan acuan. Saya sudah membandingkan 
 | [Keset 25%](laporan/galeri/03_25.jpg) · MI-GAN | Motif wajah memudar. Sebagian mata dan mulut berubah menjadi bercak warna. | Perkirakan garis wajah terlebih dahulu, lalu isi warna dan tekstur. |
 | [Keramik 10%](laporan/galeri/01_10.jpg) · Telea | Garis sambungan yang tipis memudar ketika warnanya bercampur dengan warna keramik. | Sambungkan kedua ujung garis di tepi mask sebelum mengisi warna keramik. |
 
-[Perbandingan tiga uji tambahan](laporan/2026-12-22/perbandingan.png) · [Cara membaca gambar](laporan/2026-12-22/) · [Notebook latihan analisis](Latihan_Analisis.ipynb)
+[Perbandingan tiga uji tambahan](laporan/2026-12-22/perbandingan.png) · [Cara membaca gambar](laporan/2026-12-22/) · [Analisis per foto](Latihan_Analisis.ipynb)
 
 ## Menjalankan ulang eksperimen
 
@@ -215,7 +206,7 @@ Tiga digit terakhir NRP **5054241010** adalah **010**. Saya membacanya dari kana
 
 Saya memotret sendiri [10 foto utama](data/raw/01_asli/) dan [10 foto pendamping](data/raw/02_5054241010/). Setiap foto pendamping memperlihatkan kertas bertuliskan NRP dan tanggal di lokasi yang sama. **Hanya saya yang terlihat**, termasuk tangan yang memegang kertas. Eksperimen menggunakan 10 foto utama.
 
-File HEIC asli beserta metadata kamera (EXIF) disimpan di repositori privat. Foto pendamping, NRP dan informasi lokasi tidak untuk dibagikan ke publik.
+Berkas HEIC memuat metadata kamera (EXIF). Foto dan rekaman digunakan untuk penilaian tugas Visi Komputer.
 
 ## Isi repo
 
