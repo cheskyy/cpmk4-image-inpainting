@@ -196,10 +196,11 @@ def build(out):
         rows = [r for r in summary if r["group"] == key]
         groups.append(f'<details {"open" if key == "semua" else ""}><summary>{label}</summary>'
                       f'{table(rows, label)}</details>')
-    template = Template((VIEWS / "report.html").read_text(encoding="utf-8"))
+    template = Template((VIEWS / "index.html").read_text(encoding="utf-8"))
     html = template.substitute(
-        css=(VIEWS / "report.css").read_text(encoding="utf-8"),
-        js=(VIEWS / "gallery.js").read_text(encoding="utf-8"),
+        css="\n".join((VIEWS / f).read_text(encoding="utf-8") for f in ("report.css", "trial.css")),
+        js="\n".join((VIEWS / f).read_text(encoding="utf-8") for f in ("gallery.js", "trial.js")),
+        trial=(VIEWS / "trial.html").read_text(encoding="utf-8"),
         edition="Arsip eksperimen · 20 Desember 2026" if archive else "Hasil lokal",
         options="".join(options), panels="".join(panels), groups="".join(groups),
         votes=survey(report), decisions=decisions(), prefix=prefix,

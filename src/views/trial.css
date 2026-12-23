@@ -1,0 +1,56 @@
+#modes {gap:24px; border-bottom:1px solid var(--line)}
+#modes a {padding:10px 1px; font-size:1rem; border-bottom:3px solid transparent}
+#modes a[aria-current="true"] {border-color:var(--teal); color:var(--teal)}
+#galeri .controls {border-top:0}
+#coba:not([hidden]) ~ section {display:none}
+#coba {padding:24px 0 8px; border:0}
+#offline {padding:16px 20px; background:#fff6de; border-left:4px solid #d69623; margin-bottom:20px}
+#offline p {margin:4px 0 10px}
+.studio {display:grid; grid-template-columns:minmax(0,512px) minmax(0,1fr); gap:clamp(24px,5vw,72px); align-items:center}
+.canvas-box {display:grid; place-items:center; min-width:0; aspect-ratio:1; border-radius:10px; background:var(--tint)}
+#dropzone {gap:6px; color:var(--teal); width:100%; height:100%; border:2px dashed #86b8b2; border-radius:10px;
+  flex-flow:column; justify-content:center; cursor:pointer; text-align:center; padding:12px}
+#dropzone strong {font-size:1.3rem}
+#dropzone span,#filename {font-size:.9rem; font-weight:450; color:var(--sub)}
+#dropzone:hover,.dragging {background:#d8f0ec}
+.dragging {outline:3px solid var(--teal)}
+#mask-preview {width:100%; border-radius:9px; cursor:crosshair; touch-action:none}
+#coba p {font-size:.92rem; margin:10px 0 18px}
+.file-row,#areas,.result-title,.settings label {display:flex; align-items:center; gap:12px}
+.file-row button {flex:none; font-weight:650}
+#filename {text-overflow:ellipsis; overflow:hidden; white-space:nowrap}
+.settings fieldset {border:0; border-top:1px solid var(--line); margin:0; padding:14px 0 0; min-width:0}
+.settings legend,.settings label {font-size:1.04rem; color:var(--ink); font-weight:700; padding:0 10px 0 0}
+#areas button {flex:1}
+#center {min-height:0; padding:0; color:var(--teal); font-weight:650; border:none; background:transparent; text-decoration:underline; text-underline-offset:3px}
+#trial-radius {width:100%; margin:12px 0 0; accent-color:var(--teal); cursor:pointer}
+#pixels {margin-left:auto; color:var(--teal)}
+#run {background:var(--teal); color:white; border:0; width:100%; min-height:50px; font-weight:700}
+#run:enabled:hover {background:#00554f}
+#coba button:disabled {opacity:.55; cursor:default}
+#trial-status {min-height:24px; font-size:.92rem; margin-top:8px; color:var(--teal)}
+#trial-status.error {color:#a4351d}
+#comparison {border-top:1px solid var(--line); margin-top:26px; padding-top:24px; scroll-margin-top:8px}
+.result-title,.settings label {justify-content:space-between; flex-wrap:wrap}
+.result-title h3 {margin:0}
+#photos {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px}
+#photos button {padding:0 0 7px; overflow:hidden; font-weight:650; font-size:.95rem; cursor:zoom-in}
+#photos img {margin-bottom:7px}
+#comparison th:first-child {text-align:left}
+#comparison td {font-variant-numeric:tabular-nums}
+#zoom {border:0; border-radius:10px; padding:16px; width:min(94vw,78vh,760px); color:var(--ink)}
+#zoom::backdrop {background:#0c2036b8}
+#zoom img {margin:10px 0}
+#zoom button {flex:none}
+@media(max-width:800px){
+  .studio {grid-template-columns:1fr; gap:16px}
+  .canvas-box {width:min(100%,390px); justify-self:center}
+  #comparison th,#comparison td {font-size:.78rem; padding:9px 5px}
+  #comparison th {white-space:normal}
+  #photos {grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px}
+  #photos button {grid-column:span 2; font-size:.85rem}
+  #photos button:first-child,#photos button:last-child {grid-column:span 3; grid-row:1}
+  #modes {gap:16px}
+  #modes a {font-size:.93rem}
+}
+@media print {#modes,#coba {display:none}}

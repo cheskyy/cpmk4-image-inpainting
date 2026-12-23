@@ -12,6 +12,7 @@ Kalau bagian tengah foto dihapus, seberapa mirip hasil pemulihannya dengan foto 
 
 | Saya ingin… | Buka |
 |---|---|
+| Mencoba foto dari luar dataset | [Uji foto baru di Mac](#uji-foto-baru-di-mac) |
 | Melihat perbandingan foto | [Galeri interaktif](#galeri-interaktif) atau [30 gambar di GitHub](laporan/galeri/) |
 | Menyiapkan presentasi | [PowerPoint dengan catatan pembicara](presentation/CPMK4_5054241010.pptx) · [PDF 14 slide](presentation/CPMK4_5054241010.pdf) |
 | Membaca pembahasan | [Laporan PDF](laporan/Laporan_CPMK4_5054241010.pdf) · [Analisis lengkap H1–H5](HIPOTESIS.md#perbandingan-hipotesis-dengan-hasil-eksperimen) |
@@ -35,6 +36,19 @@ open laporan/index.html
 3. Pilih **Unduh CSV** untuk menyimpan seluruh tabel dengan angka asli, termasuk baris yang tersembunyi oleh pencarian.
 
 Di VS Code, galeri yang sama bisa dibuka lewat **⌘⇧P → Tasks: Run Task → CPMK 4 · Buka galeri tugas**.
+
+## Uji foto baru di Mac
+
+1. Klik dua kali [Uji_Foto.command](Uji_Foto.command) di Finder. Halaman **Uji foto baru** akan terbuka di browser. Biarkan Terminal tetap terbuka. Di VS Code, kamu juga bisa menjalankan tugas **CPMK 4 · Uji foto baru**.
+2. Klik **Pilih foto** atau tarik satu JPG, PNG, WebP atau HEIC ke kotak pratinjau. Batasnya 25 MB dan 52 megapiksel. Seperti di notebook, bagian tengah foto dipotong menjadi persegi 512 × 512 piksel.
+3. Pilih mask **10%, 25% atau 40%**. Geser kotak hitam ke objek yang mau diuji. Untuk meniru pengaturan tugas, gunakan posisi tengah dan radius Telea **3 px**.
+4. Klik **Bandingkan 3 metode**. Klik gambar untuk memperbesar dan mengunduhnya, atau pilih **Unduh perbandingan**. Untuk mencoba foto berikutnya, klik **Ganti foto**.
+
+Foto dan skor diproses di memori Mac. Percobaan ini tidak mengubah foto asli, CSV, survei, atau arsip 10 foto tugas. Waktu di tabel adalah waktu prediksi sekali jalan. Pengukuran di arsip memakai median beberapa pengulangan.
+
+Kedua halaman `laporan/index.html` dan `results/index.html` punya tab uji. Jika dibuka lewat Finder atau Live Server di port 5500, aktifkan dulu server lokal dengan peluncur di atas. Tekan **Ctrl+C** di Terminal untuk menghentikannya.
+
+Jika baru mengunduh proyek, jalankan `bash setup.sh` sekali dari folder proyek untuk menyiapkan Python dan model. Setelah itu uji foto bisa berjalan tanpa internet. Untuk membuka demo dari Terminal, jalankan `.venv/bin/python uji_foto.py`.
 
 ## Demo di VS Code
 

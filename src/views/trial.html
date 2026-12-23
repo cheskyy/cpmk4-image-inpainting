@@ -1,0 +1,69 @@
+<section id="coba" aria-label="Uji foto baru" hidden>
+  <div id="offline" hidden>
+    <strong>Aktifkan pemrosesan di Mac</strong>
+    <p>Klik dua kali <b>Uji_Foto.command</b> di folder proyek. Biarkan Terminal terbuka selama uji coba.
+      Jika sudah aktif, klik tombol di bawah.</p>
+    <button id="reconnect">Cek koneksi</button>
+  </div>
+  <div class="studio">
+    <div class="canvas-box">
+      <label id="dropzone" for="upload">
+        <svg viewBox="0 0 96 76" width="96" height="76" aria-hidden="true">
+          <rect x="7" y="10" width="70" height="56" rx="7" fill="#fff" stroke="currentColor" stroke-width="2"/>
+          <circle cx="27" cy="29" r="6" fill="#e6ac43"/>
+          <path d="M14 59 32 40 44 50 58 32 70 46V59Z" fill="#8fc8be"/>
+          <circle cx="75" cy="18" r="16" fill="currentColor"/>
+          <path d="M75 26V10M68 17l7-7 7 7" stroke="white" stroke-width="2.5" fill="none"/>
+        </svg>
+        <strong>Tarik foto ke sini</strong>
+        <span>JPG, PNG, WebP atau HEIC · hingga 25 MB</span>
+      </label>
+      <canvas id="mask-preview" width="512" height="512" hidden tabindex="0"
+              aria-label="Pratinjau mask. Klik atau gunakan tombol panah untuk memindahkan kotak."></canvas>
+    </div>
+    <div class="settings">
+      <div class="file-row">
+        <button id="pick">Pilih foto</button>
+        <input type="file" id="upload" accept=".jpg,.jpeg,.png,.webp,.heic,.heif" hidden>
+        <span id="filename">Belum ada foto</span>
+      </div>
+      <p>Foto dipotong dari tengah menjadi 512 × 512 piksel. File asli tetap utuh.</p>
+      <fieldset>
+        <legend>Luas mask</legend>
+        <div id="areas">
+          <button data-area="10" aria-pressed="false">10%</button>
+          <button data-area="25" aria-pressed="true">25%</button>
+          <button data-area="40" aria-pressed="false">40%</button>
+        </div>
+        <p>Geser kotak hitam ke bagian yang ingin diisi. <button id="center">Kembalikan ke tengah</button></p>
+      </fieldset>
+      <label for="trial-radius">Radius Telea <output id="pixels" for="trial-radius">3 px</output></label>
+      <input type="range" min="1" max="9" step="1" value="3" id="trial-radius">
+      <p>Radius yang lebih besar membuat Telea mencari warna lebih jauh dari piksel yang diisi.</p>
+      <button id="run" disabled>Bandingkan 3 metode</button>
+      <div id="trial-status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+  <div id="comparison" hidden>
+    <div class="result-title">
+      <h3>Hasil foto baru</h3>
+      <a id="save-grid" download="perbandingan.png">Unduh perbandingan ↓</a>
+    </div>
+    <p id="params"></p>
+    <div id="photos"></div>
+    <p>Klik gambar untuk memperbesar. Skor hanya menghitung bagian yang tertutup mask.</p>
+    <div class="scroll" tabindex="0" aria-label="Skor foto baru">
+      <table>
+        <thead><tr><th>Metode</th><th>PSNR (dB) ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>Detik</th></tr></thead>
+        <tbody id="live-scores"></tbody>
+      </table>
+    </div>
+    <p>PSNR dan SSIM makin tinggi makin baik. LPIPS makin rendah makin baik. Waktu diukur untuk satu kali proses per metode.</p>
+  </div>
+  <dialog id="zoom" aria-label="Perbesar foto">
+    <div class="result-title"><strong></strong><button>Tutup ×</button></div>
+    <img alt="">
+    <a download>Unduh PNG ↓</a>
+  </dialog>
+  <p class="caption">Uji coba ini hanya berjalan di Mac. Foto dan skornya tidak masuk ke arsip 10 foto, survei, atau GitHub.</p>
+</section>

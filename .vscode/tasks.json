@@ -2,6 +2,14 @@
   "version": "2.0.0",
   "tasks": [
     {
+      "label": "CPMK 4 · Uji foto baru",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": ["uji_foto.py"],
+      "options": {"cwd": "${workspaceFolder}"},
+      "problemMatcher": []
+    },
+    {
       "label": "CPMK 4 · Buka galeri tugas",
       "type": "process",
       "command": "open",

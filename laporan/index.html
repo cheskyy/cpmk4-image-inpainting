@@ -169,6 +169,63 @@ footer h3 {margin-top:0}
   .dataset table {break-inside:auto; font-size:6pt}
   .dataset th,.dataset td {padding:3px}
 }
+
+#modes {gap:24px; border-bottom:1px solid var(--line)}
+#modes a {padding:10px 1px; font-size:1rem; border-bottom:3px solid transparent}
+#modes a[aria-current="true"] {border-color:var(--teal); color:var(--teal)}
+#galeri .controls {border-top:0}
+#coba:not([hidden]) ~ section {display:none}
+#coba {padding:24px 0 8px; border:0}
+#offline {padding:16px 20px; background:#fff6de; border-left:4px solid #d69623; margin-bottom:20px}
+#offline p {margin:4px 0 10px}
+.studio {display:grid; grid-template-columns:minmax(0,512px) minmax(0,1fr); gap:clamp(24px,5vw,72px); align-items:center}
+.canvas-box {display:grid; place-items:center; min-width:0; aspect-ratio:1; border-radius:10px; background:var(--tint)}
+#dropzone {gap:6px; color:var(--teal); width:100%; height:100%; border:2px dashed #86b8b2; border-radius:10px;
+  flex-flow:column; justify-content:center; cursor:pointer; text-align:center; padding:12px}
+#dropzone strong {font-size:1.3rem}
+#dropzone span,#filename {font-size:.9rem; font-weight:450; color:var(--sub)}
+#dropzone:hover,.dragging {background:#d8f0ec}
+.dragging {outline:3px solid var(--teal)}
+#mask-preview {width:100%; border-radius:9px; cursor:crosshair; touch-action:none}
+#coba p {font-size:.92rem; margin:10px 0 18px}
+.file-row,#areas,.result-title,.settings label {display:flex; align-items:center; gap:12px}
+.file-row button {flex:none; font-weight:650}
+#filename {text-overflow:ellipsis; overflow:hidden; white-space:nowrap}
+.settings fieldset {border:0; border-top:1px solid var(--line); margin:0; padding:14px 0 0; min-width:0}
+.settings legend,.settings label {font-size:1.04rem; color:var(--ink); font-weight:700; padding:0 10px 0 0}
+#areas button {flex:1}
+#center {min-height:0; padding:0; color:var(--teal); font-weight:650; border:none; background:transparent; text-decoration:underline; text-underline-offset:3px}
+#trial-radius {width:100%; margin:12px 0 0; accent-color:var(--teal); cursor:pointer}
+#pixels {margin-left:auto; color:var(--teal)}
+#run {background:var(--teal); color:white; border:0; width:100%; min-height:50px; font-weight:700}
+#run:enabled:hover {background:#00554f}
+#coba button:disabled {opacity:.55; cursor:default}
+#trial-status {min-height:24px; font-size:.92rem; margin-top:8px; color:var(--teal)}
+#trial-status.error {color:#a4351d}
+#comparison {border-top:1px solid var(--line); margin-top:26px; padding-top:24px; scroll-margin-top:8px}
+.result-title,.settings label {justify-content:space-between; flex-wrap:wrap}
+.result-title h3 {margin:0}
+#photos {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px}
+#photos button {padding:0 0 7px; overflow:hidden; font-weight:650; font-size:.95rem; cursor:zoom-in}
+#photos img {margin-bottom:7px}
+#comparison th:first-child {text-align:left}
+#comparison td {font-variant-numeric:tabular-nums}
+#zoom {border:0; border-radius:10px; padding:16px; width:min(94vw,78vh,760px); color:var(--ink)}
+#zoom::backdrop {background:#0c2036b8}
+#zoom img {margin:10px 0}
+#zoom button {flex:none}
+@media(max-width:800px){
+  .studio {grid-template-columns:1fr; gap:16px}
+  .canvas-box {width:min(100%,390px); justify-self:center}
+  #comparison th,#comparison td {font-size:.78rem; padding:9px 5px}
+  #comparison th {white-space:normal}
+  #photos {grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px}
+  #photos button {grid-column:span 2; font-size:.85rem}
+  #photos button:first-child,#photos button:last-child {grid-column:span 3; grid-row:1}
+  #modes {gap:16px}
+  #modes a {font-size:.93rem}
+}
+@media print {#modes,#coba {display:none}}
 </style>
 </head>
 <body>
@@ -186,6 +243,80 @@ footer h3 {margin-top:0}
     <h1>Perbandingan hasil inpainting</h1>
     <p>Bagian tengah dari 10 foto ditutup dengan mask persegi. Bandingkan cara Telea, LaMa dan MI-GAN mengisi bagian yang hilang dengan foto asli di kolom paling kanan.</p>
   </div>
+  <nav id="modes" aria-label="Pilih sumber foto" hidden>
+    <a href="#galeri" aria-current="true">Galeri 10 foto</a>
+    <a href="#coba">＋ Uji foto baru</a>
+  </nav>
+  <section id="coba" aria-label="Uji foto baru" hidden>
+  <div id="offline" hidden>
+    <strong>Aktifkan pemrosesan di Mac</strong>
+    <p>Klik dua kali <b>Uji_Foto.command</b> di folder proyek. Biarkan Terminal terbuka selama uji coba.
+      Jika sudah aktif, klik tombol di bawah.</p>
+    <button id="reconnect">Cek koneksi</button>
+  </div>
+  <div class="studio">
+    <div class="canvas-box">
+      <label id="dropzone" for="upload">
+        <svg viewBox="0 0 96 76" width="96" height="76" aria-hidden="true">
+          <rect x="7" y="10" width="70" height="56" rx="7" fill="#fff" stroke="currentColor" stroke-width="2"/>
+          <circle cx="27" cy="29" r="6" fill="#e6ac43"/>
+          <path d="M14 59 32 40 44 50 58 32 70 46V59Z" fill="#8fc8be"/>
+          <circle cx="75" cy="18" r="16" fill="currentColor"/>
+          <path d="M75 26V10M68 17l7-7 7 7" stroke="white" stroke-width="2.5" fill="none"/>
+        </svg>
+        <strong>Tarik foto ke sini</strong>
+        <span>JPG, PNG, WebP atau HEIC · hingga 25 MB</span>
+      </label>
+      <canvas id="mask-preview" width="512" height="512" hidden tabindex="0"
+              aria-label="Pratinjau mask. Klik atau gunakan tombol panah untuk memindahkan kotak."></canvas>
+    </div>
+    <div class="settings">
+      <div class="file-row">
+        <button id="pick">Pilih foto</button>
+        <input type="file" id="upload" accept=".jpg,.jpeg,.png,.webp,.heic,.heif" hidden>
+        <span id="filename">Belum ada foto</span>
+      </div>
+      <p>Foto dipotong dari tengah menjadi 512 × 512 piksel. File asli tetap utuh.</p>
+      <fieldset>
+        <legend>Luas mask</legend>
+        <div id="areas">
+          <button data-area="10" aria-pressed="false">10%</button>
+          <button data-area="25" aria-pressed="true">25%</button>
+          <button data-area="40" aria-pressed="false">40%</button>
+        </div>
+        <p>Geser kotak hitam ke bagian yang ingin diisi. <button id="center">Kembalikan ke tengah</button></p>
+      </fieldset>
+      <label for="trial-radius">Radius Telea <output id="pixels" for="trial-radius">3 px</output></label>
+      <input type="range" min="1" max="9" step="1" value="3" id="trial-radius">
+      <p>Radius yang lebih besar membuat Telea mencari warna lebih jauh dari piksel yang diisi.</p>
+      <button id="run" disabled>Bandingkan 3 metode</button>
+      <div id="trial-status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+  <div id="comparison" hidden>
+    <div class="result-title">
+      <h3>Hasil foto baru</h3>
+      <a id="save-grid" download="perbandingan.png">Unduh perbandingan ↓</a>
+    </div>
+    <p id="params"></p>
+    <div id="photos"></div>
+    <p>Klik gambar untuk memperbesar. Skor hanya menghitung bagian yang tertutup mask.</p>
+    <div class="scroll" tabindex="0" aria-label="Skor foto baru">
+      <table>
+        <thead><tr><th>Metode</th><th>PSNR (dB) ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>Detik</th></tr></thead>
+        <tbody id="live-scores"></tbody>
+      </table>
+    </div>
+    <p>PSNR dan SSIM makin tinggi makin baik. LPIPS makin rendah makin baik. Waktu diukur untuk satu kali proses per metode.</p>
+  </div>
+  <dialog id="zoom" aria-label="Perbesar foto">
+    <div class="result-title"><strong></strong><button>Tutup ×</button></div>
+    <img alt="">
+    <a download>Unduh PNG ↓</a>
+  </dialog>
+  <p class="caption">Uji coba ini hanya berjalan di Mac. Foto dan skornya tidak masuk ke arsip 10 foto, survei, atau GitHub.</p>
+</section>
+
   <section id="galeri" aria-label="Galeri 30 perbandingan">
     <div class="controls" hidden>
       <label>Foto <select id="photo"><option value="01">01 · Keramik</option><option value="02" selected>02 · Seprei</option><option value="03">03 · Keset</option><option value="04">04 · Pintu kayu</option><option value="05">05 · Tangga</option><option value="06">06 · Meja</option><option value="07">07 · Dinding</option><option value="08">08 · Jendela teralis</option><option value="09">09 · Pagar</option><option value="10">10 · Tanaman</option></select></label>
@@ -1497,6 +1628,270 @@ for (const panel of datasets) {
 choices[0].setAttribute("aria-current", "true");
 window.addEventListener("hashchange", selectDataset);
 selectDataset();
+
+// Foto baru memakai model lokal yang sama dengan notebook. Arsip tetap bisa dibuka luring.
+(() => {
+  const $ = id => document.getElementById(id);
+  const api = 'http://127.0.0.1:8765/api/';
+  const canvas = $('mask-preview'), ctx = canvas.getContext('2d');
+  const areas = [...document.querySelectorAll('#areas button')];
+  const modes = [...document.querySelectorAll('#modes a')];
+  const radius = $('trial-radius'), status = $('trial-status');
+  const zone = document.querySelector('.canvas-box');
+  const heading = document.querySelector('.intro h1');
+  const intro = document.querySelector('.intro p');
+  const edition = document.querySelector('.intro .kicker');
+  const original = [heading.textContent, intro.textContent, edition.textContent];
+  const titles = {telea:'Telea', lama:'LaMa', migan:'MI-GAN'};
+  let source, blob, busy = false, online = false;
+  let percent = 25, x = 128, y = 128, side = 256;
+
+  function message(text, error = false) {
+    status.classList.toggle('error', error);
+    status.textContent = text;
+  }
+
+  function lock(value) {
+    busy = value;
+    for (const control of [...areas, radius, $('pick'), $('upload'), $('center')]) {
+      control.disabled = busy;
+    }
+    $('run').disabled = busy || !source || !online;
+    $('coba').setAttribute('aria-busy', String(busy));
+  }
+
+  async function check() {
+    try {
+      const res = await fetch(api + 'status', {cache:'no-store'});
+      online = res.ok && (await res.json()).app === 'cpmk4';
+    } catch { online = false; }
+    $('offline').hidden = online;
+    lock(busy);
+    if (!online) message('Pemrosesan di Mac belum aktif.', true);
+    else if (status.classList.contains('error')) message('');
+  }
+
+  function switchMode() {
+    const trial = location.hash === '#coba';
+    const changed = $('coba').hidden === trial;
+    $('coba').hidden = !trial;
+    $('galeri').hidden = trial;
+    modes.forEach((link, i) => link.setAttribute('aria-current', String(i === Number(trial))));
+    edition.textContent = trial ? 'Demo lokal · Foto pilihanmu' : original[2];
+    heading.textContent = trial ? 'Uji foto baru' : original[0];
+    intro.textContent = trial ? 'Pilih foto dari Mac, atur bagian yang ditutup, lalu bandingkan hasil Telea, LaMa dan MI-GAN.' : original[1];
+    if (trial) {
+      check();
+      requestAnimationFrame(() => window.scrollTo(0, 0));
+    } else if (changed && location.hash) {
+      const target = location.hash === '#galeri' ? $('modes') : $(location.hash.slice(1));
+      if (target) requestAnimationFrame(() => target.scrollIntoView());
+    }
+  }
+  $('modes').hidden = false;
+  $('reconnect').onclick = check;
+  window.addEventListener('hashchange', switchMode);
+  switchMode();
+
+  function invalidate() {
+    $('comparison').hidden = true;
+    $('photos').replaceChildren();
+    $('live-scores').replaceChildren();
+    $('save-grid').removeAttribute('href');
+    $('zoom').querySelector('img').removeAttribute('src');
+    $('zoom').querySelector('a').removeAttribute('href');
+    message('');
+  }
+
+  function paint() {
+    if (!source) return;
+    ctx.drawImage(source, 0, 0);
+    ctx.fillStyle = '#000';
+    ctx.fillRect(x, y, side, side);
+    ctx.strokeStyle = '#f9c149';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x + 1, y + 1, side - 2, side - 2);
+  }
+
+  function place(cx = 256, cy = 256) {
+    const edge = v => Math.max(0, Math.min(512 - side, Math.round(v - side / 2)));
+    x = edge(cx);
+    y = edge(cy);
+    invalidate();
+    paint();
+  }
+
+  areas.forEach(button => button.onclick = () => {
+    const cx = x + side / 2, cy = y + side / 2;
+    percent = Number(button.dataset.area);
+    side = Math.round(512 * Math.sqrt(percent / 100));
+    areas.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    place(cx, cy);
+  });
+  $('center').onclick = () => place();
+  radius.oninput = () => {
+    $('pixels').value = radius.value + ' px';
+    invalidate();
+  };
+  function move(event) {
+    if (busy) return;
+    const box = canvas.getBoundingClientRect();
+    place((event.clientX - box.left) * 512 / box.width, (event.clientY - box.top) * 512 / box.height);
+  }
+  canvas.onpointerdown = event => {
+    canvas.setPointerCapture(event.pointerId);
+    move(event);
+  };
+  canvas.onpointermove = event => {
+    if (canvas.hasPointerCapture(event.pointerId)) move(event);
+  };
+  canvas.onkeydown = event => {
+    const dir = {ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0]}[event.key];
+    if (!dir || busy) return;
+    event.preventDefault();
+    const step = event.shiftKey ? 10 : 1;
+    place(x + side / 2 + dir[0] * step, y + side / 2 + dir[1] * step);
+  };
+
+  async function send(path, file) {
+    const res = await fetch(api + path, {
+      method:'POST', headers:{'X-CPMK4':'1', 'Content-Type':'application/octet-stream'},
+      body:file, redirect:'error'
+    });
+    if (!res.ok) throw new Error((await res.json()).error || 'Gagal memproses foto.');
+    return res;
+  }
+
+  async function loadImage(url) {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    return img;
+  }
+
+  async function handleError(error) {
+    if (error instanceof TypeError) await check();
+    if (online) message(error.message || 'Foto gagal diproses. Coba lagi.', true);
+  }
+
+  async function choose(file) {
+    if (!file || busy) return;
+    lock(true);
+    invalidate();
+    source = blob = null;
+    canvas.hidden = true;
+    ctx.clearRect(0, 0, 512, 512);
+    $('dropzone').hidden = false;
+    $('filename').textContent = 'Belum ada foto';
+    $('pick').textContent = 'Pilih foto';
+    try {
+      if (!online) await check();
+      if (!online) return;
+      if (file.size > 25 * 1024 * 1024) throw new Error('Batas ukuran foto 25 MB.');
+      message('Menyiapkan foto…');
+      blob = await (await send('prepare', file)).blob();
+      const url = URL.createObjectURL(blob);
+      try { source = await loadImage(url); } finally { URL.revokeObjectURL(url); }
+      $('filename').textContent = file.name;
+      $('pick').textContent = 'Ganti foto';
+      $('dropzone').hidden = true;
+      canvas.hidden = false;
+      place();
+    } catch (error) { await handleError(error); }
+    finally { lock(false); }
+  }
+  $('pick').onclick = () => $('upload').click();
+  $('upload').onchange = event => {
+    choose(event.target.files[0]);
+    event.target.value = '';
+  };
+  zone.ondragover = event => { event.preventDefault(); zone.classList.add('dragging'); };
+  zone.ondragleave = () => zone.classList.remove('dragging');
+  zone.ondrop = event => {
+    event.preventDefault();
+    zone.classList.remove('dragging');
+    choose(event.dataTransfer.files[0]);
+  };
+
+  const dialog = $('zoom');
+  dialog.querySelector('button').onclick = () => dialog.close();
+  function enlarge(img) {
+    dialog.querySelector('strong').textContent = img.alt;
+    dialog.querySelector('img').src = img.src;
+    dialog.querySelector('img').alt = img.alt;
+    const link = dialog.querySelector('a');
+    link.href = img.src;
+    link.download = img.alt + '.png';
+    dialog.showModal();
+  }
+
+  async function display(rows) {
+    const grid = document.createElement('canvas');
+    grid.width = 5 * 524;
+    grid.height = 610;
+    const g = grid.getContext('2d');
+    g.fillStyle = 'white';
+    g.fillRect(0, 0, grid.width, grid.height);
+    g.textAlign = 'center';
+    const params = 'Mask ' + percent + '% · Posisi (' + x + ', ' + y + ') · Radius Telea ' + radius.value + ' px';
+    $('params').textContent = params;
+    g.fillStyle = '#132c3f';
+    g.font = '24px system-ui';
+    g.fillText(params, grid.width / 2, 595);
+    g.font = 'bold 29px system-ui';
+
+    // Hindari garis kuning pratinjau di masukan yang ditampilkan dan diunduh.
+    ctx.fillStyle = 'black';
+    ctx.fillRect(x, y, side, side);
+    const input = canvas.toDataURL();
+    ctx.drawImage(source, 0, 0);
+    const ref = canvas.toDataURL();
+    paint();
+    const frames = [['Masukan', input], ...rows.map(r => [titles[r.method], 'data:image/png;base64,' + r.png]), ['Acuan', ref]];
+    const images = await Promise.all(frames.map(item => loadImage(item[1])));
+    images.forEach((img, i) => {
+      img.alt = frames[i][0];
+      const button = document.createElement('button');
+      button.append(img, img.alt);
+      button.onclick = () => enlarge(img);
+      $('photos').append(button);
+      g.fillText(img.alt, i * 524 + 262, 34);
+      g.drawImage(img, i * 524 + 6, 48);
+    });
+    $('save-grid').href = grid.toDataURL();
+    const fmt = (v, n) => v === null ? '∞' : v.toFixed(n).replace('.', ',');
+    for (const row of rows) {
+      const tr = $('live-scores').insertRow();
+      const th = document.createElement('th');
+      th.scope = 'row';
+      th.textContent = titles[row.method];
+      tr.append(th);
+      for (const value of [fmt(row.psnr_mask, 2), fmt(row.ssim_mask, 4), fmt(row.lpips_mask, 4), fmt(row.seconds, 3)]) {
+        tr.insertCell().textContent = value;
+      }
+    }
+    $('comparison').hidden = false;
+    if (!$('coba').hidden) $('comparison').scrollIntoView({block:'start'});
+  }
+
+  $('run').onclick = async () => {
+    if (!source || busy) return;
+    invalidate();
+    lock(true);
+    $('run').textContent = 'Memproses…';
+    message('Menjalankan tiga metode dan menghitung skor. Uji pertama perlu waktu untuk memuat model.');
+    try {
+      const params = new URLSearchParams({percent, radius:radius.value, x, y});
+      const response = await send('compare?' + params, blob);
+      await display(await response.json());
+      message('Selesai. Ubah mask atau radius untuk mencoba lagi.');
+    } catch (error) { await handleError(error); }
+    finally {
+      $('run').textContent = 'Bandingkan 3 metode';
+      lock(false);
+    }
+  };
+})();
 </script>
 </body>
 </html>
