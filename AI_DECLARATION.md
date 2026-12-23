@@ -59,4 +59,4 @@ Keputusan H1 mempertimbangkan kolom ukuran mask pada CSV. Untuk H3, selisih dihi
 
 ## Pembaruan 23 Desember
 
-Saya menggunakan Codex untuk menyatukan demo dalam satu notebook, menampilkan metrik, menyiapkan uji foto lokal dan merapikan dokumentasi. Rekaman Zoom berasal dari presentasi saya. Versi singkat dibuat dengan mempercepat bagian awal dan mempertahankan kecepatan asli bagian akhir.
+Saya menggunakan Codex untuk menyatukan demo dalam satu notebook, menampilkan metrik, menyiapkan uji foto lokal dan merapikan dokumentasi. Rekaman Zoom berasal dari presentasi saya. Codex membantu menyunting dua rekaman Zoom saya dan memperbarui tautan pengumpulan. Versi akhir menggunakan suara serta kecepatan asli kedua rekaman.

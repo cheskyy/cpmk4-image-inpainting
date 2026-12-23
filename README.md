@@ -23,7 +23,7 @@ Uji pertama mengunduh sekitar 265 MB untuk model dan pustaka. Gunakan laptop den
 - [Notebook utama](Demo%20CPMK.ipynb) · [Analisis per foto](Latihan_Analisis.ipynb) · [Hipotesis dan hasil](HIPOTESIS.md)
 - [Logbook](LOGBOOK.md) · [Deklarasi AI](AI_DECLARATION.md)
 
-Pada versi singkat, 10 menit pertama diputar dengan kecepatan 1,38×. Bagian akhir diputar pada kecepatan asli.
+Video pengumpulan berdurasi 7 menit 56 detik. Presentasi dimulai pada 00:00 dan demo notebook pada 03:12. Kedua rekaman diputar pada kecepatan asli.
 
 ## Galeri interaktif
 

@@ -38,8 +38,8 @@ Bukti Git — `57c642b`, `c92ddb2`, `6c47ef7`, `7278c27`, `aca747f`, `36399ce`. 
 
 Saya menambahkan pilihan foto baru, posisi mask dan radius pada galeri lokal. Pengujian mencakup PNG, JPG dan HEIC. Notebook utama memuat perbandingan tiga metode, skor di area mask, grafik radius, survei dan tiga kasus gagal. Seluruh 19 tes otomatis lulus.
 
-Saya merekam presentasi melalui Zoom. Rekaman asli berdurasi 10 menit 39 detik. Untuk memenuhi batas durasi, 10 menit pertama diputar pada 1,38× dan sisanya pada kecepatan asli. Hasilnya 7 menit 54 detik.
+Saya merekam presentasi melalui Zoom. Versi awal berdurasi 10 menit 39 detik dan lebih banyak menampilkan slide. Saya merekam sesi kedua untuk memperlihatkan kode, gambar masukan, hasil pengisian dan analisis di notebook.
 
-**Keputusan berikutnya.** Saya menyimpan kedua versi dan memilih versi singkat untuk tautan pengumpulan. Sebelum mengirim, saya perlu memastikan penjelasan fungsi inti dan proses menjalankan kode terlihat serta terdengar jelas.
+**Keputusan akhir.** Saya memakai 3 menit 12 detik pertama presentasi dan melanjutkan dengan rekaman notebook. Bagian pembahasan yang berulang tidak disertakan. Durasi akhir 7 menit 56 detik pada kecepatan asli.
 
 Bukti Git — `5c57524`, `3bd94f0`, `6f1e732`, `f4e45b3`, `06bb4ba`. [Notebook](Demo%20CPMK.ipynb) · [Video](laporan/DEMO_RECORD_5054241010_8MENIT.mp4)
