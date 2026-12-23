@@ -8,6 +8,14 @@ Kalau bagian tengah foto dihapus, seberapa mirip hasil pemulihannya dengan foto 
 
 [Demo di VS Code](#demo-di-vs-code) · [Hasil dan survei](#hasil-dan-survei) · [Hipotesis](#lima-hipotesis) · [Cara menjalankan ulang](#menjalankan-ulang-eksperimen) · [Isi repo](#isi-repo)
 
+## Coba langsung di browser
+
+**[Buka galeri hasil](https://cheskyy.github.io/cpmk4-image-inpainting/)** · **[Uji foto baru](https://cheskyy.github.io/cpmk4-image-inpainting/#coba)**
+
+Pilih JPG, PNG atau WebP. Geser kotak hitam, atur luas mask dan radius Telea, lalu klik **Bandingkan 3 metode**. Foto diproses di browser dan tetap di perangkat pengguna.
+
+Uji pertama mengunduh sekitar 265 MB untuk model dan pustaka. Gunakan laptop dengan koneksi stabil. Waktu pemrosesan bergantung pada perangkat. [Implementasi web](web/) menggunakan OpenCV.js dan ONNX Runtime Web.
+
 ## Berkas tugas
 
 - [Rekaman demo](laporan/DEMO_RECORD_5054241010_8MENIT.mp4) · [Rekaman Zoom asli](DEMO_RECORD_5054241010.mp4)
