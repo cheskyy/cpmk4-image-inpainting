@@ -248,12 +248,7 @@ footer h3 {margin-top:0}
     <a href="#coba">＋ Uji foto baru</a>
   </nav>
   <section id="coba" aria-label="Uji foto baru" hidden>
-  <div id="offline" hidden>
-    <strong>Aktifkan pemrosesan di Mac</strong>
-    <p>Klik dua kali <b>Uji_Foto.command</b> di folder proyek. Biarkan Terminal terbuka selama uji coba.
-      Jika sudah aktif, klik tombol di bawah.</p>
-    <button id="reconnect">Cek koneksi</button>
-  </div>
+
   <div class="studio">
     <div class="canvas-box">
       <label id="dropzone" for="upload">
@@ -265,7 +260,7 @@ footer h3 {margin-top:0}
           <path d="M75 26V10M68 17l7-7 7 7" stroke="white" stroke-width="2.5" fill="none"/>
         </svg>
         <strong>Tarik foto ke sini</strong>
-        <span>JPG, PNG, WebP atau HEIC · hingga 25 MB</span>
+        <span>JPG, PNG atau WebP · hingga 25 MB</span>
       </label>
       <canvas id="mask-preview" width="512" height="512" hidden tabindex="0"
               aria-label="Pratinjau mask. Klik atau gunakan tombol panah untuk memindahkan kotak."></canvas>
@@ -273,10 +268,10 @@ footer h3 {margin-top:0}
     <div class="settings">
       <div class="file-row">
         <button id="pick">Pilih foto</button>
-        <input type="file" id="upload" accept=".jpg,.jpeg,.png,.webp,.heic,.heif" hidden>
+        <input type="file" id="upload" accept=".jpg,.jpeg,.png,.webp" hidden>
         <span id="filename">Belum ada foto</span>
       </div>
-      <p>Foto dipotong dari tengah menjadi 512 × 512 piksel. File asli tetap utuh.</p>
+      <p>Foto dipotong menjadi 512 × 512 piksel dan diproses di browser tanpa diunggah. Uji pertama mengunduh sekitar 265 MB. Gunakan laptop dan koneksi stabil.</p>
       <fieldset>
         <legend>Luas mask</legend>
         <div id="areas">
@@ -314,7 +309,7 @@ footer h3 {margin-top:0}
     <img alt="">
     <a download>Unduh PNG ↓</a>
   </dialog>
-  <p class="caption">Uji coba ini hanya berjalan di Mac. Foto dan skornya tidak masuk ke arsip 10 foto, survei, atau GitHub.</p>
+  <p class="caption">Hasil foto baru terpisah dari arsip. Waktu proses bergantung pada perangkat dan browser.</p>
 </section>
 
   <section id="galeri" aria-label="Galeri 30 perbandingan">
@@ -1632,7 +1627,7 @@ selectDataset();
 // Foto baru memakai model lokal yang sama dengan notebook. Arsip tetap bisa dibuka luring.
 (() => {
   const $ = id => document.getElementById(id);
-  const api = 'http://127.0.0.1:8765/api/';
+
   const canvas = $('mask-preview'), ctx = canvas.getContext('2d');
   const areas = [...document.querySelectorAll('#areas button')];
   const modes = [...document.querySelectorAll('#modes a')];
@@ -1643,7 +1638,7 @@ selectDataset();
   const edition = document.querySelector('.intro .kicker');
   const original = [heading.textContent, intro.textContent, edition.textContent];
   const titles = {telea:'Telea', lama:'LaMa', migan:'MI-GAN'};
-  let source, blob, busy = false, online = false;
+  let source, blob, busy = false;
   let percent = 25, x = 128, y = 128, side = 256;
 
   function message(text, error = false) {
@@ -1656,20 +1651,10 @@ selectDataset();
     for (const control of [...areas, radius, $('pick'), $('upload'), $('center')]) {
       control.disabled = busy;
     }
-    $('run').disabled = busy || !source || !online;
+    $('run').disabled = busy || !source;
     $('coba').setAttribute('aria-busy', String(busy));
   }
 
-  async function check() {
-    try {
-      const res = await fetch(api + 'status', {cache:'no-store'});
-      online = res.ok && (await res.json()).app === 'cpmk4';
-    } catch { online = false; }
-    $('offline').hidden = online;
-    lock(busy);
-    if (!online) message('Pemrosesan di Mac belum aktif.', true);
-    else if (status.classList.contains('error')) message('');
-  }
 
   function switchMode() {
     const trial = location.hash === '#coba';
@@ -1677,19 +1662,19 @@ selectDataset();
     $('coba').hidden = !trial;
     $('galeri').hidden = trial;
     modes.forEach((link, i) => link.setAttribute('aria-current', String(i === Number(trial))));
-    edition.textContent = trial ? 'Demo lokal · Foto pilihanmu' : original[2];
+    edition.textContent = trial ? 'Uji langsung di browser' : original[2];
     heading.textContent = trial ? 'Uji foto baru' : original[0];
-    intro.textContent = trial ? 'Pilih foto dari Mac, atur bagian yang ditutup, lalu bandingkan hasil Telea, LaMa dan MI-GAN.' : original[1];
+    intro.textContent = trial ? 'Pilih foto dari perangkatmu, atur bagian yang ditutup, lalu bandingkan hasil Telea, LaMa dan MI-GAN.' : original[1];
     if (trial) {
-      check();
+
       requestAnimationFrame(() => window.scrollTo(0, 0));
     } else if (changed && location.hash) {
       const target = location.hash === '#galeri' ? $('modes') : $(location.hash.slice(1));
       if (target) requestAnimationFrame(() => target.scrollIntoView());
     }
   }
-  return;
-  $('reconnect').onclick = check;
+  $('modes').hidden = false;
+
   window.addEventListener('hashchange', switchMode);
   switchMode();
 
@@ -1753,13 +1738,48 @@ selectDataset();
     place(x + side / 2 + dir[0] * step, y + side / 2 + dir[1] * step);
   };
 
-  async function send(path, file) {
-    const res = await fetch(api + path, {
-      method:'POST', headers:{'X-CPMK4':'1', 'Content-Type':'application/octet-stream'},
-      body:file, redirect:'error'
+  let worker;
+  async function preparePhoto(file) {
+    const image = await createImageBitmap(file).catch(() => {
+      throw Error('Foto tidak terbaca. Coba JPG, PNG atau WebP.');
     });
-    if (!res.ok) throw new Error((await res.json()).error || 'Gagal memproses foto.');
-    return res;
+    const square = document.createElement('canvas');
+    square.width = square.height = 512;
+    const g = square.getContext('2d');
+    const n = Math.min(image.width, image.height);
+    g.fillStyle = 'black';
+    g.fillRect(0,0,512,512);
+    g.imageSmoothingQuality = 'high';
+    g.drawImage(image,(image.width-n)/2,(image.height-n)/2,n,n,0,0,512,512);
+    image.close();
+    return new Promise(resolve => square.toBlob(resolve,'image/png'));
+  }
+
+  function predictPhoto() {
+    const buffer = document.createElement('canvas');
+    buffer.width = buffer.height = 512;
+    const g = buffer.getContext('2d');
+    g.drawImage(source,0,0);
+    const rgba = g.getImageData(0,0,512,512).data;
+    return new Promise((resolve,reject) => {
+      if (!worker) worker = new Worker('./inference.js');
+      function fail(reason) {
+        worker.terminate();
+        worker = null;
+        reject(Error(reason));
+      }
+      worker.onerror = () => fail('Model tidak bisa dimuat. Coba lagi dengan koneksi stabil di laptop.');
+      worker.onmessage = ({data}) => {
+        if (data.progress) return message(data.progress);
+        if (data.error) return fail(data.error);
+        for (const row of data.rows) {
+          g.putImageData(new ImageData(row.pixels,512,512),0,0);
+          row.png = buffer.toDataURL().split(',')[1];
+        }
+        resolve(data.rows);
+      };
+      worker.postMessage({rgba,x,y,side,radius:Number(radius.value)},[rgba.buffer]);
+    });
   }
 
   async function loadImage(url) {
@@ -1769,11 +1789,7 @@ selectDataset();
     return img;
   }
 
-  async function handleError(error) {
-    if (error instanceof TypeError) await check();
-    if (online) message(error.message || 'Foto gagal diproses. Coba lagi.', true);
-  }
-
+  function handleError(error) { message(error.message, true); }
   async function choose(file) {
     if (!file || busy) return;
     lock(true);
@@ -1785,11 +1801,11 @@ selectDataset();
     $('filename').textContent = 'Belum ada foto';
     $('pick').textContent = 'Pilih foto';
     try {
-      if (!online) await check();
-      if (!online) return;
+
+
       if (file.size > 25 * 1024 * 1024) throw new Error('Batas ukuran foto 25 MB.');
       message('Menyiapkan foto…');
-      blob = await (await send('prepare', file)).blob();
+      blob = await preparePhoto(file);
       const url = URL.createObjectURL(blob);
       try { source = await loadImage(url); } finally { URL.revokeObjectURL(url); }
       $('filename').textContent = file.name;
@@ -1879,11 +1895,9 @@ selectDataset();
     invalidate();
     lock(true);
     $('run').textContent = 'Memproses…';
-    message('Menjalankan tiga metode dan menghitung skor. Uji pertama perlu waktu untuk memuat model.');
+    message('Memuat OpenCV dan ONNX Runtime…');
     try {
-      const params = new URLSearchParams({percent, radius:radius.value, x, y});
-      const response = await send('compare?' + params, blob);
-      await display(await response.json());
+      await display(await predictPhoto());
       message('Selesai. Ubah mask atau radius untuk mencoba lagi.');
     } catch (error) { await handleError(error); }
     finally {
