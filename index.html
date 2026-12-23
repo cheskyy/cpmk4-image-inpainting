@@ -1,0 +1,1897 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hasil inpainting · Visi Komputer ITS</title>
+  <style>:root {
+  --ink:#132c3f;
+  --sub:#465e6d;
+  --teal:#006963;
+  --line:#d4e1e4;
+  --tint:#edf7f5;
+}
+* {box-sizing:border-box}
+[hidden] {display:none!important}
+body {margin:0; color:var(--ink); background:#fafcfc; font:17px/1.6 system-ui,sans-serif}
+.wrap {width:min(1120px,92%); margin:auto}
+header {background:white; border-bottom:1px solid var(--line)}
+header .wrap,nav,.brand,.controls,.masks,label,.caption {
+  display:flex; align-items:center; gap:1.3rem; flex-wrap:wrap
+}
+header .wrap,.controls,.caption {justify-content:space-between}
+header .wrap {padding:18px 0}
+a {color:var(--teal); font-weight:650; text-underline-offset:4px}
+nav a,.brand {color:var(--sub); text-decoration:none; font-size:.9rem}
+a:hover {text-decoration:underline; color:var(--ink)}
+:focus-visible {outline:3px solid #00857c; outline-offset:3px}
+.brand {gap:10px; color:var(--ink); font-weight:750; font-size:1rem}
+.brand span {
+  width:28px; height:28px; background:var(--teal);
+  mask:linear-gradient(#000 0 0) center/10px 10px no-repeat exclude,linear-gradient(#000 0 0)
+}
+.brand small {font-weight:550; border-left:1px solid var(--line); padding-left:10px}
+.pdf,.kicker {font-size:.87rem; font-weight:700; color:var(--teal)}
+.intro {padding:42px 0 28px}
+.kicker {letter-spacing:.09em; text-transform:uppercase; font-size:.78rem}
+h1,h2,h3 {text-wrap:balance; line-height:1.13; letter-spacing:-.035em}
+h1 {font-size:clamp(2.1rem,4.3vw,3.6rem); margin:10px 0 14px}
+h2 {font-size:clamp(1.8rem,3.3vw,2.65rem); margin:12px 0 22px}
+h3 {font-size:1.36rem; margin:2rem 0 1rem}
+p {max-width:80ch; color:var(--sub); margin:0 0 18px}
+.intro p {margin:0; max-width:85ch; font-size:1.08rem}
+section,footer {padding:46px 0; border-top:1px solid var(--line); scroll-margin-top:8px}
+#galeri {padding:0 0 30px; border:none}
+.controls {padding:16px 0; border-top:1px solid var(--line)}
+.controls:not([hidden]) ~ article h3 {display:none}
+label,.masks {gap:8px; color:var(--sub); font-size:.94rem; font-weight:600}
+button,select {
+  background:white; color:var(--ink); border:1px solid #bbcdd1; border-radius:7px;
+  font:inherit; cursor:pointer; padding:8px 17px; min-height:44px
+}
+select {min-width:225px}
+button:hover,select:hover {background:var(--tint)}
+button[aria-pressed=true] {background:var(--teal); border-color:var(--teal); color:white}
+img {display:block; width:100%; height:auto}
+.caption,.mobile {max-width:none; font-size:.9rem; gap:6px; margin:12px 0 20px}
+.scroll,.preview {overflow:auto; border:1px solid var(--line); border-radius:8px; background:white}
+.preview {padding:5px}
+.preview a {display:block}
+table {width:100%; border-collapse:collapse; font-size:.92rem; font-variant-numeric:tabular-nums}
+td,th {padding:10px 13px; text-align:right; white-space:nowrap}
+thead {background:var(--ink); color:white}
+thead tr:first-child th,.scores th:nth-child(2) {text-align:center}
+thead tr:first-child th[colspan] {border-bottom:1px solid #486070}
+thead tr:first-child th[colspan]:nth-last-child(3),thead tr+tr th:nth-child(-n+3) {background:var(--teal)}
+tbody tr {border-top:1px solid var(--line)}
+.scores tbody :nth-child(n+3):nth-child(-n+5),.radius tbody td:nth-child(-n+4) {background:var(--tint)}
+.scores tbody tr:nth-child(3n+4) {border-top:2px solid #9db0bc}
+tbody tr:hover {background:#eff4f8}
+details,ol li {border-bottom:1px solid var(--line); padding:16px 0}
+summary {cursor:pointer; font-weight:700}
+details[open] summary {margin-bottom:15px}
+#radius img {margin:24px 0}
+ol,ul {list-style:none; padding:0}
+ol li {display:grid; gap:16px; grid-template-columns:auto 1fr minmax(145px,22%)}
+ol b,em {color:var(--teal); font-style:normal; font-weight:700}
+ol p {margin:4px 0 0; font-size:1rem}
+ul li {margin:10px 0}
+.vote {
+  display:grid; grid-template-columns:82px 1fr 175px; align-items:center; gap:12px;
+  margin:12px 0; font-size:1rem; max-width:840px
+}
+.vote span,.vote i {display:block; height:13px; border-radius:2px; background:#e1ebed}
+.vote i {background:var(--teal)}
+.vote b {text-align:right; font-variant-numeric:tabular-nums}
+.vote+p {margin:24px 0 0}
+footer h3 {margin-top:0}
+.sr {position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%)}
+.mobile {display:none}
+@media(max-width:900px) {
+  header .wrap {gap:14px}
+  header nav {order:3; width:100%; gap:14px}
+  .mobile {display:block}
+  .preview a {min-width:790px}
+  .controls {gap:12px}
+  tbody th {position:sticky; left:0; background:white}
+}
+@media(max-width:640px) {
+  body,.intro p {font-size:1rem}
+  header nav {gap:0; justify-content:space-between}
+  header nav a,.pdf {font-size:.82rem}
+  .brand small {display:none}
+  .intro,section,footer {padding:26px 0}
+  label,.masks {width:100%; justify-content:space-between}
+  select {flex:1; min-width:0}
+  button {flex:1; padding:7px}
+  td,th {padding:8px}
+  ol li {grid-template-columns:30px 1fr; gap:8px}
+  em {grid-column:2}
+  .vote {grid-template-columns:64px 1fr 136px; font-size:.85rem; gap:6px}
+}
+@media print {
+  header,.controls,footer,.mobile {display:none}
+  body {font-size:10pt; background:white}
+  table {font-size:8pt}
+  td,th {padding:4px}
+  thead th {color:black}
+  section,.intro {padding:10px 0}
+  .preview a {min-width:0}
+  article,table,ol li,img {break-inside:avoid}
+  .controls ~ article h3 {display:block!important}
+}
+@media(max-width:640px) {
+  .intro {padding:20px 0}
+  .intro p,.mobile {font-size:.91rem; line-height:1.5}
+  .mobile {margin:0 0 12px}
+  .preview a {min-width:740px}
+}
+
+/* Tabel data lengkap */
+#data nav {gap:8px; margin-bottom:20px}
+#data nav a {
+  padding:9px 14px; border:1px solid var(--line); border-radius:7px; background:white
+}
+#data nav a:hover {background:var(--tint); text-decoration:none}
+#data nav a[aria-current] {background:var(--teal); color:white; border-color:var(--teal)}
+.dataset h3 {margin:24px 0 8px}
+.dataset p {max-width:none; margin-bottom:14px}
+.tools {display:flex; align-items:center; flex-wrap:wrap; gap:16px; margin:12px 0; font-size:.92rem}
+.tools input {
+  border:1px solid #bbcdd1; background:white; color:var(--ink); font:inherit;
+  font-weight:400; border-radius:6px; padding:9px 12px; min-width:0; width:240px
+}
+.tools span {color:var(--sub)}
+.tools a {margin-left:auto}
+.dataset .scroll {max-height:clamp(300px,52vh,570px)}
+.dataset table {border-collapse:separate; border-spacing:0; font-size:.88rem}
+.dataset th,.dataset td {padding:10px; border-bottom:1px solid var(--line)}
+.dataset thead th {position:sticky; top:0; z-index:2; background:var(--ink); line-height:1.32}
+.dataset thead th:has(br) {background:var(--teal)}
+.dataset th:first-child {position:sticky; left:0; text-align:left; box-shadow:1px 0 var(--line)}
+.dataset thead th:first-child {z-index:3}
+.dataset tbody th {z-index:1; background:inherit}
+.dataset tbody tr {background:white}
+.dataset tbody tr:nth-child(even) {background:#f2f7f8}
+.dataset tbody tr:hover,#data-suara tbody tr:last-child {background:#dff2ee}
+#data-suara tbody tr:last-child {font-weight:700}
+@media(max-width:640px) {
+  header nav a {font-size:.78rem}
+  #data nav {display:grid; grid-template-columns:1fr 1fr; gap:6px}
+  #data nav a {padding:9px 5px; text-align:center; font-size:.83rem}
+  .tools {gap:8px}
+  .tools input {flex:1}
+  .dataset th:first-child {max-width:106px; white-space:normal}
+}
+@media print {
+  #data nav,.tools {display:none}
+  .dataset .scroll {overflow:visible; max-height:none}
+  .dataset table {break-inside:auto; font-size:6pt}
+  .dataset th,.dataset td {padding:3px}
+}
+
+#modes {gap:24px; border-bottom:1px solid var(--line)}
+#modes a {padding:10px 1px; font-size:1rem; border-bottom:3px solid transparent}
+#modes a[aria-current="true"] {border-color:var(--teal); color:var(--teal)}
+#galeri .controls {border-top:0}
+#coba:not([hidden]) ~ section {display:none}
+#coba {padding:24px 0 8px; border:0}
+#offline {padding:16px 20px; background:#fff6de; border-left:4px solid #d69623; margin-bottom:20px}
+#offline p {margin:4px 0 10px}
+.studio {display:grid; grid-template-columns:minmax(0,512px) minmax(0,1fr); gap:clamp(24px,5vw,72px); align-items:center}
+.canvas-box {display:grid; place-items:center; min-width:0; aspect-ratio:1; border-radius:10px; background:var(--tint)}
+#dropzone {gap:6px; color:var(--teal); width:100%; height:100%; border:2px dashed #86b8b2; border-radius:10px;
+  flex-flow:column; justify-content:center; cursor:pointer; text-align:center; padding:12px}
+#dropzone strong {font-size:1.3rem}
+#dropzone span,#filename {font-size:.9rem; font-weight:450; color:var(--sub)}
+#dropzone:hover,.dragging {background:#d8f0ec}
+.dragging {outline:3px solid var(--teal)}
+#mask-preview {width:100%; border-radius:9px; cursor:crosshair; touch-action:none}
+#coba p {font-size:.92rem; margin:10px 0 18px}
+.file-row,#areas,.result-title,.settings label {display:flex; align-items:center; gap:12px}
+.file-row button {flex:none; font-weight:650}
+#filename {text-overflow:ellipsis; overflow:hidden; white-space:nowrap}
+.settings fieldset {border:0; border-top:1px solid var(--line); margin:0; padding:14px 0 0; min-width:0}
+.settings legend,.settings label {font-size:1.04rem; color:var(--ink); font-weight:700; padding:0 10px 0 0}
+#areas button {flex:1}
+#center {min-height:0; padding:0; color:var(--teal); font-weight:650; border:none; background:transparent; text-decoration:underline; text-underline-offset:3px}
+#trial-radius {width:100%; margin:12px 0 0; accent-color:var(--teal); cursor:pointer}
+#pixels {margin-left:auto; color:var(--teal)}
+#run {background:var(--teal); color:white; border:0; width:100%; min-height:50px; font-weight:700}
+#run:enabled:hover {background:#00554f}
+#coba button:disabled {opacity:.55; cursor:default}
+#trial-status {min-height:24px; font-size:.92rem; margin-top:8px; color:var(--teal)}
+#trial-status.error {color:#a4351d}
+#comparison {border-top:1px solid var(--line); margin-top:26px; padding-top:24px; scroll-margin-top:8px}
+.result-title,.settings label {justify-content:space-between; flex-wrap:wrap}
+.result-title h3 {margin:0}
+#photos {display:grid; grid-template-columns:repeat(5,minmax(0,1fr)); gap:12px}
+#photos button {padding:0 0 7px; overflow:hidden; font-weight:650; font-size:.95rem; cursor:zoom-in}
+#photos img {margin-bottom:7px}
+#comparison th:first-child {text-align:left}
+#comparison td {font-variant-numeric:tabular-nums}
+#zoom {border:0; border-radius:10px; padding:16px; width:min(94vw,78vh,760px); color:var(--ink)}
+#zoom::backdrop {background:#0c2036b8}
+#zoom img {margin:10px 0}
+#zoom button {flex:none}
+@media(max-width:800px){
+  .studio {grid-template-columns:1fr; gap:16px}
+  .canvas-box {width:min(100%,390px); justify-self:center}
+  #comparison th,#comparison td {font-size:.78rem; padding:9px 5px}
+  #comparison th {white-space:normal}
+  #photos {grid-template-columns:repeat(6,minmax(0,1fr)); gap:6px}
+  #photos button {grid-column:span 2; font-size:.85rem}
+  #photos button:first-child,#photos button:last-child {grid-column:span 3; grid-row:1}
+  #modes {gap:16px}
+  #modes a {font-size:.93rem}
+}
+@media print {#modes,#coba {display:none}}
+</style>
+</head>
+<body>
+<header id="atas"><div class="wrap">
+  <a class="brand" href="#atas"><span aria-hidden="true"></span>Visi Komputer <small>CPMK 4</small></a>
+  <nav aria-label="Bagian laporan">
+    <a href="#galeri">Galeri</a><a href="#skor">Skor</a><a href="#radius">Radius</a>
+    <a href="#hipotesis">Hipotesis</a><a href="#survei">Survei</a><a href="#data">Data</a>
+  </nav>
+  <a class="pdf" href="Laporan_CPMK4_5054241010.pdf">Laporan PDF ↗</a>
+</div></header>
+<main class="wrap">
+  <div class="intro">
+    <div class="kicker">Arsip eksperimen · 20 Desember 2026</div>
+    <h1>Perbandingan hasil inpainting</h1>
+    <p>Bagian tengah dari 10 foto ditutup dengan mask persegi. Bandingkan cara Telea, LaMa dan MI-GAN mengisi bagian yang hilang dengan foto asli di kolom paling kanan.</p>
+  </div>
+  <nav id="modes" aria-label="Pilih sumber foto" hidden>
+    <a href="#galeri" aria-current="true">Galeri 10 foto</a>
+    <a href="#coba">＋ Uji foto baru</a>
+  </nav>
+  <section id="coba" aria-label="Uji foto baru" hidden>
+  <div id="offline" hidden>
+    <strong>Aktifkan pemrosesan di Mac</strong>
+    <p>Klik dua kali <b>Uji_Foto.command</b> di folder proyek. Biarkan Terminal terbuka selama uji coba.
+      Jika sudah aktif, klik tombol di bawah.</p>
+    <button id="reconnect">Cek koneksi</button>
+  </div>
+  <div class="studio">
+    <div class="canvas-box">
+      <label id="dropzone" for="upload">
+        <svg viewBox="0 0 96 76" width="96" height="76" aria-hidden="true">
+          <rect x="7" y="10" width="70" height="56" rx="7" fill="#fff" stroke="currentColor" stroke-width="2"/>
+          <circle cx="27" cy="29" r="6" fill="#e6ac43"/>
+          <path d="M14 59 32 40 44 50 58 32 70 46V59Z" fill="#8fc8be"/>
+          <circle cx="75" cy="18" r="16" fill="currentColor"/>
+          <path d="M75 26V10M68 17l7-7 7 7" stroke="white" stroke-width="2.5" fill="none"/>
+        </svg>
+        <strong>Tarik foto ke sini</strong>
+        <span>JPG, PNG, WebP atau HEIC · hingga 25 MB</span>
+      </label>
+      <canvas id="mask-preview" width="512" height="512" hidden tabindex="0"
+              aria-label="Pratinjau mask. Klik atau gunakan tombol panah untuk memindahkan kotak."></canvas>
+    </div>
+    <div class="settings">
+      <div class="file-row">
+        <button id="pick">Pilih foto</button>
+        <input type="file" id="upload" accept=".jpg,.jpeg,.png,.webp,.heic,.heif" hidden>
+        <span id="filename">Belum ada foto</span>
+      </div>
+      <p>Foto dipotong dari tengah menjadi 512 × 512 piksel. File asli tetap utuh.</p>
+      <fieldset>
+        <legend>Luas mask</legend>
+        <div id="areas">
+          <button data-area="10" aria-pressed="false">10%</button>
+          <button data-area="25" aria-pressed="true">25%</button>
+          <button data-area="40" aria-pressed="false">40%</button>
+        </div>
+        <p>Geser kotak hitam ke bagian yang ingin diisi. <button id="center">Kembalikan ke tengah</button></p>
+      </fieldset>
+      <label for="trial-radius">Radius Telea <output id="pixels" for="trial-radius">3 px</output></label>
+      <input type="range" min="1" max="9" step="1" value="3" id="trial-radius">
+      <p>Radius yang lebih besar membuat Telea mencari warna lebih jauh dari piksel yang diisi.</p>
+      <button id="run" disabled>Bandingkan 3 metode</button>
+      <div id="trial-status" role="status" aria-live="polite"></div>
+    </div>
+  </div>
+  <div id="comparison" hidden>
+    <div class="result-title">
+      <h3>Hasil foto baru</h3>
+      <a id="save-grid" download="perbandingan.png">Unduh perbandingan ↓</a>
+    </div>
+    <p id="params"></p>
+    <div id="photos"></div>
+    <p>Klik gambar untuk memperbesar. Skor hanya menghitung bagian yang tertutup mask.</p>
+    <div class="scroll" tabindex="0" aria-label="Skor foto baru">
+      <table>
+        <thead><tr><th>Metode</th><th>PSNR (dB) ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>Detik</th></tr></thead>
+        <tbody id="live-scores"></tbody>
+      </table>
+    </div>
+    <p>PSNR dan SSIM makin tinggi makin baik. LPIPS makin rendah makin baik. Waktu diukur untuk satu kali proses per metode.</p>
+  </div>
+  <dialog id="zoom" aria-label="Perbesar foto">
+    <div class="result-title"><strong></strong><button>Tutup ×</button></div>
+    <img alt="">
+    <a download>Unduh PNG ↓</a>
+  </dialog>
+  <p class="caption">Uji coba ini hanya berjalan di Mac. Foto dan skornya tidak masuk ke arsip 10 foto, survei, atau GitHub.</p>
+</section>
+
+  <section id="galeri" aria-label="Galeri 30 perbandingan">
+    <div class="controls" hidden>
+      <label>Foto <select id="photo"><option value="01">01 · Keramik</option><option value="02" selected>02 · Seprei</option><option value="03">03 · Keset</option><option value="04">04 · Pintu kayu</option><option value="05">05 · Tangga</option><option value="06">06 · Meja</option><option value="07">07 · Dinding</option><option value="08">08 · Jendela teralis</option><option value="09">09 · Pagar</option><option value="10">10 · Tanaman</option></select></label>
+      <div class="masks" role="group" aria-label="Luas mask">Luas mask
+        <button data-mask="10" aria-pressed="false">10%</button>
+        <button data-mask="25" aria-pressed="true">25%</button>
+        <button data-mask="40" aria-pressed="false">40%</button>
+      </div>
+    </div>
+    <p class="mobile">Geser gambar dan tabel ke samping untuk melihat semua kolom.</p>
+    <div id="status" role="status" class="sr"></div>
+
+            <article id="foto-01-10">
+              <h3>Keramik, mask 10%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/01_10.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/01_10.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Keramik, mask 10%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/01_10.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Keramik, mask 10%">
+      <table class="scores" aria-label="Keramik, mask 10%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>10%</td><th scope="row">Telea</th><td>21,7822</td><td>0,7467</td><td>0,3806</td><td>31,7773</td><td>0,9738</td><td>0,0484</td><td>0,0128</td></tr>
+        <tr><td>10%</td><th scope="row">LaMa</th><td>20,5306</td><td>0,7066</td><td>0,2557</td><td>30,5257</td><td>0,9699</td><td>0,0295</td><td>2,1463</td></tr>
+        <tr><td>10%</td><th scope="row">MI-GAN</th><td>18,1670</td><td>0,5857</td><td>0,3301</td><td>28,1621</td><td>0,9506</td><td>0,0491</td><td>0,4752</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-01-25">
+              <h3>Keramik, mask 25%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/01_25.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/01_25.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Keramik, mask 25%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/01_25.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Keramik, mask 25%">
+      <table class="scores" aria-label="Keramik, mask 25%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>25%</td><th scope="row">Telea</th><td>24,2627</td><td>0,7774</td><td>0,4345</td><td>30,2833</td><td>0,9439</td><td>0,1244</td><td>0,0289</td></tr>
+        <tr><td>25%</td><th scope="row">LaMa</th><td>22,2639</td><td>0,7210</td><td>0,2343</td><td>28,2845</td><td>0,9298</td><td>0,0658</td><td>2,1588</td></tr>
+        <tr><td>25%</td><th scope="row">MI-GAN</th><td>20,0525</td><td>0,6078</td><td>0,3731</td><td>26,0731</td><td>0,8905</td><td>0,1232</td><td>0,2987</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-01-40">
+              <h3>Keramik, mask 40%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/01_40.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/01_40.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Keramik, mask 40%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/01_40.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Keramik, mask 40%">
+      <table class="scores" aria-label="Keramik, mask 40%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>40%</td><th scope="row">Telea</th><td>24,9683</td><td>0,7806</td><td>0,4448</td><td>28,9428</td><td>0,9117</td><td>0,1988</td><td>0,0453</td></tr>
+        <tr><td>40%</td><th scope="row">LaMa</th><td>23,8556</td><td>0,7179</td><td>0,2230</td><td>27,8301</td><td>0,8865</td><td>0,0975</td><td>2,1483</td></tr>
+        <tr><td>40%</td><th scope="row">MI-GAN</th><td>20,3686</td><td>0,5796</td><td>0,3505</td><td>24,3431</td><td>0,8172</td><td>0,1788</td><td>0,3353</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-02-10">
+              <h3>Seprei, mask 10%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/02_10.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/02_10.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Seprei, mask 10%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/02_10.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Seprei, mask 10%">
+      <table class="scores" aria-label="Seprei, mask 10%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>10%</td><th scope="row">Telea</th><td>18,3518</td><td>0,8187</td><td>0,2109</td><td>28,3469</td><td>0,9817</td><td>0,0246</td><td>0,0127</td></tr>
+        <tr><td>10%</td><th scope="row">LaMa</th><td>27,4769</td><td>0,8228</td><td>0,0410</td><td>37,4720</td><td>0,9821</td><td>0,0051</td><td>2,1425</td></tr>
+        <tr><td>10%</td><th scope="row">MI-GAN</th><td>16,2176</td><td>0,7330</td><td>0,3118</td><td>26,2127</td><td>0,9673</td><td>0,0460</td><td>0,4488</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-02-25">
+              <h3>Seprei, mask 25%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/02_25.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/02_25.jpg" loading="eager" width="2620" height="1090"
+                       alt="Seprei, mask 25%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/02_25.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Seprei, mask 25%">
+      <table class="scores" aria-label="Seprei, mask 25%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>25%</td><th scope="row">Telea</th><td>12,0801</td><td>0,6631</td><td>0,4377</td><td>18,1007</td><td>0,9154</td><td>0,1200</td><td>0,0287</td></tr>
+        <tr><td>25%</td><th scope="row">LaMa</th><td>24,9502</td><td>0,7907</td><td>0,0565</td><td>30,9708</td><td>0,9473</td><td>0,0158</td><td>2,4651</td></tr>
+        <tr><td>25%</td><th scope="row">MI-GAN</th><td>14,4817</td><td>0,6447</td><td>0,3238</td><td>20,5023</td><td>0,9018</td><td>0,0998</td><td>0,3740</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-02-40">
+              <h3>Seprei, mask 40%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/02_40.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/02_40.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Seprei, mask 40%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/02_40.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Seprei, mask 40%">
+      <table class="scores" aria-label="Seprei, mask 40%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>40%</td><th scope="row">Telea</th><td>10,5561</td><td>0,5789</td><td>0,5641</td><td>14,5306</td><td>0,8307</td><td>0,2425</td><td>0,0468</td></tr>
+        <tr><td>40%</td><th scope="row">LaMa</th><td>13,8664</td><td>0,6417</td><td>0,2996</td><td>17,8409</td><td>0,8558</td><td>0,1274</td><td>2,1038</td></tr>
+        <tr><td>40%</td><th scope="row">MI-GAN</th><td>13,3771</td><td>0,6080</td><td>0,3876</td><td>17,3516</td><td>0,8334</td><td>0,1819</td><td>0,3110</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-03-10">
+              <h3>Keset, mask 10%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/03_10.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/03_10.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Keset, mask 10%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/03_10.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Keset, mask 10%">
+      <table class="scores" aria-label="Keset, mask 10%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>10%</td><th scope="row">Telea</th><td>19,5110</td><td>0,4646</td><td>0,6038</td><td>29,5061</td><td>0,9458</td><td>0,0712</td><td>0,0128</td></tr>
+        <tr><td>10%</td><th scope="row">LaMa</th><td>18,7840</td><td>0,3840</td><td>0,3105</td><td>28,7791</td><td>0,9377</td><td>0,0351</td><td>2,1196</td></tr>
+        <tr><td>10%</td><th scope="row">MI-GAN</th><td>14,5148</td><td>0,2411</td><td>0,4770</td><td>24,5099</td><td>0,9186</td><td>0,0607</td><td>0,3462</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-03-25">
+              <h3>Keset, mask 25%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/03_25.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/03_25.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Keset, mask 25%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/03_25.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Keset, mask 25%">
+      <table class="scores" aria-label="Keset, mask 25%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>25%</td><th scope="row">Telea</th><td>17,1043</td><td>0,4450</td><td>0,6619</td><td>23,1249</td><td>0,8604</td><td>0,1862</td><td>0,0318</td></tr>
+        <tr><td>25%</td><th scope="row">LaMa</th><td>17,4745</td><td>0,3505</td><td>0,4252</td><td>23,4951</td><td>0,8367</td><td>0,1171</td><td>2,1576</td></tr>
+        <tr><td>25%</td><th scope="row">MI-GAN</th><td>14,4321</td><td>0,2449</td><td>0,5629</td><td>20,4527</td><td>0,8017</td><td>0,1644</td><td>0,4428</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-03-40">
+              <h3>Keset, mask 40%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/03_40.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/03_40.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Keset, mask 40%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/03_40.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Keset, mask 40%">
+      <table class="scores" aria-label="Keset, mask 40%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>40%</td><th scope="row">Telea</th><td>15,8151</td><td>0,4254</td><td>0,6712</td><td>19,7896</td><td>0,7687</td><td>0,2952</td><td>0,0453</td></tr>
+        <tr><td>40%</td><th scope="row">LaMa</th><td>16,8786</td><td>0,3342</td><td>0,4313</td><td>20,8531</td><td>0,7322</td><td>0,1836</td><td>2,1101</td></tr>
+        <tr><td>40%</td><th scope="row">MI-GAN</th><td>13,6634</td><td>0,2348</td><td>0,5426</td><td>17,6379</td><td>0,6833</td><td>0,2482</td><td>0,3329</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-04-10">
+              <h3>Pintu kayu, mask 10%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/04_10.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/04_10.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Pintu kayu, mask 10%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/04_10.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Pintu kayu, mask 10%">
+      <table class="scores" aria-label="Pintu kayu, mask 10%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>10%</td><th scope="row">Telea</th><td>24,3096</td><td>0,7088</td><td>0,4295</td><td>34,3047</td><td>0,9706</td><td>0,0542</td><td>0,0130</td></tr>
+        <tr><td>10%</td><th scope="row">LaMa</th><td>24,7869</td><td>0,6443</td><td>0,1941</td><td>34,7820</td><td>0,9641</td><td>0,0224</td><td>2,1125</td></tr>
+        <tr><td>10%</td><th scope="row">MI-GAN</th><td>22,1665</td><td>0,6059</td><td>0,3047</td><td>32,1616</td><td>0,9530</td><td>0,0551</td><td>0,2947</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-04-25">
+              <h3>Pintu kayu, mask 25%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/04_25.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/04_25.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Pintu kayu, mask 25%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/04_25.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Pintu kayu, mask 25%">
+      <table class="scores" aria-label="Pintu kayu, mask 25%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>25%</td><th scope="row">Telea</th><td>22,3319</td><td>0,7767</td><td>0,4050</td><td>28,3525</td><td>0,9439</td><td>0,1178</td><td>0,0291</td></tr>
+        <tr><td>25%</td><th scope="row">LaMa</th><td>22,3757</td><td>0,7278</td><td>0,2013</td><td>28,3963</td><td>0,9316</td><td>0,0554</td><td>2,1525</td></tr>
+        <tr><td>25%</td><th scope="row">MI-GAN</th><td>18,9721</td><td>0,6737</td><td>0,3737</td><td>24,9927</td><td>0,9073</td><td>0,1282</td><td>0,3249</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-04-40">
+              <h3>Pintu kayu, mask 40%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/04_40.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/04_40.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Pintu kayu, mask 40%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/04_40.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Pintu kayu, mask 40%">
+      <table class="scores" aria-label="Pintu kayu, mask 40%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>40%</td><th scope="row">Telea</th><td>22,4363</td><td>0,8013</td><td>0,3927</td><td>26,4108</td><td>0,9200</td><td>0,1755</td><td>0,0434</td></tr>
+        <tr><td>40%</td><th scope="row">LaMa</th><td>22,1335</td><td>0,7522</td><td>0,1845</td><td>26,1080</td><td>0,9002</td><td>0,0790</td><td>2,1318</td></tr>
+        <tr><td>40%</td><th scope="row">MI-GAN</th><td>15,7396</td><td>0,6158</td><td>0,4348</td><td>19,7141</td><td>0,8332</td><td>0,2202</td><td>0,2979</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-05-10">
+              <h3>Tangga, mask 10%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/05_10.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/05_10.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Tangga, mask 10%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/05_10.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Tangga, mask 10%">
+      <table class="scores" aria-label="Tangga, mask 10%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>10%</td><th scope="row">Telea</th><td>11,4099</td><td>0,3994</td><td>0,4928</td><td>21,4050</td><td>0,9395</td><td>0,0571</td><td>0,0128</td></tr>
+        <tr><td>10%</td><th scope="row">LaMa</th><td>13,0957</td><td>0,5664</td><td>0,1384</td><td>23,0908</td><td>0,9562</td><td>0,0158</td><td>2,1268</td></tr>
+        <tr><td>10%</td><th scope="row">MI-GAN</th><td>12,0475</td><td>0,3245</td><td>0,2805</td><td>22,0426</td><td>0,9279</td><td>0,0343</td><td>0,3415</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-05-25">
+              <h3>Tangga, mask 25%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/05_25.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/05_25.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Tangga, mask 25%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/05_25.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Tangga, mask 25%">
+      <table class="scores" aria-label="Tangga, mask 25%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>25%</td><th scope="row">Telea</th><td>12,0508</td><td>0,4015</td><td>0,5274</td><td>18,0714</td><td>0,8488</td><td>0,1473</td><td>0,0283</td></tr>
+        <tr><td>25%</td><th scope="row">LaMa</th><td>13,8815</td><td>0,4200</td><td>0,2793</td><td>19,9021</td><td>0,8542</td><td>0,0769</td><td>2,1021</td></tr>
+        <tr><td>25%</td><th scope="row">MI-GAN</th><td>11,9757</td><td>0,3084</td><td>0,3576</td><td>17,9963</td><td>0,8199</td><td>0,1047</td><td>0,3525</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-05-40">
+              <h3>Tangga, mask 40%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/05_40.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/05_40.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Tangga, mask 40%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/05_40.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Tangga, mask 40%">
+      <table class="scores" aria-label="Tangga, mask 40%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>40%</td><th scope="row">Telea</th><td>11,5492</td><td>0,4388</td><td>0,5638</td><td>15,5237</td><td>0,7743</td><td>0,2572</td><td>0,0441</td></tr>
+        <tr><td>40%</td><th scope="row">LaMa</th><td>12,6191</td><td>0,4433</td><td>0,3741</td><td>16,5936</td><td>0,7762</td><td>0,1711</td><td>2,1689</td></tr>
+        <tr><td>40%</td><th scope="row">MI-GAN</th><td>11,6774</td><td>0,3857</td><td>0,3745</td><td>15,6519</td><td>0,7436</td><td>0,1776</td><td>0,4290</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-06-10">
+              <h3>Meja, mask 10%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/06_10.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/06_10.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Meja, mask 10%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/06_10.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Meja, mask 10%">
+      <table class="scores" aria-label="Meja, mask 10%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>10%</td><th scope="row">Telea</th><td>12,9527</td><td>0,4193</td><td>0,6195</td><td>22,9478</td><td>0,9415</td><td>0,0694</td><td>0,0149</td></tr>
+        <tr><td>10%</td><th scope="row">LaMa</th><td>13,3754</td><td>0,3508</td><td>0,3603</td><td>23,3705</td><td>0,9345</td><td>0,0393</td><td>2,2701</td></tr>
+        <tr><td>10%</td><th scope="row">MI-GAN</th><td>12,0053</td><td>0,2513</td><td>0,4127</td><td>22,0004</td><td>0,9196</td><td>0,0487</td><td>0,4272</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-06-25">
+              <h3>Meja, mask 25%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/06_25.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/06_25.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Meja, mask 25%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/06_25.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Meja, mask 25%">
+      <table class="scores" aria-label="Meja, mask 25%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>25%</td><th scope="row">Telea</th><td>12,4904</td><td>0,4001</td><td>0,6617</td><td>18,5110</td><td>0,8488</td><td>0,1867</td><td>0,0279</td></tr>
+        <tr><td>25%</td><th scope="row">LaMa</th><td>13,3354</td><td>0,3953</td><td>0,5411</td><td>19,3560</td><td>0,8481</td><td>0,1522</td><td>2,1301</td></tr>
+        <tr><td>25%</td><th scope="row">MI-GAN</th><td>9,6920</td><td>0,2347</td><td>0,5922</td><td>15,7126</td><td>0,8002</td><td>0,1779</td><td>0,3913</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-06-40">
+              <h3>Meja, mask 40%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/06_40.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/06_40.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Meja, mask 40%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/06_40.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Meja, mask 40%">
+      <table class="scores" aria-label="Meja, mask 40%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>40%</td><th scope="row">Telea</th><td>14,3480</td><td>0,4815</td><td>0,6420</td><td>18,3225</td><td>0,7915</td><td>0,2796</td><td>0,0436</td></tr>
+        <tr><td>40%</td><th scope="row">LaMa</th><td>14,5788</td><td>0,4734</td><td>0,5177</td><td>18,5533</td><td>0,7887</td><td>0,2168</td><td>2,2190</td></tr>
+        <tr><td>40%</td><th scope="row">MI-GAN</th><td>11,5233</td><td>0,3892</td><td>0,5454</td><td>15,4978</td><td>0,7432</td><td>0,2460</td><td>0,4973</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-07-10">
+              <h3>Dinding, mask 10%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/07_10.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/07_10.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Dinding, mask 10%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/07_10.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Dinding, mask 10%">
+      <table class="scores" aria-label="Dinding, mask 10%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>10%</td><th scope="row">Telea</th><td>34,3008</td><td>0,9652</td><td>0,1499</td><td>44,2959</td><td>0,9964</td><td>0,0180</td><td>0,0136</td></tr>
+        <tr><td>10%</td><th scope="row">LaMa</th><td>40,2129</td><td>0,9571</td><td>0,0702</td><td>50,2080</td><td>0,9956</td><td>0,0085</td><td>2,1205</td></tr>
+        <tr><td>10%</td><th scope="row">MI-GAN</th><td>24,1509</td><td>0,8599</td><td>0,2333</td><td>34,1460</td><td>0,9777</td><td>0,0518</td><td>0,3514</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-07-25">
+              <h3>Dinding, mask 25%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/07_25.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/07_25.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Dinding, mask 25%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/07_25.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Dinding, mask 25%">
+      <table class="scores" aria-label="Dinding, mask 25%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>25%</td><th scope="row">Telea</th><td>32,9827</td><td>0,9599</td><td>0,1783</td><td>39,0033</td><td>0,9899</td><td>0,0518</td><td>0,0292</td></tr>
+        <tr><td>25%</td><th scope="row">LaMa</th><td>36,5152</td><td>0,9497</td><td>0,1143</td><td>42,5358</td><td>0,9873</td><td>0,0326</td><td>2,2797</td></tr>
+        <tr><td>25%</td><th scope="row">MI-GAN</th><td>26,0396</td><td>0,8961</td><td>0,1996</td><td>32,0602</td><td>0,9610</td><td>0,0904</td><td>0,3633</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-07-40">
+              <h3>Dinding, mask 40%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/07_40.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/07_40.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Dinding, mask 40%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/07_40.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Dinding, mask 40%">
+      <table class="scores" aria-label="Dinding, mask 40%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>40%</td><th scope="row">Telea</th><td>32,4886</td><td>0,9576</td><td>0,1920</td><td>36,4631</td><td>0,9829</td><td>0,0861</td><td>0,0434</td></tr>
+        <tr><td>40%</td><th scope="row">LaMa</th><td>37,8089</td><td>0,9487</td><td>0,1308</td><td>41,7834</td><td>0,9793</td><td>0,0582</td><td>2,1649</td></tr>
+        <tr><td>40%</td><th scope="row">MI-GAN</th><td>26,2143</td><td>0,9095</td><td>0,1996</td><td>30,1888</td><td>0,9478</td><td>0,1368</td><td>0,3751</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-08-10">
+              <h3>Jendela teralis, mask 10%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/08_10.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/08_10.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Jendela teralis, mask 10%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/08_10.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Jendela teralis, mask 10%">
+      <table class="scores" aria-label="Jendela teralis, mask 10%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>10%</td><th scope="row">Telea</th><td>16,1007</td><td>0,5202</td><td>0,4427</td><td>26,0958</td><td>0,9516</td><td>0,0535</td><td>0,0126</td></tr>
+        <tr><td>10%</td><th scope="row">LaMa</th><td>18,4535</td><td>0,5682</td><td>0,2000</td><td>28,4486</td><td>0,9564</td><td>0,0236</td><td>2,1269</td></tr>
+        <tr><td>10%</td><th scope="row">MI-GAN</th><td>14,7145</td><td>0,4157</td><td>0,3354</td><td>24,7096</td><td>0,9364</td><td>0,0452</td><td>0,3455</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-08-25">
+              <h3>Jendela teralis, mask 25%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/08_25.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/08_25.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Jendela teralis, mask 25%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/08_25.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Jendela teralis, mask 25%">
+      <table class="scores" aria-label="Jendela teralis, mask 25%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>25%</td><th scope="row">Telea</th><td>14,9442</td><td>0,5063</td><td>0,4463</td><td>20,9648</td><td>0,8748</td><td>0,1224</td><td>0,0281</td></tr>
+        <tr><td>25%</td><th scope="row">LaMa</th><td>13,9497</td><td>0,5209</td><td>0,2800</td><td>19,9703</td><td>0,8790</td><td>0,0740</td><td>2,1053</td></tr>
+        <tr><td>25%</td><th scope="row">MI-GAN</th><td>12,4887</td><td>0,3190</td><td>0,4204</td><td>18,5093</td><td>0,8232</td><td>0,1148</td><td>0,3509</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-08-40">
+              <h3>Jendela teralis, mask 40%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/08_40.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/08_40.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Jendela teralis, mask 40%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/08_40.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Jendela teralis, mask 40%">
+      <table class="scores" aria-label="Jendela teralis, mask 40%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>40%</td><th scope="row">Telea</th><td>12,6733</td><td>0,4928</td><td>0,5337</td><td>16,6478</td><td>0,7955</td><td>0,2310</td><td>0,0463</td></tr>
+        <tr><td>40%</td><th scope="row">LaMa</th><td>16,8912</td><td>0,5076</td><td>0,2762</td><td>20,8657</td><td>0,8020</td><td>0,1188</td><td>2,1301</td></tr>
+        <tr><td>40%</td><th scope="row">MI-GAN</th><td>11,9217</td><td>0,2367</td><td>0,4575</td><td>15,8962</td><td>0,6850</td><td>0,2033</td><td>0,2979</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-09-10">
+              <h3>Pagar, mask 10%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/09_10.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/09_10.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Pagar, mask 10%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/09_10.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Pagar, mask 10%">
+      <table class="scores" aria-label="Pagar, mask 10%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>10%</td><th scope="row">Telea</th><td>17,7840</td><td>0,7028</td><td>0,3633</td><td>27,7791</td><td>0,9700</td><td>0,0401</td><td>0,0129</td></tr>
+        <tr><td>10%</td><th scope="row">LaMa</th><td>26,8573</td><td>0,8076</td><td>0,1500</td><td>36,8524</td><td>0,9805</td><td>0,0169</td><td>2,1239</td></tr>
+        <tr><td>10%</td><th scope="row">MI-GAN</th><td>23,5243</td><td>0,6994</td><td>0,2023</td><td>33,5194</td><td>0,9670</td><td>0,0270</td><td>0,3326</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-09-25">
+              <h3>Pagar, mask 25%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/09_25.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/09_25.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Pagar, mask 25%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/09_25.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Pagar, mask 25%">
+      <table class="scores" aria-label="Pagar, mask 25%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>25%</td><th scope="row">Telea</th><td>12,2588</td><td>0,5559</td><td>0,4417</td><td>18,2794</td><td>0,8885</td><td>0,1238</td><td>0,0280</td></tr>
+        <tr><td>25%</td><th scope="row">LaMa</th><td>20,9442</td><td>0,7556</td><td>0,1425</td><td>26,9648</td><td>0,9387</td><td>0,0388</td><td>2,1831</td></tr>
+        <tr><td>25%</td><th scope="row">MI-GAN</th><td>13,4422</td><td>0,4626</td><td>0,2970</td><td>19,4628</td><td>0,8625</td><td>0,0850</td><td>0,3453</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-09-40">
+              <h3>Pagar, mask 40%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/09_40.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/09_40.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Pagar, mask 40%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/09_40.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Pagar, mask 40%">
+      <table class="scores" aria-label="Pagar, mask 40%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>40%</td><th scope="row">Telea</th><td>7,0602</td><td>0,4075</td><td>0,5129</td><td>11,0347</td><td>0,7615</td><td>0,2216</td><td>0,0453</td></tr>
+        <tr><td>40%</td><th scope="row">LaMa</th><td>19,4531</td><td>0,7145</td><td>0,1399</td><td>23,4276</td><td>0,8851</td><td>0,0596</td><td>2,2030</td></tr>
+        <tr><td>40%</td><th scope="row">MI-GAN</th><td>11,3507</td><td>0,3858</td><td>0,3594</td><td>15,3252</td><td>0,7460</td><td>0,1631</td><td>0,3012</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-10-10">
+              <h3>Tanaman, mask 10%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/10_10.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/10_10.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Tanaman, mask 10%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/10_10.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Tanaman, mask 10%">
+      <table class="scores" aria-label="Tanaman, mask 10%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>10%</td><th scope="row">Telea</th><td>12,6965</td><td>0,1634</td><td>0,7144</td><td>22,6916</td><td>0,9154</td><td>0,0823</td><td>0,0129</td></tr>
+        <tr><td>10%</td><th scope="row">LaMa</th><td>11,3328</td><td>0,1205</td><td>0,3257</td><td>21,3279</td><td>0,9112</td><td>0,0382</td><td>2,1208</td></tr>
+        <tr><td>10%</td><th scope="row">MI-GAN</th><td>10,8472</td><td>0,0908</td><td>0,3745</td><td>20,8423</td><td>0,9061</td><td>0,0448</td><td>0,3602</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-10-25">
+              <h3>Tanaman, mask 25%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/10_25.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/10_25.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Tanaman, mask 25%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/10_25.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Tanaman, mask 25%">
+      <table class="scores" aria-label="Tanaman, mask 25%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>25%</td><th scope="row">Telea</th><td>12,6639</td><td>0,1727</td><td>0,7446</td><td>18,6845</td><td>0,7919</td><td>0,2056</td><td>0,0283</td></tr>
+        <tr><td>25%</td><th scope="row">LaMa</th><td>10,9630</td><td>0,1418</td><td>0,3651</td><td>16,9836</td><td>0,7843</td><td>0,1010</td><td>2,1169</td></tr>
+        <tr><td>25%</td><th scope="row">MI-GAN</th><td>11,1197</td><td>0,0929</td><td>0,3860</td><td>17,1403</td><td>0,7687</td><td>0,1100</td><td>0,3413</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+            <article id="foto-10-40">
+              <h3>Tanaman, mask 40%</h3>
+              <div class="preview" tabindex="0">
+                <a href="galeri/10_40.jpg" target="_blank" rel="noopener">
+                  <img src="galeri/10_40.jpg" loading="lazy" width="2620" height="1090"
+                       alt="Tanaman, mask 40%. Input, Telea, LaMa, MI-GAN dan acuan. Buka ukuran penuh.">
+                </a>
+              </div>
+              <p class="caption">Kotak kuning menandai bagian yang diperbesar 4 kali di bawahnya.
+                <a href="galeri/10_40.jpg" target="_blank" rel="noopener">Buka gambar penuh ↗</a></p>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Tanaman, mask 40%">
+      <table class="scores" aria-label="Tanaman, mask 40%">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>40%</td><th scope="row">Telea</th><td>11,1935</td><td>0,1770</td><td>0,7675</td><td>15,1680</td><td>0,6687</td><td>0,3311</td><td>0,0452</td></tr>
+        <tr><td>40%</td><th scope="row">LaMa</th><td>9,6765</td><td>0,1405</td><td>0,4003</td><td>13,6510</td><td>0,6541</td><td>0,1714</td><td>2,1252</td></tr>
+        <tr><td>40%</td><th scope="row">MI-GAN</th><td>9,9914</td><td>0,0840</td><td>0,4982</td><td>13,9659</td><td>0,6277</td><td>0,2206</td><td>0,3494</td></tr></tbody>
+      </table>
+    </div>
+            </article>
+    <p class="caption">PSNR (dB) dan SSIM yang lebih tinggi menunjukkan hasil yang lebih dekat dengan acuan. Untuk LPIPS, pilih nilai yang lebih rendah. Waktu diukur dalam detik per foto.</p>
+  </section>
+  <section id="skor">
+    <div class="kicker">01 &nbsp; / &nbsp; Pengukuran</div>
+    <h2>Rata-rata skor dari 90 hasil</h2>
+    <p>PSNR mengukur kesalahan nilai piksel, SSIM membandingkan struktur, dan LPIPS mengukur jarak antarfitur visual. Kolom berwarna menunjukkan area yang ditutup. Di luar area itu, piksel tetap sama dengan foto asli.</p>
+    <p>Setiap foto punya bobot yang sama. Waktu proses memakai median setelah satu pemanasan dan lima pengulangan pada CPU Apple M4.</p>
+    <details open><summary>Semua foto</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Semua foto">
+      <table class="scores" aria-label="Semua foto">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>10%</td><th scope="row">Telea</th><td>18,9199</td><td>0,5909</td><td>0,4407</td><td>28,9150</td><td>0,9586</td><td>0,0519</td><td>0,0129</td></tr>
+        <tr><td>10%</td><th scope="row">LaMa</th><td>21,4906</td><td>0,5928</td><td>0,2046</td><td>31,4857</td><td>0,9588</td><td>0,0234</td><td>2,1253</td></tr>
+        <tr><td>10%</td><th scope="row">MI-GAN</th><td>16,8356</td><td>0,4807</td><td>0,3262</td><td>26,8307</td><td>0,9424</td><td>0,0463</td><td>0,3488</td></tr>
+        <tr><td>25%</td><th scope="row">Telea</th><td>17,3170</td><td>0,5659</td><td>0,4939</td><td>23,3376</td><td>0,8906</td><td>0,1386</td><td>0,0285</td></tr>
+        <tr><td>25%</td><th scope="row">LaMa</th><td>19,6653</td><td>0,5773</td><td>0,2639</td><td>25,6859</td><td>0,8937</td><td>0,0730</td><td>2,1551</td></tr>
+        <tr><td>25%</td><th scope="row">MI-GAN</th><td>15,2696</td><td>0,4485</td><td>0,3886</td><td>21,2902</td><td>0,8537</td><td>0,1198</td><td>0,3517</td></tr>
+        <tr><td>40%</td><th scope="row">Telea</th><td>16,3089</td><td>0,5541</td><td>0,5285</td><td>20,2834</td><td>0,8206</td><td>0,2319</td><td>0,0452</td></tr>
+        <tr><td>40%</td><th scope="row">LaMa</th><td>18,7762</td><td>0,5674</td><td>0,2977</td><td>22,7507</td><td>0,8260</td><td>0,1283</td><td>2,1400</td></tr>
+        <tr><td>40%</td><th scope="row">MI-GAN</th><td>14,5827</td><td>0,4429</td><td>0,4150</td><td>18,5572</td><td>0,7660</td><td>0,1977</td><td>0,3341</td></tr></tbody>
+      </table>
+    </div></details><details ><summary>Struktur · tangga, jendela dan pagar</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Struktur · tangga, jendela dan pagar">
+      <table class="scores" aria-label="Struktur · tangga, jendela dan pagar">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>10%</td><th scope="row">Telea</th><td>15,0982</td><td>0,5408</td><td>0,4329</td><td>25,0933</td><td>0,9537</td><td>0,0502</td><td>0,0128</td></tr>
+        <tr><td>10%</td><th scope="row">LaMa</th><td>19,4688</td><td>0,6474</td><td>0,1628</td><td>29,4639</td><td>0,9644</td><td>0,0188</td><td>2,1268</td></tr>
+        <tr><td>10%</td><th scope="row">MI-GAN</th><td>16,7621</td><td>0,4799</td><td>0,2727</td><td>26,7572</td><td>0,9437</td><td>0,0355</td><td>0,3415</td></tr>
+        <tr><td>25%</td><th scope="row">Telea</th><td>13,0846</td><td>0,4879</td><td>0,4718</td><td>19,1052</td><td>0,8707</td><td>0,1311</td><td>0,0281</td></tr>
+        <tr><td>25%</td><th scope="row">LaMa</th><td>16,2584</td><td>0,5655</td><td>0,2339</td><td>22,2790</td><td>0,8906</td><td>0,0632</td><td>2,1053</td></tr>
+        <tr><td>25%</td><th scope="row">MI-GAN</th><td>12,6355</td><td>0,3633</td><td>0,3583</td><td>18,6561</td><td>0,8352</td><td>0,1015</td><td>0,3509</td></tr>
+        <tr><td>40%</td><th scope="row">Telea</th><td>10,4276</td><td>0,4463</td><td>0,5368</td><td>14,4021</td><td>0,7771</td><td>0,2366</td><td>0,0453</td></tr>
+        <tr><td>40%</td><th scope="row">LaMa</th><td>16,3211</td><td>0,5551</td><td>0,2634</td><td>20,2956</td><td>0,8211</td><td>0,1165</td><td>2,1689</td></tr>
+        <tr><td>40%</td><th scope="row">MI-GAN</th><td>11,6499</td><td>0,3361</td><td>0,3971</td><td>15,6244</td><td>0,7249</td><td>0,1813</td><td>0,3012</td></tr></tbody>
+      </table>
+    </div></details><details ><summary>Tekstur · seprei, keset dan tanaman</summary>
+    <div class="scroll" tabindex="0" role="region" aria-label="Tekstur · seprei, keset dan tanaman">
+      <table class="scores" aria-label="Tekstur · seprei, keset dan tanaman">
+        <thead><tr><th rowspan="2">Mask</th><th rowspan="2">Metode</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><td>10%</td><th scope="row">Telea</th><td>16,8531</td><td>0,4822</td><td>0,5097</td><td>26,8482</td><td>0,9476</td><td>0,0594</td><td>0,0128</td></tr>
+        <tr><td>10%</td><th scope="row">LaMa</th><td>19,1979</td><td>0,4424</td><td>0,2257</td><td>29,1930</td><td>0,9437</td><td>0,0261</td><td>2,1208</td></tr>
+        <tr><td>10%</td><th scope="row">MI-GAN</th><td>13,8599</td><td>0,3549</td><td>0,3878</td><td>23,8550</td><td>0,9307</td><td>0,0505</td><td>0,3602</td></tr>
+        <tr><td>25%</td><th scope="row">Telea</th><td>13,9494</td><td>0,4270</td><td>0,6147</td><td>19,9700</td><td>0,8559</td><td>0,1706</td><td>0,0287</td></tr>
+        <tr><td>25%</td><th scope="row">LaMa</th><td>17,7959</td><td>0,4277</td><td>0,2823</td><td>23,8165</td><td>0,8561</td><td>0,0779</td><td>2,1576</td></tr>
+        <tr><td>25%</td><th scope="row">MI-GAN</th><td>13,3445</td><td>0,3275</td><td>0,4242</td><td>19,3651</td><td>0,8240</td><td>0,1247</td><td>0,3740</td></tr>
+        <tr><td>40%</td><th scope="row">Telea</th><td>12,5216</td><td>0,3938</td><td>0,6676</td><td>16,4961</td><td>0,7560</td><td>0,2896</td><td>0,0453</td></tr>
+        <tr><td>40%</td><th scope="row">LaMa</th><td>13,4738</td><td>0,3721</td><td>0,3771</td><td>17,4483</td><td>0,7474</td><td>0,1608</td><td>2,1101</td></tr>
+        <tr><td>40%</td><th scope="row">MI-GAN</th><td>12,3440</td><td>0,3089</td><td>0,4761</td><td>16,3185</td><td>0,7148</td><td>0,2169</td><td>0,3329</td></tr></tbody>
+      </table>
+    </div></details>
+  </section>
+  <section id="radius">
+    <div class="kicker">02 &nbsp; / &nbsp; Telea</div>
+    <h2>Apa pengaruh radius?</h2>
+    <p>Radius menentukan seberapa jauh Telea mencari piksel tetangga. Mask tetap 25% dan radius berubah dari 1 sampai 9 piksel. Tabel merangkum 10 foto. Garis jingga pada grafik hanya mencakup tiga foto bertekstur yang dipakai untuk H5.</p>
+    <a href="2026-12-20/ablation.png"><img loading="lazy" src="2026-12-20/ablation.png" alt="Perubahan PSNR, SSIM dan LPIPS terhadap radius Telea. Buka ukuran penuh."></a>
+
+    <div class="scroll" tabindex="0" role="region" aria-label="Radius Telea">
+      <table class="radius" aria-label="Radius Telea">
+        <thead><tr><th rowspan="2">Radius</th><th colspan="3">Dalam mask</th><th colspan="3">Seluruh foto</th>
+        <th rowspan="2">Detik</th></tr>
+        <tr><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th><th>PSNR ↑</th><th>SSIM ↑</th><th>LPIPS ↓</th></tr></thead>
+        <tbody>
+<tr><th scope="row">1 px</th><td>16,6522</td><td>0,4564</td><td>0,4615</td><td>22,6728</td><td>0,8633</td><td>0,1308</td><td>0,0147</td></tr>
+        <tr><th scope="row">3 px</th><td>17,3170</td><td>0,5659</td><td>0,4939</td><td>23,3376</td><td>0,8906</td><td>0,1386</td><td>0,0285</td></tr>
+        <tr><th scope="row">5 px</th><td>17,5954</td><td>0,5661</td><td>0,5107</td><td>23,6160</td><td>0,8906</td><td>0,1430</td><td>0,0584</td></tr>
+        <tr><th scope="row">7 px</th><td>17,6947</td><td>0,5659</td><td>0,5209</td><td>23,7153</td><td>0,8906</td><td>0,1458</td><td>0,0982</td></tr>
+        <tr><th scope="row">9 px</th><td>17,7510</td><td>0,5658</td><td>0,5308</td><td>23,7716</td><td>0,8905</td><td>0,1484</td><td>0,1602</td></tr></tbody>
+      </table>
+    </div>
+  </section>
+  <section id="hipotesis">
+    <div class="kicker">03 &nbsp; / &nbsp; Analisis tugas · 22 Desember 2026</div>
+    <h2>Hasil pengujian lima hipotesis</h2>
+    <p>Keputusan ini mengikuti kriteria awal dan data eksperimen 20 Desember. Lihat halaman 5–9 di <a href="Laporan_CPMK4_5054241010.pdf#page=5">laporan lengkap</a> untuk alasan dan batas kesimpulan.</p>
+    <ol><li><b>H1</b><div><strong>LaMa paling baik menjaga struktur pada mask 40%</strong>
+        <p>Rata-rata SSIM LaMa tertinggi (0,5551). Selisih dengan Telea kecil pada tangga dan jendela, tetapi lebih besar pada pagar.</p></div><em>Didukung pada tiga foto uji</em></li>
+<li><b>H2</b><div><strong>Tekstur MI-GAN lebih mirip acuan daripada Telea pada mask 25%</strong>
+        <p>LPIPS MI-GAN lebih rendah pada ketiga foto. Rata-ratanya 0,4242 untuk MI-GAN dan 0,6147 untuk Telea.</p></div><em>Didukung</em></li>
+<li><b>H3</b><div><strong>SSIM Telea turun paling banyak dari mask 10% ke 40%</strong>
+        <p>Penurunan rata-rata MI-GAN (0,037810) sedikit lebih besar daripada Telea (0,036770).</p></div><em>Tidak didukung</em></li>
+<li><b>H4</b><div><strong>Urutan tercepat di CPU Apple M4 adalah Telea, MI-GAN, lalu LaMa</strong>
+        <p>Urutan median waktu sama pada mask 10%, 25%, dan 40%.</p></div><em>Didukung</em></li>
+<li><b>H5</b><div><strong>SSIM tekstur pada mask 25% lebih rendah dengan radius 9 daripada radius 3</strong>
+        <p>Rata-rata SSIM naik dari 0,426958 pada radius 3 menjadi 0,429596 pada radius 9.</p></div><em>Tidak didukung</em></li></ol>
+    <h3>Tiga kasus yang perlu dilihat lebih dekat</h3>
+    <p>Gunakan tautan di bawah untuk membandingkan bagian yang berubah. Usulan perbaikan ada di <a href="Laporan_CPMK4_5054241010.pdf#page=10">halaman 10–13</a>.</p>
+    <ul>
+      <li><a href="#foto-05-40">Tangga · MI-GAN 40%</a> &nbsp; Perhatikan posisi anak tangga yang hilang.</li>
+      <li><a href="#foto-03-25">Keset · MI-GAN 25%</a> &nbsp; Bandingkan pola mata dan mulut pada motif wajah.</li>
+      <li><a href="#foto-01-10">Keramik · Telea 10%</a> &nbsp; Ikuti garis sambungan dari kiri ke kanan.</li>
+    </ul>
+  </section>
+  <section id="survei">
+    <div class="kicker">04 &nbsp; / &nbsp; Survei · 21 Desember 2026</div>
+    <h2>Pilihan 11 responden</h2>
+    <p>Setiap orang memilih hasil yang terlihat paling alami pada 10 foto. Nama metode dan foto asli disembunyikan. Urutan A, B dan C diacak per soal. Totalnya 110 pilihan.</p>
+    <div class="vote"><strong>LaMa</strong>
+        <span><i style="width:67.2727%"></i></span>
+        <b>74 suara · 67,3%</b></div>
+<div class="vote"><strong>MI-GAN</strong>
+        <span><i style="width:31.8182%"></i></span>
+        <b>35 suara · 31,8%</b></div>
+<div class="vote"><strong>Telea</strong>
+        <span><i style="width:0.9091%"></i></span>
+        <b>1 suara · 0,9%</b></div>
+    <p>Pada <a href="#foto-05-40">foto tangga dengan mask 40%</a>, 10 dari 11 orang memilih MI-GAN meski bentuk tangga berbeda dari acuan. Survei mengukur kesan alami, sedangkan skor mengukur kemiripan dengan foto asli.</p>
+  </section>
+  <section id="data">
+    <div class="kicker">05 &nbsp; / &nbsp; Data eksperimen</div>
+    <h2>Data pengukuran</h2>
+    <p class="mobile">Geser tabel ke samping untuk melihat kolom lainnya.</p>
+    <nav aria-label="Pilih tabel"><a href="#data-foto">Per foto</a><a href="#data-kelompok">Per kelompok</a><a href="#data-waktu">Waktu</a><a href="#data-radius-foto">Radius per foto</a><a href="#data-radius">Rata-rata radius</a><a href="#data-suara">Suara</a></nav>
+        <div class="dataset" id="data-foto">
+          <h3>Per foto</h3>
+          <p>Skor tiap metode untuk setiap foto dan luas mask.</p>
+          <div class="tools">
+            <label hidden>Cari <input type="search" placeholder="Ketik kata atau angka" aria-label="Cari di tabel Per foto"></label>
+            <span role="status">90 baris</span>
+            <a href="2026-12-20/main.csv" download>Unduh CSV ↓</a>
+          </div>
+          <div class="scroll" tabindex="0" role="region" aria-label="Tabel Per foto">
+            <table aria-label="Per foto">
+              <thead><tr><th scope="col">Foto</th><th scope="col">Kelompok</th><th scope="col">Mask</th><th scope="col">Luas aktual</th><th scope="col">Metode</th><th scope="col">Radius</th><th scope="col">Median (s)</th><th scope="col">PSNR ↑<br>mask</th><th scope="col">SSIM ↑<br>mask</th><th scope="col">LPIPS ↓<br>mask</th><th scope="col">PSNR ↑<br>foto utuh</th><th scope="col">SSIM ↑<br>foto utuh</th><th scope="col">LPIPS ↓<br>foto utuh</th></tr></thead>
+              <tbody>
+<tr><th scope="row">01 · Keramik</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028901</td><td>24,2627</td><td>0,7774</td><td>0,4345</td><td>30,2833</td><td>0,9439</td><td>0,1244</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>Lain</td><td>25%</td><td>25,000%</td><td>LaMa</td><td>—</td><td>2,158801</td><td>22,2639</td><td>0,7210</td><td>0,2343</td><td>28,2845</td><td>0,9298</td><td>0,0658</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>Lain</td><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>—</td><td>0,298688</td><td>20,0525</td><td>0,6078</td><td>0,3731</td><td>26,0731</td><td>0,8905</td><td>0,1232</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>Lain</td><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,045338</td><td>24,9683</td><td>0,7806</td><td>0,4448</td><td>28,9428</td><td>0,9117</td><td>0,1988</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>Lain</td><td>40%</td><td>40,045%</td><td>LaMa</td><td>—</td><td>2,148265</td><td>23,8556</td><td>0,7179</td><td>0,2230</td><td>27,8301</td><td>0,8865</td><td>0,0975</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>Lain</td><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>—</td><td>0,335282</td><td>20,3686</td><td>0,5796</td><td>0,3505</td><td>24,3431</td><td>0,8172</td><td>0,1788</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>Lain</td><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,012798</td><td>21,7822</td><td>0,7467</td><td>0,3806</td><td>31,7773</td><td>0,9738</td><td>0,0484</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>Lain</td><td>10%</td><td>10,011%</td><td>LaMa</td><td>—</td><td>2,146266</td><td>20,5306</td><td>0,7066</td><td>0,2557</td><td>30,5257</td><td>0,9699</td><td>0,0295</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>Lain</td><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>—</td><td>0,475175</td><td>18,1670</td><td>0,5857</td><td>0,3301</td><td>28,1621</td><td>0,9506</td><td>0,0491</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028701</td><td>12,0801</td><td>0,6631</td><td>0,4377</td><td>18,1007</td><td>0,9154</td><td>0,1200</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>LaMa</td><td>—</td><td>2,465138</td><td>24,9502</td><td>0,7907</td><td>0,0565</td><td>30,9708</td><td>0,9473</td><td>0,0158</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>—</td><td>0,374042</td><td>14,4817</td><td>0,6447</td><td>0,3238</td><td>20,5023</td><td>0,9018</td><td>0,0998</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>Tekstur</td><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,046806</td><td>10,5561</td><td>0,5789</td><td>0,5641</td><td>14,5306</td><td>0,8307</td><td>0,2425</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>Tekstur</td><td>40%</td><td>40,045%</td><td>LaMa</td><td>—</td><td>2,103771</td><td>13,8664</td><td>0,6417</td><td>0,2996</td><td>17,8409</td><td>0,8558</td><td>0,1274</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>Tekstur</td><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>—</td><td>0,310977</td><td>13,3771</td><td>0,6080</td><td>0,3876</td><td>17,3516</td><td>0,8334</td><td>0,1819</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>Tekstur</td><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,012731</td><td>18,3518</td><td>0,8187</td><td>0,2109</td><td>28,3469</td><td>0,9817</td><td>0,0246</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>Tekstur</td><td>10%</td><td>10,011%</td><td>LaMa</td><td>—</td><td>2,142471</td><td>27,4769</td><td>0,8228</td><td>0,0410</td><td>37,4720</td><td>0,9821</td><td>0,0051</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>Tekstur</td><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>—</td><td>0,448806</td><td>16,2176</td><td>0,7330</td><td>0,3118</td><td>26,2127</td><td>0,9673</td><td>0,0460</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,031752</td><td>17,1043</td><td>0,4450</td><td>0,6619</td><td>23,1249</td><td>0,8604</td><td>0,1862</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>LaMa</td><td>—</td><td>2,157597</td><td>17,4745</td><td>0,3505</td><td>0,4252</td><td>23,4951</td><td>0,8367</td><td>0,1171</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>—</td><td>0,442846</td><td>14,4321</td><td>0,2449</td><td>0,5629</td><td>20,4527</td><td>0,8017</td><td>0,1644</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>Tekstur</td><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,045313</td><td>15,8151</td><td>0,4254</td><td>0,6712</td><td>19,7896</td><td>0,7687</td><td>0,2952</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>Tekstur</td><td>40%</td><td>40,045%</td><td>LaMa</td><td>—</td><td>2,110060</td><td>16,8786</td><td>0,3342</td><td>0,4313</td><td>20,8531</td><td>0,7322</td><td>0,1836</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>Tekstur</td><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>—</td><td>0,332944</td><td>13,6634</td><td>0,2348</td><td>0,5426</td><td>17,6379</td><td>0,6833</td><td>0,2482</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>Tekstur</td><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,012770</td><td>19,5110</td><td>0,4646</td><td>0,6038</td><td>29,5061</td><td>0,9458</td><td>0,0712</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>Tekstur</td><td>10%</td><td>10,011%</td><td>LaMa</td><td>—</td><td>2,119645</td><td>18,7840</td><td>0,3840</td><td>0,3105</td><td>28,7791</td><td>0,9377</td><td>0,0351</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>Tekstur</td><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>—</td><td>0,346217</td><td>14,5148</td><td>0,2411</td><td>0,4770</td><td>24,5099</td><td>0,9186</td><td>0,0607</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,029095</td><td>22,3319</td><td>0,7767</td><td>0,4050</td><td>28,3525</td><td>0,9439</td><td>0,1178</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>Lain</td><td>25%</td><td>25,000%</td><td>LaMa</td><td>—</td><td>2,152530</td><td>22,3757</td><td>0,7278</td><td>0,2013</td><td>28,3963</td><td>0,9316</td><td>0,0554</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>Lain</td><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>—</td><td>0,324883</td><td>18,9721</td><td>0,6737</td><td>0,3737</td><td>24,9927</td><td>0,9073</td><td>0,1282</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>Lain</td><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,043358</td><td>22,4363</td><td>0,8013</td><td>0,3927</td><td>26,4108</td><td>0,9200</td><td>0,1755</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>Lain</td><td>40%</td><td>40,045%</td><td>LaMa</td><td>—</td><td>2,131787</td><td>22,1335</td><td>0,7522</td><td>0,1845</td><td>26,1080</td><td>0,9002</td><td>0,0790</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>Lain</td><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>—</td><td>0,297895</td><td>15,7396</td><td>0,6158</td><td>0,4348</td><td>19,7141</td><td>0,8332</td><td>0,2202</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>Lain</td><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,012962</td><td>24,3096</td><td>0,7088</td><td>0,4295</td><td>34,3047</td><td>0,9706</td><td>0,0542</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>Lain</td><td>10%</td><td>10,011%</td><td>LaMa</td><td>—</td><td>2,112524</td><td>24,7869</td><td>0,6443</td><td>0,1941</td><td>34,7820</td><td>0,9641</td><td>0,0224</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>Lain</td><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>—</td><td>0,294672</td><td>22,1665</td><td>0,6059</td><td>0,3047</td><td>32,1616</td><td>0,9530</td><td>0,0551</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028277</td><td>12,0508</td><td>0,4015</td><td>0,5274</td><td>18,0714</td><td>0,8488</td><td>0,1473</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>LaMa</td><td>—</td><td>2,102085</td><td>13,8815</td><td>0,4200</td><td>0,2793</td><td>19,9021</td><td>0,8542</td><td>0,0769</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>—</td><td>0,352465</td><td>11,9757</td><td>0,3084</td><td>0,3576</td><td>17,9963</td><td>0,8199</td><td>0,1047</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>Struktur</td><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,044145</td><td>11,5492</td><td>0,4388</td><td>0,5638</td><td>15,5237</td><td>0,7743</td><td>0,2572</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>Struktur</td><td>40%</td><td>40,045%</td><td>LaMa</td><td>—</td><td>2,168916</td><td>12,6191</td><td>0,4433</td><td>0,3741</td><td>16,5936</td><td>0,7762</td><td>0,1711</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>Struktur</td><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>—</td><td>0,428968</td><td>11,6774</td><td>0,3857</td><td>0,3745</td><td>15,6519</td><td>0,7436</td><td>0,1776</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>Struktur</td><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,012832</td><td>11,4099</td><td>0,3994</td><td>0,4928</td><td>21,4050</td><td>0,9395</td><td>0,0571</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>Struktur</td><td>10%</td><td>10,011%</td><td>LaMa</td><td>—</td><td>2,126754</td><td>13,0957</td><td>0,5664</td><td>0,1384</td><td>23,0908</td><td>0,9562</td><td>0,0158</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>Struktur</td><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>—</td><td>0,341481</td><td>12,0475</td><td>0,3245</td><td>0,2805</td><td>22,0426</td><td>0,9279</td><td>0,0343</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,027899</td><td>12,4904</td><td>0,4001</td><td>0,6617</td><td>18,5110</td><td>0,8488</td><td>0,1867</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>Lain</td><td>25%</td><td>25,000%</td><td>LaMa</td><td>—</td><td>2,130054</td><td>13,3354</td><td>0,3953</td><td>0,5411</td><td>19,3560</td><td>0,8481</td><td>0,1522</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>Lain</td><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>—</td><td>0,391256</td><td>9,6920</td><td>0,2347</td><td>0,5922</td><td>15,7126</td><td>0,8002</td><td>0,1779</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>Lain</td><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,043553</td><td>14,3480</td><td>0,4815</td><td>0,6420</td><td>18,3225</td><td>0,7915</td><td>0,2796</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>Lain</td><td>40%</td><td>40,045%</td><td>LaMa</td><td>—</td><td>2,218971</td><td>14,5788</td><td>0,4734</td><td>0,5177</td><td>18,5533</td><td>0,7887</td><td>0,2168</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>Lain</td><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>—</td><td>0,497317</td><td>11,5233</td><td>0,3892</td><td>0,5454</td><td>15,4978</td><td>0,7432</td><td>0,2460</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>Lain</td><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,014880</td><td>12,9527</td><td>0,4193</td><td>0,6195</td><td>22,9478</td><td>0,9415</td><td>0,0694</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>Lain</td><td>10%</td><td>10,011%</td><td>LaMa</td><td>—</td><td>2,270139</td><td>13,3754</td><td>0,3508</td><td>0,3603</td><td>23,3705</td><td>0,9345</td><td>0,0393</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>Lain</td><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>—</td><td>0,427164</td><td>12,0053</td><td>0,2513</td><td>0,4127</td><td>22,0004</td><td>0,9196</td><td>0,0487</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,029215</td><td>32,9827</td><td>0,9599</td><td>0,1783</td><td>39,0033</td><td>0,9899</td><td>0,0518</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>Lain</td><td>25%</td><td>25,000%</td><td>LaMa</td><td>—</td><td>2,279733</td><td>36,5152</td><td>0,9497</td><td>0,1143</td><td>42,5358</td><td>0,9873</td><td>0,0326</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>Lain</td><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>—</td><td>0,363258</td><td>26,0396</td><td>0,8961</td><td>0,1996</td><td>32,0602</td><td>0,9610</td><td>0,0904</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>Lain</td><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,043396</td><td>32,4886</td><td>0,9576</td><td>0,1920</td><td>36,4631</td><td>0,9829</td><td>0,0861</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>Lain</td><td>40%</td><td>40,045%</td><td>LaMa</td><td>—</td><td>2,164921</td><td>37,8089</td><td>0,9487</td><td>0,1308</td><td>41,7834</td><td>0,9793</td><td>0,0582</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>Lain</td><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>—</td><td>0,375104</td><td>26,2143</td><td>0,9095</td><td>0,1996</td><td>30,1888</td><td>0,9478</td><td>0,1368</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>Lain</td><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,013621</td><td>34,3008</td><td>0,9652</td><td>0,1499</td><td>44,2959</td><td>0,9964</td><td>0,0180</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>Lain</td><td>10%</td><td>10,011%</td><td>LaMa</td><td>—</td><td>2,120492</td><td>40,2129</td><td>0,9571</td><td>0,0702</td><td>50,2080</td><td>0,9956</td><td>0,0085</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>Lain</td><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>—</td><td>0,351409</td><td>24,1509</td><td>0,8599</td><td>0,2333</td><td>34,1460</td><td>0,9777</td><td>0,0518</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028051</td><td>14,9442</td><td>0,5063</td><td>0,4463</td><td>20,9648</td><td>0,8748</td><td>0,1224</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>LaMa</td><td>—</td><td>2,105288</td><td>13,9497</td><td>0,5209</td><td>0,2800</td><td>19,9703</td><td>0,8790</td><td>0,0740</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>—</td><td>0,350912</td><td>12,4887</td><td>0,3190</td><td>0,4204</td><td>18,5093</td><td>0,8232</td><td>0,1148</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>Struktur</td><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,046263</td><td>12,6733</td><td>0,4928</td><td>0,5337</td><td>16,6478</td><td>0,7955</td><td>0,2310</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>Struktur</td><td>40%</td><td>40,045%</td><td>LaMa</td><td>—</td><td>2,130146</td><td>16,8912</td><td>0,5076</td><td>0,2762</td><td>20,8657</td><td>0,8020</td><td>0,1188</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>Struktur</td><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>—</td><td>0,297900</td><td>11,9217</td><td>0,2367</td><td>0,4575</td><td>15,8962</td><td>0,6850</td><td>0,2033</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>Struktur</td><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,012620</td><td>16,1007</td><td>0,5202</td><td>0,4427</td><td>26,0958</td><td>0,9516</td><td>0,0535</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>Struktur</td><td>10%</td><td>10,011%</td><td>LaMa</td><td>—</td><td>2,126927</td><td>18,4535</td><td>0,5682</td><td>0,2000</td><td>28,4486</td><td>0,9564</td><td>0,0236</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>Struktur</td><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>—</td><td>0,345506</td><td>14,7145</td><td>0,4157</td><td>0,3354</td><td>24,7096</td><td>0,9364</td><td>0,0452</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028011</td><td>12,2588</td><td>0,5559</td><td>0,4417</td><td>18,2794</td><td>0,8885</td><td>0,1238</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>LaMa</td><td>—</td><td>2,183068</td><td>20,9442</td><td>0,7556</td><td>0,1425</td><td>26,9648</td><td>0,9387</td><td>0,0388</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>—</td><td>0,345331</td><td>13,4422</td><td>0,4626</td><td>0,2970</td><td>19,4628</td><td>0,8625</td><td>0,0850</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>Struktur</td><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,045347</td><td>7,0602</td><td>0,4075</td><td>0,5129</td><td>11,0347</td><td>0,7615</td><td>0,2216</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>Struktur</td><td>40%</td><td>40,045%</td><td>LaMa</td><td>—</td><td>2,203005</td><td>19,4531</td><td>0,7145</td><td>0,1399</td><td>23,4276</td><td>0,8851</td><td>0,0596</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>Struktur</td><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>—</td><td>0,301207</td><td>11,3507</td><td>0,3858</td><td>0,3594</td><td>15,3252</td><td>0,7460</td><td>0,1631</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>Struktur</td><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,012947</td><td>17,7840</td><td>0,7028</td><td>0,3633</td><td>27,7791</td><td>0,9700</td><td>0,0401</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>Struktur</td><td>10%</td><td>10,011%</td><td>LaMa</td><td>—</td><td>2,123863</td><td>26,8573</td><td>0,8076</td><td>0,1500</td><td>36,8524</td><td>0,9805</td><td>0,0169</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>Struktur</td><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>—</td><td>0,332638</td><td>23,5243</td><td>0,6994</td><td>0,2023</td><td>33,5194</td><td>0,9670</td><td>0,0270</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028343</td><td>12,6639</td><td>0,1727</td><td>0,7446</td><td>18,6845</td><td>0,7919</td><td>0,2056</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>LaMa</td><td>—</td><td>2,116891</td><td>10,9630</td><td>0,1418</td><td>0,3651</td><td>16,9836</td><td>0,7843</td><td>0,1010</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>—</td><td>0,341264</td><td>11,1197</td><td>0,0929</td><td>0,3860</td><td>17,1403</td><td>0,7687</td><td>0,1100</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>Tekstur</td><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,045172</td><td>11,1935</td><td>0,1770</td><td>0,7675</td><td>15,1680</td><td>0,6687</td><td>0,3311</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>Tekstur</td><td>40%</td><td>40,045%</td><td>LaMa</td><td>—</td><td>2,125232</td><td>9,6765</td><td>0,1405</td><td>0,4003</td><td>13,6510</td><td>0,6541</td><td>0,1714</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>Tekstur</td><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>—</td><td>0,349351</td><td>9,9914</td><td>0,0840</td><td>0,4982</td><td>13,9659</td><td>0,6277</td><td>0,2206</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>Tekstur</td><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,012901</td><td>12,6965</td><td>0,1634</td><td>0,7144</td><td>22,6916</td><td>0,9154</td><td>0,0823</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>Tekstur</td><td>10%</td><td>10,011%</td><td>LaMa</td><td>—</td><td>2,120832</td><td>11,3328</td><td>0,1205</td><td>0,3257</td><td>21,3279</td><td>0,9112</td><td>0,0382</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>Tekstur</td><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>—</td><td>0,360192</td><td>10,8472</td><td>0,0908</td><td>0,3745</td><td>20,8423</td><td>0,9061</td><td>0,0448</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="dataset" id="data-kelompok">
+          <h3>Per kelompok</h3>
+          <p>Rata-rata skor dan median waktu untuk semua foto, foto bertekstur dan foto struktur.</p>
+          <div class="tools">
+            <label hidden>Cari <input type="search" placeholder="Ketik kata atau angka" aria-label="Cari di tabel Per kelompok"></label>
+            <span role="status">27 baris</span>
+            <a href="2026-12-20/summary.csv" download>Unduh CSV ↓</a>
+          </div>
+          <div class="scroll" tabindex="0" role="region" aria-label="Tabel Per kelompok">
+            <table aria-label="Per kelompok">
+              <thead><tr><th scope="col">Kelompok</th><th scope="col">Mask</th><th scope="col">Metode</th><th scope="col">Jumlah foto</th><th scope="col">Median (s)</th><th scope="col">PSNR ↑<br>mask</th><th scope="col">SSIM ↑<br>mask</th><th scope="col">LPIPS ↓<br>mask</th><th scope="col">PSNR ↑<br>foto utuh</th><th scope="col">SSIM ↑<br>foto utuh</th><th scope="col">LPIPS ↓<br>foto utuh</th></tr></thead>
+              <tbody>
+<tr><th scope="row">Semua</th><td>10%</td><td>Telea</td><td>10</td><td>0,012867</td><td>18,9199</td><td>0,5909</td><td>0,4407</td><td>28,9150</td><td>0,9586</td><td>0,0519</td></tr>
+        <tr><th scope="row">Semua</th><td>10%</td><td>LaMa</td><td>10</td><td>2,125309</td><td>21,4906</td><td>0,5928</td><td>0,2046</td><td>31,4857</td><td>0,9588</td><td>0,0234</td></tr>
+        <tr><th scope="row">Semua</th><td>10%</td><td>MI-GAN</td><td>10</td><td>0,348813</td><td>16,8356</td><td>0,4807</td><td>0,3262</td><td>26,8307</td><td>0,9424</td><td>0,0463</td></tr>
+        <tr><th scope="row">Semua</th><td>25%</td><td>Telea</td><td>10</td><td>0,028522</td><td>17,3170</td><td>0,5659</td><td>0,4939</td><td>23,3376</td><td>0,8906</td><td>0,1386</td></tr>
+        <tr><th scope="row">Semua</th><td>25%</td><td>LaMa</td><td>10</td><td>2,155063</td><td>19,6653</td><td>0,5773</td><td>0,2639</td><td>25,6859</td><td>0,8937</td><td>0,0730</td></tr>
+        <tr><th scope="row">Semua</th><td>25%</td><td>MI-GAN</td><td>10</td><td>0,351689</td><td>15,2696</td><td>0,4485</td><td>0,3886</td><td>21,2902</td><td>0,8537</td><td>0,1198</td></tr>
+        <tr><th scope="row">Semua</th><td>40%</td><td>Telea</td><td>10</td><td>0,045242</td><td>16,3089</td><td>0,5541</td><td>0,5285</td><td>20,2834</td><td>0,8206</td><td>0,2319</td></tr>
+        <tr><th scope="row">Semua</th><td>40%</td><td>LaMa</td><td>10</td><td>2,140026</td><td>18,7762</td><td>0,5674</td><td>0,2977</td><td>22,7507</td><td>0,8260</td><td>0,1283</td></tr>
+        <tr><th scope="row">Semua</th><td>40%</td><td>MI-GAN</td><td>10</td><td>0,334113</td><td>14,5827</td><td>0,4429</td><td>0,4150</td><td>18,5572</td><td>0,7660</td><td>0,1977</td></tr>
+        <tr><th scope="row">Tekstur</th><td>10%</td><td>Telea</td><td>3</td><td>0,012770</td><td>16,8531</td><td>0,4822</td><td>0,5097</td><td>26,8482</td><td>0,9476</td><td>0,0594</td></tr>
+        <tr><th scope="row">Tekstur</th><td>10%</td><td>LaMa</td><td>3</td><td>2,120832</td><td>19,1979</td><td>0,4424</td><td>0,2257</td><td>29,1930</td><td>0,9437</td><td>0,0261</td></tr>
+        <tr><th scope="row">Tekstur</th><td>10%</td><td>MI-GAN</td><td>3</td><td>0,360192</td><td>13,8599</td><td>0,3549</td><td>0,3878</td><td>23,8550</td><td>0,9307</td><td>0,0505</td></tr>
+        <tr><th scope="row">Tekstur</th><td>25%</td><td>Telea</td><td>3</td><td>0,028701</td><td>13,9494</td><td>0,4270</td><td>0,6147</td><td>19,9700</td><td>0,8559</td><td>0,1706</td></tr>
+        <tr><th scope="row">Tekstur</th><td>25%</td><td>LaMa</td><td>3</td><td>2,157597</td><td>17,7959</td><td>0,4277</td><td>0,2823</td><td>23,8165</td><td>0,8561</td><td>0,0779</td></tr>
+        <tr><th scope="row">Tekstur</th><td>25%</td><td>MI-GAN</td><td>3</td><td>0,374042</td><td>13,3445</td><td>0,3275</td><td>0,4242</td><td>19,3651</td><td>0,8240</td><td>0,1247</td></tr>
+        <tr><th scope="row">Tekstur</th><td>40%</td><td>Telea</td><td>3</td><td>0,045313</td><td>12,5216</td><td>0,3938</td><td>0,6676</td><td>16,4961</td><td>0,7560</td><td>0,2896</td></tr>
+        <tr><th scope="row">Tekstur</th><td>40%</td><td>LaMa</td><td>3</td><td>2,110060</td><td>13,4738</td><td>0,3721</td><td>0,3771</td><td>17,4483</td><td>0,7474</td><td>0,1608</td></tr>
+        <tr><th scope="row">Tekstur</th><td>40%</td><td>MI-GAN</td><td>3</td><td>0,332944</td><td>12,3440</td><td>0,3089</td><td>0,4761</td><td>16,3185</td><td>0,7148</td><td>0,2169</td></tr>
+        <tr><th scope="row">Struktur</th><td>10%</td><td>Telea</td><td>3</td><td>0,012832</td><td>15,0982</td><td>0,5408</td><td>0,4329</td><td>25,0933</td><td>0,9537</td><td>0,0502</td></tr>
+        <tr><th scope="row">Struktur</th><td>10%</td><td>LaMa</td><td>3</td><td>2,126754</td><td>19,4688</td><td>0,6474</td><td>0,1628</td><td>29,4639</td><td>0,9644</td><td>0,0188</td></tr>
+        <tr><th scope="row">Struktur</th><td>10%</td><td>MI-GAN</td><td>3</td><td>0,341481</td><td>16,7621</td><td>0,4799</td><td>0,2727</td><td>26,7572</td><td>0,9437</td><td>0,0355</td></tr>
+        <tr><th scope="row">Struktur</th><td>25%</td><td>Telea</td><td>3</td><td>0,028051</td><td>13,0846</td><td>0,4879</td><td>0,4718</td><td>19,1052</td><td>0,8707</td><td>0,1311</td></tr>
+        <tr><th scope="row">Struktur</th><td>25%</td><td>LaMa</td><td>3</td><td>2,105288</td><td>16,2584</td><td>0,5655</td><td>0,2339</td><td>22,2790</td><td>0,8906</td><td>0,0632</td></tr>
+        <tr><th scope="row">Struktur</th><td>25%</td><td>MI-GAN</td><td>3</td><td>0,350912</td><td>12,6355</td><td>0,3633</td><td>0,3583</td><td>18,6561</td><td>0,8352</td><td>0,1015</td></tr>
+        <tr><th scope="row">Struktur</th><td>40%</td><td>Telea</td><td>3</td><td>0,045347</td><td>10,4276</td><td>0,4463</td><td>0,5368</td><td>14,4021</td><td>0,7771</td><td>0,2366</td></tr>
+        <tr><th scope="row">Struktur</th><td>40%</td><td>LaMa</td><td>3</td><td>2,168916</td><td>16,3211</td><td>0,5551</td><td>0,2634</td><td>20,2956</td><td>0,8211</td><td>0,1165</td></tr>
+        <tr><th scope="row">Struktur</th><td>40%</td><td>MI-GAN</td><td>3</td><td>0,301207</td><td>11,6499</td><td>0,3361</td><td>0,3971</td><td>15,6244</td><td>0,7249</td><td>0,1813</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="dataset" id="data-waktu">
+          <h3>Waktu</h3>
+          <p>Lima pengukuran waktu per konfigurasi dalam detik, setelah pemanasan.</p>
+          <div class="tools">
+            <label hidden>Cari <input type="search" placeholder="Ketik kata atau angka" aria-label="Cari di tabel Waktu"></label>
+            <span role="status">130 baris</span>
+            <a href="2026-12-20/timing.csv" download>Unduh CSV ↓</a>
+          </div>
+          <div class="scroll" tabindex="0" role="region" aria-label="Tabel Waktu">
+            <table aria-label="Waktu">
+              <thead><tr><th scope="col">Foto</th><th scope="col">Mask</th><th scope="col">Luas aktual</th><th scope="col">Metode</th><th scope="col">Radius</th><th scope="col">Median (s)</th><th scope="col">Uji 1 (s)</th><th scope="col">Uji 2 (s)</th><th scope="col">Uji 3 (s)</th><th scope="col">Uji 4 (s)</th><th scope="col">Uji 5 (s)</th></tr></thead>
+              <tbody>
+<tr><th scope="row">01 · Keramik</th><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028901</td><td>0,028969</td><td>0,028901</td><td>0,028660</td><td>0,028584</td><td>0,045577</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>25%</td><td>25,000%</td><td>LaMa</td><td>0 px</td><td>2,158801</td><td>2,258360</td><td>2,129096</td><td>2,158801</td><td>2,168781</td><td>2,136956</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>0 px</td><td>0,298688</td><td>0,361225</td><td>0,304780</td><td>0,298688</td><td>0,295517</td><td>0,295080</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,014661</td><td>0,014498</td><td>0,013606</td><td>0,014904</td><td>0,014661</td><td>0,014684</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,058346</td><td>0,059693</td><td>0,057962</td><td>0,059142</td><td>0,058294</td><td>0,058346</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,100772</td><td>0,099229</td><td>0,108154</td><td>0,110087</td><td>0,100772</td><td>0,097655</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,161233</td><td>0,161457</td><td>0,161327</td><td>0,160064</td><td>0,161233</td><td>0,161190</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,045338</td><td>0,045503</td><td>0,045338</td><td>0,043943</td><td>0,045402</td><td>0,043672</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>40%</td><td>40,045%</td><td>LaMa</td><td>0 px</td><td>2,148265</td><td>2,148265</td><td>2,163696</td><td>2,147096</td><td>2,117805</td><td>2,173168</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>0 px</td><td>0,335282</td><td>0,323369</td><td>0,335282</td><td>0,401150</td><td>0,361668</td><td>0,333381</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,012798</td><td>0,013217</td><td>0,012622</td><td>0,012502</td><td>0,012798</td><td>0,013098</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>10%</td><td>10,011%</td><td>LaMa</td><td>0 px</td><td>2,146266</td><td>2,115273</td><td>2,146266</td><td>2,133256</td><td>2,413261</td><td>2,900842</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>0 px</td><td>0,475175</td><td>0,418385</td><td>0,447734</td><td>0,508165</td><td>0,475175</td><td>0,519943</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028701</td><td>0,028189</td><td>0,028469</td><td>0,028701</td><td>0,029381</td><td>0,029146</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>25%</td><td>25,000%</td><td>LaMa</td><td>0 px</td><td>2,465138</td><td>3,375973</td><td>2,465138</td><td>2,741165</td><td>2,431549</td><td>2,200127</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>0 px</td><td>0,374042</td><td>0,341418</td><td>0,415269</td><td>0,374042</td><td>0,397106</td><td>0,355970</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,014960</td><td>0,016427</td><td>0,015382</td><td>0,014960</td><td>0,014787</td><td>0,014212</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,059343</td><td>0,059422</td><td>0,058137</td><td>0,059104</td><td>0,059343</td><td>0,061658</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,098363</td><td>0,098363</td><td>0,097067</td><td>0,098067</td><td>0,098460</td><td>0,098722</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,160104</td><td>0,159627</td><td>0,160104</td><td>0,160367</td><td>0,159391</td><td>0,160960</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,046806</td><td>0,046806</td><td>0,047305</td><td>0,047595</td><td>0,045407</td><td>0,046396</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>40%</td><td>40,045%</td><td>LaMa</td><td>0 px</td><td>2,103771</td><td>2,102218</td><td>2,127645</td><td>2,103771</td><td>2,098301</td><td>2,136365</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>0 px</td><td>0,310977</td><td>0,311129</td><td>0,310977</td><td>0,300765</td><td>0,301678</td><td>0,377155</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,012731</td><td>0,012731</td><td>0,012784</td><td>0,012678</td><td>0,012540</td><td>0,013124</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>10%</td><td>10,011%</td><td>LaMa</td><td>0 px</td><td>2,142471</td><td>2,128116</td><td>2,158349</td><td>2,116536</td><td>2,142471</td><td>2,186575</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>0 px</td><td>0,448806</td><td>0,434455</td><td>0,470324</td><td>0,448806</td><td>0,449438</td><td>0,435191</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,031752</td><td>0,031262</td><td>0,029469</td><td>0,031752</td><td>0,043537</td><td>0,041569</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>25%</td><td>25,000%</td><td>LaMa</td><td>0 px</td><td>2,157597</td><td>2,159414</td><td>2,180359</td><td>2,157597</td><td>2,124506</td><td>2,149600</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>0 px</td><td>0,442846</td><td>0,399591</td><td>0,419072</td><td>0,452320</td><td>0,442846</td><td>0,547096</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,013951</td><td>0,015358</td><td>0,014246</td><td>0,013951</td><td>0,013763</td><td>0,013835</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,057895</td><td>0,058408</td><td>0,057722</td><td>0,057895</td><td>0,057703</td><td>0,059059</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,098154</td><td>0,097135</td><td>0,097804</td><td>0,098307</td><td>0,098392</td><td>0,098154</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,160115</td><td>0,158718</td><td>0,161009</td><td>0,160108</td><td>0,160115</td><td>0,160855</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,045313</td><td>0,045313</td><td>0,045649</td><td>0,043797</td><td>0,043945</td><td>0,045924</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>40%</td><td>40,045%</td><td>LaMa</td><td>0 px</td><td>2,110060</td><td>2,249892</td><td>2,089591</td><td>2,110060</td><td>2,113703</td><td>2,102307</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>0 px</td><td>0,332944</td><td>0,364483</td><td>0,332944</td><td>0,329830</td><td>0,346731</td><td>0,332524</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,012770</td><td>0,012770</td><td>0,012600</td><td>0,013051</td><td>0,012581</td><td>0,013069</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>10%</td><td>10,011%</td><td>LaMa</td><td>0 px</td><td>2,119645</td><td>2,112770</td><td>2,097974</td><td>2,119645</td><td>2,174658</td><td>2,137852</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>0 px</td><td>0,346217</td><td>0,346217</td><td>0,344446</td><td>0,334153</td><td>0,519443</td><td>0,391713</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,029095</td><td>0,029276</td><td>0,028066</td><td>0,028029</td><td>0,029095</td><td>0,029116</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>25%</td><td>25,000%</td><td>LaMa</td><td>0 px</td><td>2,152530</td><td>2,152530</td><td>2,117462</td><td>2,158527</td><td>2,156255</td><td>2,150488</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>0 px</td><td>0,324883</td><td>0,293353</td><td>0,297287</td><td>0,324883</td><td>0,351251</td><td>0,355843</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,016459</td><td>0,016459</td><td>0,019666</td><td>0,017350</td><td>0,014674</td><td>0,013859</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,059295</td><td>0,057985</td><td>0,059058</td><td>0,059404</td><td>0,059321</td><td>0,059295</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,097781</td><td>0,098958</td><td>0,098775</td><td>0,097753</td><td>0,097781</td><td>0,097682</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,159589</td><td>0,159589</td><td>0,159287</td><td>0,160630</td><td>0,159435</td><td>0,160289</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,043358</td><td>0,043358</td><td>0,043230</td><td>0,043348</td><td>0,045174</td><td>0,045320</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>40%</td><td>40,045%</td><td>LaMa</td><td>0 px</td><td>2,131787</td><td>2,147422</td><td>2,112074</td><td>2,131787</td><td>2,187393</td><td>2,099037</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>0 px</td><td>0,297895</td><td>0,296959</td><td>0,300771</td><td>0,297895</td><td>0,298266</td><td>0,293952</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,012962</td><td>0,012646</td><td>0,012655</td><td>0,012966</td><td>0,012977</td><td>0,012962</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>10%</td><td>10,011%</td><td>LaMa</td><td>0 px</td><td>2,112524</td><td>2,110035</td><td>2,112524</td><td>2,113607</td><td>2,117069</td><td>2,100924</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>0 px</td><td>0,294672</td><td>0,289667</td><td>0,291671</td><td>0,294672</td><td>0,308117</td><td>0,375795</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028277</td><td>0,028476</td><td>0,028018</td><td>0,029010</td><td>0,027916</td><td>0,028277</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>25%</td><td>25,000%</td><td>LaMa</td><td>0 px</td><td>2,102085</td><td>2,102085</td><td>2,112771</td><td>2,107567</td><td>2,085053</td><td>2,100505</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>0 px</td><td>0,352465</td><td>0,287329</td><td>0,311299</td><td>0,362886</td><td>0,352465</td><td>0,359010</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,014200</td><td>0,015181</td><td>0,014200</td><td>0,013677</td><td>0,014262</td><td>0,013790</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,058099</td><td>0,057904</td><td>0,058087</td><td>0,058099</td><td>0,058146</td><td>0,058922</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,098312</td><td>0,098841</td><td>0,098297</td><td>0,098429</td><td>0,098312</td><td>0,097139</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,160343</td><td>0,159039</td><td>0,160353</td><td>0,160343</td><td>0,159898</td><td>0,161682</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,044145</td><td>0,044439</td><td>0,043730</td><td>0,045686</td><td>0,044145</td><td>0,043696</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>40%</td><td>40,045%</td><td>LaMa</td><td>0 px</td><td>2,168916</td><td>2,195899</td><td>2,214018</td><td>2,107490</td><td>2,152852</td><td>2,168916</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>0 px</td><td>0,428968</td><td>0,388576</td><td>0,427082</td><td>0,435899</td><td>0,463906</td><td>0,428968</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,012832</td><td>0,012618</td><td>0,012832</td><td>0,013327</td><td>0,012541</td><td>0,012959</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>10%</td><td>10,011%</td><td>LaMa</td><td>0 px</td><td>2,126754</td><td>2,097067</td><td>2,084407</td><td>2,346604</td><td>2,135220</td><td>2,126754</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>0 px</td><td>0,341481</td><td>0,296116</td><td>0,341481</td><td>0,343313</td><td>0,342051</td><td>0,328811</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,027899</td><td>0,029108</td><td>0,027838</td><td>0,028150</td><td>0,027899</td><td>0,027689</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>25%</td><td>25,000%</td><td>LaMa</td><td>0 px</td><td>2,130054</td><td>2,172323</td><td>2,147210</td><td>2,130054</td><td>2,107960</td><td>2,119906</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>0 px</td><td>0,391256</td><td>0,308102</td><td>0,300768</td><td>0,449540</td><td>0,432201</td><td>0,391256</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,013899</td><td>0,014787</td><td>0,013899</td><td>0,013889</td><td>0,014715</td><td>0,013384</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,058274</td><td>0,059138</td><td>0,057744</td><td>0,058274</td><td>0,057494</td><td>0,059115</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,097691</td><td>0,098212</td><td>0,098355</td><td>0,097546</td><td>0,097677</td><td>0,097691</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,159811</td><td>0,159496</td><td>0,160834</td><td>0,160396</td><td>0,159221</td><td>0,159811</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,043553</td><td>0,045242</td><td>0,043461</td><td>0,043799</td><td>0,043252</td><td>0,043553</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>40%</td><td>40,045%</td><td>LaMa</td><td>0 px</td><td>2,218971</td><td>2,121103</td><td>2,133177</td><td>2,477809</td><td>2,218971</td><td>2,454155</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>0 px</td><td>0,497317</td><td>0,460946</td><td>0,497317</td><td>0,648756</td><td>0,416552</td><td>0,928877</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,014880</td><td>0,015226</td><td>0,015117</td><td>0,014880</td><td>0,014177</td><td>0,013832</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>10%</td><td>10,011%</td><td>LaMa</td><td>0 px</td><td>2,270139</td><td>2,296283</td><td>2,278391</td><td>2,270139</td><td>2,266546</td><td>2,238688</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>0 px</td><td>0,427164</td><td>0,491321</td><td>0,355061</td><td>0,427164</td><td>0,455359</td><td>0,410792</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,029215</td><td>0,029215</td><td>0,029580</td><td>0,028589</td><td>0,029301</td><td>0,028739</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>25%</td><td>25,000%</td><td>LaMa</td><td>0 px</td><td>2,279733</td><td>2,279733</td><td>2,333198</td><td>2,278707</td><td>2,352804</td><td>2,245199</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>0 px</td><td>0,363258</td><td>0,427197</td><td>0,513667</td><td>0,337955</td><td>0,363258</td><td>0,349226</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,014685</td><td>0,014152</td><td>0,014868</td><td>0,013504</td><td>0,014701</td><td>0,014685</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,058252</td><td>0,058252</td><td>0,058819</td><td>0,057879</td><td>0,058098</td><td>0,059461</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,097713</td><td>0,097713</td><td>0,097585</td><td>0,098398</td><td>0,097586</td><td>0,098380</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,159074</td><td>0,158779</td><td>0,160262</td><td>0,159074</td><td>0,158747</td><td>0,160101</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,043396</td><td>0,043396</td><td>0,045038</td><td>0,043083</td><td>0,043758</td><td>0,042999</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>40%</td><td>40,045%</td><td>LaMa</td><td>0 px</td><td>2,164921</td><td>2,251054</td><td>2,188705</td><td>2,097856</td><td>2,164921</td><td>2,149055</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>0 px</td><td>0,375104</td><td>0,375104</td><td>0,378777</td><td>0,354552</td><td>0,356741</td><td>0,425942</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,013621</td><td>0,012322</td><td>0,013621</td><td>0,012881</td><td>0,014809</td><td>0,013917</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>10%</td><td>10,011%</td><td>LaMa</td><td>0 px</td><td>2,120492</td><td>2,081637</td><td>2,167795</td><td>2,120492</td><td>2,089048</td><td>2,121409</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>0 px</td><td>0,351409</td><td>0,351409</td><td>0,376346</td><td>0,346454</td><td>0,351817</td><td>0,349819</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028051</td><td>0,028051</td><td>0,028376</td><td>0,029423</td><td>0,027801</td><td>0,027851</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>25%</td><td>25,000%</td><td>LaMa</td><td>0 px</td><td>2,105288</td><td>2,087495</td><td>2,106359</td><td>2,107134</td><td>2,098821</td><td>2,105288</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>0 px</td><td>0,350912</td><td>0,389996</td><td>0,349344</td><td>0,355241</td><td>0,350912</td><td>0,333609</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,014886</td><td>0,014751</td><td>0,014941</td><td>0,014971</td><td>0,013742</td><td>0,014886</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,058828</td><td>0,059679</td><td>0,058828</td><td>0,058298</td><td>0,058021</td><td>0,059029</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,097555</td><td>0,097555</td><td>0,097170</td><td>0,098270</td><td>0,098159</td><td>0,096982</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,160663</td><td>0,161061</td><td>0,160663</td><td>0,160221</td><td>0,160992</td><td>0,160311</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,046263</td><td>0,046449</td><td>0,044814</td><td>0,046263</td><td>0,046871</td><td>0,045083</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>40%</td><td>40,045%</td><td>LaMa</td><td>0 px</td><td>2,130146</td><td>2,187662</td><td>2,135482</td><td>2,126785</td><td>2,130146</td><td>2,123816</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>0 px</td><td>0,297900</td><td>0,295612</td><td>0,303176</td><td>0,297900</td><td>0,286980</td><td>0,304152</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,012620</td><td>0,012853</td><td>0,012714</td><td>0,012620</td><td>0,012514</td><td>0,012529</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>10%</td><td>10,011%</td><td>LaMa</td><td>0 px</td><td>2,126927</td><td>2,126927</td><td>2,104116</td><td>2,132491</td><td>2,127814</td><td>2,125933</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>0 px</td><td>0,345506</td><td>0,378798</td><td>0,348231</td><td>0,345506</td><td>0,342865</td><td>0,334479</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028011</td><td>0,027977</td><td>0,028011</td><td>0,027554</td><td>0,029121</td><td>0,028914</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>25%</td><td>25,000%</td><td>LaMa</td><td>0 px</td><td>2,183068</td><td>2,183068</td><td>2,180689</td><td>2,222754</td><td>2,266700</td><td>2,149606</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>0 px</td><td>0,345331</td><td>0,428790</td><td>0,338950</td><td>0,343505</td><td>0,345331</td><td>0,355465</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,013810</td><td>0,015303</td><td>0,013810</td><td>0,013769</td><td>0,013715</td><td>0,014860</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,058408</td><td>0,058725</td><td>0,057812</td><td>0,058687</td><td>0,058408</td><td>0,058066</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,098562</td><td>0,097447</td><td>0,098562</td><td>0,098613</td><td>0,098251</td><td>0,098837</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,160310</td><td>0,161462</td><td>0,160042</td><td>0,160450</td><td>0,160310</td><td>0,158821</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,045347</td><td>0,045634</td><td>0,045371</td><td>0,045141</td><td>0,045347</td><td>0,044755</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>40%</td><td>40,045%</td><td>LaMa</td><td>0 px</td><td>2,203005</td><td>2,203005</td><td>2,408600</td><td>2,260792</td><td>2,127965</td><td>2,102384</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>0 px</td><td>0,301207</td><td>0,297275</td><td>0,301207</td><td>0,296004</td><td>0,366659</td><td>0,419068</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,012947</td><td>0,013371</td><td>0,012611</td><td>0,013016</td><td>0,012670</td><td>0,012947</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>10%</td><td>10,011%</td><td>LaMa</td><td>0 px</td><td>2,123863</td><td>2,140119</td><td>2,122890</td><td>2,123863</td><td>2,134363</td><td>2,114843</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>0 px</td><td>0,332638</td><td>0,296965</td><td>0,329073</td><td>0,400247</td><td>0,332638</td><td>0,351888</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028343</td><td>0,028343</td><td>0,028328</td><td>0,028568</td><td>0,027965</td><td>0,029299</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>25%</td><td>25,000%</td><td>LaMa</td><td>0 px</td><td>2,116891</td><td>2,122448</td><td>2,113213</td><td>2,116891</td><td>2,115640</td><td>2,140341</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>25%</td><td>25,000%</td><td>MI-GAN</td><td>0 px</td><td>0,341264</td><td>0,347747</td><td>0,339646</td><td>0,341264</td><td>0,332833</td><td>0,357691</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,014796</td><td>0,015989</td><td>0,015331</td><td>0,014000</td><td>0,014796</td><td>0,014746</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,059233</td><td>0,059402</td><td>0,059233</td><td>0,059302</td><td>0,058416</td><td>0,058372</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,098701</td><td>0,098701</td><td>0,098717</td><td>0,097909</td><td>0,098952</td><td>0,098547</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,160254</td><td>0,160871</td><td>0,160254</td><td>0,159065</td><td>0,160470</td><td>0,159688</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>40%</td><td>40,045%</td><td>Telea</td><td>3 px</td><td>0,045172</td><td>0,045172</td><td>0,045180</td><td>0,045243</td><td>0,043215</td><td>0,044343</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>40%</td><td>40,045%</td><td>LaMa</td><td>0 px</td><td>2,125232</td><td>2,105358</td><td>2,129748</td><td>2,125232</td><td>2,110236</td><td>2,125818</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>40%</td><td>40,045%</td><td>MI-GAN</td><td>0 px</td><td>0,349351</td><td>0,295302</td><td>0,401247</td><td>0,349351</td><td>0,376232</td><td>0,334576</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>10%</td><td>10,011%</td><td>Telea</td><td>3 px</td><td>0,012901</td><td>0,012768</td><td>0,012548</td><td>0,012987</td><td>0,012901</td><td>0,013154</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>10%</td><td>10,011%</td><td>LaMa</td><td>0 px</td><td>2,120832</td><td>2,105480</td><td>2,134521</td><td>2,120832</td><td>2,096303</td><td>2,150854</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>10%</td><td>10,011%</td><td>MI-GAN</td><td>0 px</td><td>0,360192</td><td>0,377822</td><td>0,337277</td><td>0,356364</td><td>0,373796</td><td>0,360192</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="dataset" id="data-radius-foto">
+          <h3>Radius per foto</h3>
+          <p>Hasil Telea pada lima radius untuk setiap foto dengan mask 25%.</p>
+          <div class="tools">
+            <label hidden>Cari <input type="search" placeholder="Ketik kata atau angka" aria-label="Cari di tabel Radius per foto"></label>
+            <span role="status">50 baris</span>
+            <a href="2026-12-20/ablation.csv" download>Unduh CSV ↓</a>
+          </div>
+          <div class="scroll" tabindex="0" role="region" aria-label="Tabel Radius per foto">
+            <table aria-label="Radius per foto">
+              <thead><tr><th scope="col">Foto</th><th scope="col">Kelompok</th><th scope="col">Mask</th><th scope="col">Luas aktual</th><th scope="col">Metode</th><th scope="col">Radius</th><th scope="col">Median (s)</th><th scope="col">PSNR ↑<br>mask</th><th scope="col">SSIM ↑<br>mask</th><th scope="col">LPIPS ↓<br>mask</th><th scope="col">PSNR ↑<br>foto utuh</th><th scope="col">SSIM ↑<br>foto utuh</th><th scope="col">LPIPS ↓<br>foto utuh</th></tr></thead>
+              <tbody>
+<tr><th scope="row">01 · Keramik</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028901</td><td>24,2627</td><td>0,7774</td><td>0,4345</td><td>30,2833</td><td>0,9439</td><td>0,1244</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,014661</td><td>23,6841</td><td>0,6543</td><td>0,4489</td><td>29,7047</td><td>0,9131</td><td>0,1300</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,058346</td><td>23,9254</td><td>0,7792</td><td>0,4519</td><td>29,9460</td><td>0,9444</td><td>0,1292</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,100772</td><td>23,7179</td><td>0,7795</td><td>0,4542</td><td>29,7385</td><td>0,9444</td><td>0,1301</td></tr>
+        <tr><th scope="row">01 · Keramik</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,161233</td><td>23,5850</td><td>0,7799</td><td>0,4589</td><td>29,6056</td><td>0,9445</td><td>0,1315</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028701</td><td>12,0801</td><td>0,6631</td><td>0,4377</td><td>18,1007</td><td>0,9154</td><td>0,1200</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,014960</td><td>11,8474</td><td>0,5735</td><td>0,4407</td><td>17,8680</td><td>0,8929</td><td>0,1222</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,059343</td><td>12,2792</td><td>0,6634</td><td>0,4515</td><td>18,2998</td><td>0,9154</td><td>0,1240</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,098363</td><td>12,3667</td><td>0,6618</td><td>0,4643</td><td>18,3873</td><td>0,9150</td><td>0,1275</td></tr>
+        <tr><th scope="row">02 · Seprei</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,160104</td><td>12,4404</td><td>0,6601</td><td>0,4766</td><td>18,4610</td><td>0,9145</td><td>0,1309</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,031752</td><td>17,1043</td><td>0,4450</td><td>0,6619</td><td>23,1249</td><td>0,8604</td><td>0,1862</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,013951</td><td>16,3977</td><td>0,3395</td><td>0,5276</td><td>22,4183</td><td>0,8339</td><td>0,1529</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,057895</td><td>17,2557</td><td>0,4471</td><td>0,6755</td><td>23,2763</td><td>0,8608</td><td>0,1897</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,098154</td><td>17,3211</td><td>0,4480</td><td>0,6816</td><td>23,3417</td><td>0,8610</td><td>0,1913</td></tr>
+        <tr><th scope="row">03 · Keset</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,160115</td><td>17,3797</td><td>0,4486</td><td>0,6897</td><td>23,4003</td><td>0,8612</td><td>0,1934</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,029095</td><td>22,3319</td><td>0,7767</td><td>0,4050</td><td>28,3525</td><td>0,9439</td><td>0,1178</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,016459</td><td>22,0996</td><td>0,6457</td><td>0,4264</td><td>28,1202</td><td>0,9111</td><td>0,1240</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,059295</td><td>21,5863</td><td>0,7759</td><td>0,4089</td><td>27,6069</td><td>0,9437</td><td>0,1183</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,097781</td><td>21,2548</td><td>0,7752</td><td>0,4152</td><td>27,2754</td><td>0,9435</td><td>0,1200</td></tr>
+        <tr><th scope="row">04 · Pintu kayu</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,159589</td><td>21,0280</td><td>0,7753</td><td>0,4169</td><td>27,0486</td><td>0,9435</td><td>0,1204</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028277</td><td>12,0508</td><td>0,4015</td><td>0,5274</td><td>18,0714</td><td>0,8488</td><td>0,1473</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,014200</td><td>11,7734</td><td>0,3391</td><td>0,4492</td><td>17,7940</td><td>0,8333</td><td>0,1258</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,058099</td><td>12,1267</td><td>0,3994</td><td>0,5495</td><td>18,1473</td><td>0,8482</td><td>0,1531</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,098312</td><td>12,1574</td><td>0,3990</td><td>0,5650</td><td>18,1780</td><td>0,8481</td><td>0,1571</td></tr>
+        <tr><th scope="row">05 · Tangga</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,160343</td><td>12,1871</td><td>0,3997</td><td>0,5821</td><td>18,2077</td><td>0,8482</td><td>0,1614</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,027899</td><td>12,4904</td><td>0,4001</td><td>0,6617</td><td>18,5110</td><td>0,8488</td><td>0,1867</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,013899</td><td>12,3177</td><td>0,3234</td><td>0,5445</td><td>18,3383</td><td>0,8297</td><td>0,1560</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,058274</td><td>12,5627</td><td>0,4005</td><td>0,6807</td><td>18,5833</td><td>0,8489</td><td>0,1921</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,097691</td><td>12,6254</td><td>0,4013</td><td>0,6896</td><td>18,6460</td><td>0,8491</td><td>0,1944</td></tr>
+        <tr><th scope="row">06 · Meja</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,159811</td><td>12,6988</td><td>0,4021</td><td>0,7018</td><td>18,7194</td><td>0,8493</td><td>0,1977</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,029215</td><td>32,9827</td><td>0,9599</td><td>0,1783</td><td>39,0033</td><td>0,9899</td><td>0,0518</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,014685</td><td>29,4914</td><td>0,7409</td><td>0,3664</td><td>35,5120</td><td>0,9351</td><td>0,1029</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,058252</td><td>36,6416</td><td>0,9610</td><td>0,1706</td><td>42,6622</td><td>0,9901</td><td>0,0497</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,097713</td><td>37,9939</td><td>0,9610</td><td>0,1678</td><td>44,0145</td><td>0,9902</td><td>0,0491</td></tr>
+        <tr><th scope="row">07 · Dinding</th><td>Lain</td><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,159074</td><td>38,6950</td><td>0,9614</td><td>0,1645</td><td>44,7156</td><td>0,9903</td><td>0,0484</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028051</td><td>14,9442</td><td>0,5063</td><td>0,4463</td><td>20,9648</td><td>0,8748</td><td>0,1224</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,014886</td><td>14,8976</td><td>0,4020</td><td>0,4090</td><td>20,9182</td><td>0,8487</td><td>0,1127</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,058828</td><td>14,8090</td><td>0,5056</td><td>0,4714</td><td>20,8296</td><td>0,8745</td><td>0,1290</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,097555</td><td>14,8370</td><td>0,5062</td><td>0,4913</td><td>20,8576</td><td>0,8746</td><td>0,1342</td></tr>
+        <tr><th scope="row">08 · Jendela teralis</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,160663</td><td>14,9040</td><td>0,5076</td><td>0,5056</td><td>20,9246</td><td>0,8749</td><td>0,1379</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028011</td><td>12,2588</td><td>0,5559</td><td>0,4417</td><td>18,2794</td><td>0,8885</td><td>0,1238</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,013810</td><td>12,7651</td><td>0,4326</td><td>0,4384</td><td>18,7857</td><td>0,8578</td><td>0,1216</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,058408</td><td>11,9913</td><td>0,5515</td><td>0,4711</td><td>18,0119</td><td>0,8873</td><td>0,1318</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,098562</td><td>11,8529</td><td>0,5478</td><td>0,4875</td><td>17,8735</td><td>0,8864</td><td>0,1362</td></tr>
+        <tr><th scope="row">09 · Pagar</th><td>Struktur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,160310</td><td>11,7398</td><td>0,5429</td><td>0,5058</td><td>17,7604</td><td>0,8851</td><td>0,1411</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>3 px</td><td>0,028343</td><td>12,6639</td><td>0,1727</td><td>0,7446</td><td>18,6845</td><td>0,7919</td><td>0,2056</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>1 px</td><td>0,014796</td><td>11,2481</td><td>0,1133</td><td>0,5644</td><td>17,2687</td><td>0,7769</td><td>0,1602</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>5 px</td><td>0,059233</td><td>12,7759</td><td>0,1769</td><td>0,7759</td><td>18,7965</td><td>0,7928</td><td>0,2135</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>7 px</td><td>0,098701</td><td>12,8194</td><td>0,1788</td><td>0,7923</td><td>18,8400</td><td>0,7933</td><td>0,2177</td></tr>
+        <tr><th scope="row">10 · Tanaman</th><td>Tekstur</td><td>25%</td><td>25,000%</td><td>Telea</td><td>9 px</td><td>0,160254</td><td>12,8525</td><td>0,1801</td><td>0,8060</td><td>18,8731</td><td>0,7936</td><td>0,2210</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="dataset" id="data-radius">
+          <h3>Rata-rata radius</h3>
+          <p>Rata-rata skor dan median waktu Telea untuk semua foto dan tiga foto bertekstur.</p>
+          <div class="tools">
+            <label hidden>Cari <input type="search" placeholder="Ketik kata atau angka" aria-label="Cari di tabel Rata-rata radius"></label>
+            <span role="status">10 baris</span>
+            <a href="2026-12-20/radius.csv" download>Unduh CSV ↓</a>
+          </div>
+          <div class="scroll" tabindex="0" role="region" aria-label="Tabel Rata-rata radius">
+            <table aria-label="Rata-rata radius">
+              <thead><tr><th scope="col">Kelompok</th><th scope="col">Radius</th><th scope="col">Jumlah foto</th><th scope="col">Median (s)</th><th scope="col">PSNR ↑<br>mask</th><th scope="col">SSIM ↑<br>mask</th><th scope="col">LPIPS ↓<br>mask</th><th scope="col">PSNR ↑<br>foto utuh</th><th scope="col">SSIM ↑<br>foto utuh</th><th scope="col">LPIPS ↓<br>foto utuh</th></tr></thead>
+              <tbody>
+<tr><th scope="row">Semua</th><td>1 px</td><td>10</td><td>0,014673</td><td>16,6522</td><td>0,4564</td><td>0,4615</td><td>22,6728</td><td>0,8633</td><td>0,1308</td></tr>
+        <tr><th scope="row">Semua</th><td>3 px</td><td>10</td><td>0,028522</td><td>17,3170</td><td>0,5659</td><td>0,4939</td><td>23,3376</td><td>0,8906</td><td>0,1386</td></tr>
+        <tr><th scope="row">Semua</th><td>5 px</td><td>10</td><td>0,058377</td><td>17,5954</td><td>0,5661</td><td>0,5107</td><td>23,6160</td><td>0,8906</td><td>0,1430</td></tr>
+        <tr><th scope="row">Semua</th><td>7 px</td><td>10</td><td>0,098233</td><td>17,6947</td><td>0,5659</td><td>0,5209</td><td>23,7153</td><td>0,8906</td><td>0,1458</td></tr>
+        <tr><th scope="row">Semua</th><td>9 px</td><td>10</td><td>0,160185</td><td>17,7510</td><td>0,5658</td><td>0,5308</td><td>23,7716</td><td>0,8905</td><td>0,1484</td></tr>
+        <tr><th scope="row">Tekstur</th><td>1 px</td><td>3</td><td>0,014796</td><td>13,1644</td><td>0,3421</td><td>0,5109</td><td>19,1850</td><td>0,8346</td><td>0,1451</td></tr>
+        <tr><th scope="row">Tekstur</th><td>3 px</td><td>3</td><td>0,028701</td><td>13,9494</td><td>0,4270</td><td>0,6147</td><td>19,9700</td><td>0,8559</td><td>0,1706</td></tr>
+        <tr><th scope="row">Tekstur</th><td>5 px</td><td>3</td><td>0,059233</td><td>14,1036</td><td>0,4291</td><td>0,6343</td><td>20,1242</td><td>0,8564</td><td>0,1757</td></tr>
+        <tr><th scope="row">Tekstur</th><td>7 px</td><td>3</td><td>0,098363</td><td>14,1691</td><td>0,4295</td><td>0,6460</td><td>20,1897</td><td>0,8564</td><td>0,1788</td></tr>
+        <tr><th scope="row">Tekstur</th><td>9 px</td><td>3</td><td>0,160115</td><td>14,2242</td><td>0,4296</td><td>0,6575</td><td>20,2448</td><td>0,8564</td><td>0,1818</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+        <div class="dataset" id="data-suara">
+          <h3>Suara</h3>
+          <p>Pilihan 11 responden pada tiap soal. Baris terakhir menjumlahkan suara dari 10 soal.</p>
+          <div class="tools">
+            <label hidden>Cari <input type="search" placeholder="Ketik kata atau angka" aria-label="Cari di tabel Suara"></label>
+            <span role="status">11 baris</span>
+            <a href="2026-12-21/suara.csv" download>Unduh CSV ↓</a>
+          </div>
+          <div class="scroll" tabindex="0" role="region" aria-label="Tabel Suara">
+            <table aria-label="Suara">
+              <thead><tr><th scope="col">Soal</th><th scope="col">Telea</th><th scope="col">LaMa</th><th scope="col">MI-GAN</th></tr></thead>
+              <tbody>
+<tr><th scope="row">Q01</th><td>1</td><td>5</td><td>5</td></tr>
+        <tr><th scope="row">Q02</th><td>0</td><td>11</td><td>0</td></tr>
+        <tr><th scope="row">Q03</th><td>0</td><td>6</td><td>5</td></tr>
+        <tr><th scope="row">Q04</th><td>0</td><td>9</td><td>2</td></tr>
+        <tr><th scope="row">Q05</th><td>0</td><td>1</td><td>10</td></tr>
+        <tr><th scope="row">Q06</th><td>0</td><td>9</td><td>2</td></tr>
+        <tr><th scope="row">Q07</th><td>0</td><td>10</td><td>1</td></tr>
+        <tr><th scope="row">Q08</th><td>0</td><td>11</td><td>0</td></tr>
+        <tr><th scope="row">Q09</th><td>0</td><td>9</td><td>2</td></tr>
+        <tr><th scope="row">Q10</th><td>0</td><td>3</td><td>8</td></tr>
+        <tr><th scope="row">Total</th><td>1</td><td>74</td><td>35</td></tr></tbody>
+            </table>
+          </div>
+        </div>
+    <p class="caption">Angka di tabel dibulatkan. Unduh CSV untuk melihat nilai asli. PSNR memakai satuan dB, waktu dalam detik dan radius dalam piksel.</p>
+  </section>
+  <footer><a href="#atas">Kembali ke atas ↑</a></footer>
+</main>
+<script>const gallery = document.querySelector("#galeri");
+const photo = document.querySelector("#photo");
+const panels = [...gallery.querySelectorAll("article")];
+const buttons = [...gallery.querySelectorAll("[data-mask]")];
+let mask = "25";
+
+function show(id, percent) {
+  const target = document.getElementById(`foto-${id}-${percent}`);
+  if (!target) return;
+  photo.value = id;
+  mask = percent;
+  for (const panel of panels) panel.hidden = panel !== target;
+  for (const button of buttons) {
+    button.setAttribute("aria-pressed", String(button.dataset.mask === mask));
+  }
+  document.querySelector("#status").textContent = target.querySelector("h3").textContent;
+}
+
+function followLink() {
+  const match = location.hash.match(/^#foto-(\d\d)-(10|25|40)$/);
+  if (!match) return;
+  show(match[1], match[2]);
+  gallery.scrollIntoView();
+}
+
+function update(percent) {
+  show(photo.value, percent);
+  history.replaceState(null, "", `#foto-${photo.value}-${mask}`);
+}
+
+photo.addEventListener("change", () => update(mask));
+buttons.forEach(button => button.addEventListener("click", () => update(button.dataset.mask)));
+window.addEventListener("hashchange", followLink);
+gallery.querySelector(".controls").hidden = false;
+show(photo.value, mask);
+followLink();
+
+// Tampilkan satu tabel sekaligus. Tanpa JavaScript, semua tabel tetap tersedia.
+const dataSection = document.querySelector("#data");
+const datasets = [...dataSection.querySelectorAll(".dataset")];
+const choices = dataSection.querySelectorAll("nav a");
+
+function selectDataset() {
+  const active = datasets.find(panel => "#" + panel.id === location.hash);
+  if (!active && location.hash !== "#data") return;
+  const current = active || datasets[0];
+  for (const panel of datasets) panel.hidden = panel !== current;
+  for (const link of choices) {
+    if (link.hash === "#" + current.id) link.setAttribute("aria-current", "true");
+    else link.removeAttribute("aria-current");
+  }
+  dataSection.scrollIntoView();
+}
+
+for (const panel of datasets) {
+  panel.hidden = panel !== datasets[0];
+  const input = panel.querySelector("input");
+  const counter = panel.querySelector("[role=status]");
+  const rows = [...panel.querySelectorAll("tbody tr")];
+  input.parentElement.hidden = false;
+  input.addEventListener("input", () => {
+    const terms = input.value.toLowerCase().trim().split(/\s+/);
+    let visible = 0;
+    for (const row of rows) {
+      const text = [...row.cells].map(cell => cell.textContent).join(" ").toLowerCase();
+      row.hidden = !terms.every(term => text.includes(term));
+      if (!row.hidden) visible++;
+    }
+    counter.textContent = visible === rows.length ? visible + " baris" : visible + " dari " + rows.length + " baris";
+    panel.querySelector(".scroll").scrollTop = 0;
+  });
+}
+choices[0].setAttribute("aria-current", "true");
+window.addEventListener("hashchange", selectDataset);
+selectDataset();
+
+// Foto baru memakai model lokal yang sama dengan notebook. Arsip tetap bisa dibuka luring.
+(() => {
+  const $ = id => document.getElementById(id);
+  const api = 'http://127.0.0.1:8765/api/';
+  const canvas = $('mask-preview'), ctx = canvas.getContext('2d');
+  const areas = [...document.querySelectorAll('#areas button')];
+  const modes = [...document.querySelectorAll('#modes a')];
+  const radius = $('trial-radius'), status = $('trial-status');
+  const zone = document.querySelector('.canvas-box');
+  const heading = document.querySelector('.intro h1');
+  const intro = document.querySelector('.intro p');
+  const edition = document.querySelector('.intro .kicker');
+  const original = [heading.textContent, intro.textContent, edition.textContent];
+  const titles = {telea:'Telea', lama:'LaMa', migan:'MI-GAN'};
+  let source, blob, busy = false, online = false;
+  let percent = 25, x = 128, y = 128, side = 256;
+
+  function message(text, error = false) {
+    status.classList.toggle('error', error);
+    status.textContent = text;
+  }
+
+  function lock(value) {
+    busy = value;
+    for (const control of [...areas, radius, $('pick'), $('upload'), $('center')]) {
+      control.disabled = busy;
+    }
+    $('run').disabled = busy || !source || !online;
+    $('coba').setAttribute('aria-busy', String(busy));
+  }
+
+  async function check() {
+    try {
+      const res = await fetch(api + 'status', {cache:'no-store'});
+      online = res.ok && (await res.json()).app === 'cpmk4';
+    } catch { online = false; }
+    $('offline').hidden = online;
+    lock(busy);
+    if (!online) message('Pemrosesan di Mac belum aktif.', true);
+    else if (status.classList.contains('error')) message('');
+  }
+
+  function switchMode() {
+    const trial = location.hash === '#coba';
+    const changed = $('coba').hidden === trial;
+    $('coba').hidden = !trial;
+    $('galeri').hidden = trial;
+    modes.forEach((link, i) => link.setAttribute('aria-current', String(i === Number(trial))));
+    edition.textContent = trial ? 'Demo lokal · Foto pilihanmu' : original[2];
+    heading.textContent = trial ? 'Uji foto baru' : original[0];
+    intro.textContent = trial ? 'Pilih foto dari Mac, atur bagian yang ditutup, lalu bandingkan hasil Telea, LaMa dan MI-GAN.' : original[1];
+    if (trial) {
+      check();
+      requestAnimationFrame(() => window.scrollTo(0, 0));
+    } else if (changed && location.hash) {
+      const target = location.hash === '#galeri' ? $('modes') : $(location.hash.slice(1));
+      if (target) requestAnimationFrame(() => target.scrollIntoView());
+    }
+  }
+  return;
+  $('reconnect').onclick = check;
+  window.addEventListener('hashchange', switchMode);
+  switchMode();
+
+  function invalidate() {
+    $('comparison').hidden = true;
+    $('photos').replaceChildren();
+    $('live-scores').replaceChildren();
+    $('save-grid').removeAttribute('href');
+    $('zoom').querySelector('img').removeAttribute('src');
+    $('zoom').querySelector('a').removeAttribute('href');
+    message('');
+  }
+
+  function paint() {
+    if (!source) return;
+    ctx.drawImage(source, 0, 0);
+    ctx.fillStyle = '#000';
+    ctx.fillRect(x, y, side, side);
+    ctx.strokeStyle = '#f9c149';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(x + 1, y + 1, side - 2, side - 2);
+  }
+
+  function place(cx = 256, cy = 256) {
+    const edge = v => Math.max(0, Math.min(512 - side, Math.round(v - side / 2)));
+    x = edge(cx);
+    y = edge(cy);
+    invalidate();
+    paint();
+  }
+
+  areas.forEach(button => button.onclick = () => {
+    const cx = x + side / 2, cy = y + side / 2;
+    percent = Number(button.dataset.area);
+    side = Math.round(512 * Math.sqrt(percent / 100));
+    areas.forEach(item => item.setAttribute('aria-pressed', String(item === button)));
+    place(cx, cy);
+  });
+  $('center').onclick = () => place();
+  radius.oninput = () => {
+    $('pixels').value = radius.value + ' px';
+    invalidate();
+  };
+  function move(event) {
+    if (busy) return;
+    const box = canvas.getBoundingClientRect();
+    place((event.clientX - box.left) * 512 / box.width, (event.clientY - box.top) * 512 / box.height);
+  }
+  canvas.onpointerdown = event => {
+    canvas.setPointerCapture(event.pointerId);
+    move(event);
+  };
+  canvas.onpointermove = event => {
+    if (canvas.hasPointerCapture(event.pointerId)) move(event);
+  };
+  canvas.onkeydown = event => {
+    const dir = {ArrowUp:[0,-1], ArrowDown:[0,1], ArrowLeft:[-1,0], ArrowRight:[1,0]}[event.key];
+    if (!dir || busy) return;
+    event.preventDefault();
+    const step = event.shiftKey ? 10 : 1;
+    place(x + side / 2 + dir[0] * step, y + side / 2 + dir[1] * step);
+  };
+
+  async function send(path, file) {
+    const res = await fetch(api + path, {
+      method:'POST', headers:{'X-CPMK4':'1', 'Content-Type':'application/octet-stream'},
+      body:file, redirect:'error'
+    });
+    if (!res.ok) throw new Error((await res.json()).error || 'Gagal memproses foto.');
+    return res;
+  }
+
+  async function loadImage(url) {
+    const img = new Image();
+    img.src = url;
+    await img.decode();
+    return img;
+  }
+
+  async function handleError(error) {
+    if (error instanceof TypeError) await check();
+    if (online) message(error.message || 'Foto gagal diproses. Coba lagi.', true);
+  }
+
+  async function choose(file) {
+    if (!file || busy) return;
+    lock(true);
+    invalidate();
+    source = blob = null;
+    canvas.hidden = true;
+    ctx.clearRect(0, 0, 512, 512);
+    $('dropzone').hidden = false;
+    $('filename').textContent = 'Belum ada foto';
+    $('pick').textContent = 'Pilih foto';
+    try {
+      if (!online) await check();
+      if (!online) return;
+      if (file.size > 25 * 1024 * 1024) throw new Error('Batas ukuran foto 25 MB.');
+      message('Menyiapkan foto…');
+      blob = await (await send('prepare', file)).blob();
+      const url = URL.createObjectURL(blob);
+      try { source = await loadImage(url); } finally { URL.revokeObjectURL(url); }
+      $('filename').textContent = file.name;
+      $('pick').textContent = 'Ganti foto';
+      $('dropzone').hidden = true;
+      canvas.hidden = false;
+      place();
+    } catch (error) { await handleError(error); }
+    finally { lock(false); }
+  }
+  $('pick').onclick = () => $('upload').click();
+  $('upload').onchange = event => {
+    choose(event.target.files[0]);
+    event.target.value = '';
+  };
+  zone.ondragover = event => { event.preventDefault(); zone.classList.add('dragging'); };
+  zone.ondragleave = () => zone.classList.remove('dragging');
+  zone.ondrop = event => {
+    event.preventDefault();
+    zone.classList.remove('dragging');
+    choose(event.dataTransfer.files[0]);
+  };
+
+  const dialog = $('zoom');
+  dialog.querySelector('button').onclick = () => dialog.close();
+  function enlarge(img) {
+    dialog.querySelector('strong').textContent = img.alt;
+    dialog.querySelector('img').src = img.src;
+    dialog.querySelector('img').alt = img.alt;
+    const link = dialog.querySelector('a');
+    link.href = img.src;
+    link.download = img.alt + '.png';
+    dialog.showModal();
+  }
+
+  async function display(rows) {
+    const grid = document.createElement('canvas');
+    grid.width = 5 * 524;
+    grid.height = 610;
+    const g = grid.getContext('2d');
+    g.fillStyle = 'white';
+    g.fillRect(0, 0, grid.width, grid.height);
+    g.textAlign = 'center';
+    const params = 'Mask ' + percent + '% · Posisi (' + x + ', ' + y + ') · Radius Telea ' + radius.value + ' px';
+    $('params').textContent = params;
+    g.fillStyle = '#132c3f';
+    g.font = '24px system-ui';
+    g.fillText(params, grid.width / 2, 595);
+    g.font = 'bold 29px system-ui';
+
+    // Hindari garis kuning pratinjau di masukan yang ditampilkan dan diunduh.
+    ctx.fillStyle = 'black';
+    ctx.fillRect(x, y, side, side);
+    const input = canvas.toDataURL();
+    ctx.drawImage(source, 0, 0);
+    const ref = canvas.toDataURL();
+    paint();
+    const frames = [['Masukan', input], ...rows.map(r => [titles[r.method], 'data:image/png;base64,' + r.png]), ['Acuan', ref]];
+    const images = await Promise.all(frames.map(item => loadImage(item[1])));
+    images.forEach((img, i) => {
+      img.alt = frames[i][0];
+      const button = document.createElement('button');
+      button.append(img, img.alt);
+      button.onclick = () => enlarge(img);
+      $('photos').append(button);
+      g.fillText(img.alt, i * 524 + 262, 34);
+      g.drawImage(img, i * 524 + 6, 48);
+    });
+    $('save-grid').href = grid.toDataURL();
+    const fmt = (v, n) => v === null ? '∞' : v.toFixed(n).replace('.', ',');
+    for (const row of rows) {
+      const tr = $('live-scores').insertRow();
+      const th = document.createElement('th');
+      th.scope = 'row';
+      th.textContent = titles[row.method];
+      tr.append(th);
+      for (const value of [fmt(row.psnr_mask, 2), fmt(row.ssim_mask, 4), fmt(row.lpips_mask, 4), fmt(row.seconds, 3)]) {
+        tr.insertCell().textContent = value;
+      }
+    }
+    $('comparison').hidden = false;
+    if (!$('coba').hidden) $('comparison').scrollIntoView({block:'start'});
+  }
+
+  $('run').onclick = async () => {
+    if (!source || busy) return;
+    invalidate();
+    lock(true);
+    $('run').textContent = 'Memproses…';
+    message('Menjalankan tiga metode dan menghitung skor. Uji pertama perlu waktu untuk memuat model.');
+    try {
+      const params = new URLSearchParams({percent, radius:radius.value, x, y});
+      const response = await send('compare?' + params, blob);
+      await display(await response.json());
+      message('Selesai. Ubah mask atau radius untuk mencoba lagi.');
+    } catch (error) { await handleError(error); }
+    finally {
+      $('run').textContent = 'Bandingkan 3 metode';
+      lock(false);
+    }
+  };
+})();
+</script>
+</body>
+</html>
